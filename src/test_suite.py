@@ -1468,6 +1468,170 @@ class TestPrintEvaluationSummary(unittest.TestCase):
 
 
 # ══════════════════════════════════════════════════════════════════════════════
+# 9b.  TWO EVALUATION BASES: full test set vs matched perturbation subset
+# ══════════════════════════════════════════════════════════════════════════════
+
+class TestSummarizeModelResults(unittest.TestCase):
+    """summarize_model_results keeps the full-test and matched-subset values apart."""
+
+    def _results(self):
+        results = _make_fake_results()
+        # in-domain differs from the matched Clean so the two bases are distinguishable
+        for i, v in enumerate(results["in_domain"].values()):
+            v["metrics"]["macro_f1"] = 0.90
+            v["num_samples"] = 150
+        for src_tgt, v in results["cross_domain"].items():
+            src, tgt = src_tgt.split("->")
+            v["metrics"]["macro_f1"] = 0.99 if src == tgt else 0.80
+        for block in results["perturbation"].values():
+            block["clean"]["common_ids_count"] = 70
+        return results
+
+    def test_cross_domain_excludes_diagonal_for_string_keys(self):
+        from evaluation_engine import summarize_model_results
+        s = summarize_model_results(self._results())
+        self.assertAlmostEqual(s["avg_cross_domain_f1"], 0.80)
+
+    def test_cross_domain_excludes_diagonal_for_tuple_keys(self):
+        from evaluation_engine import summarize_model_results
+        results = self._results()
+        results["cross_domain"] = {
+            tuple(k.split("->")): v for k, v in results["cross_domain"].items()
+        }
+        s = summarize_model_results(results)
+        self.assertAlmostEqual(s["avg_cross_domain_f1"], 0.80)
+
+    def test_full_test_and_matched_values_are_separate(self):
+        from evaluation_engine import summarize_model_results
+        s = summarize_model_results(self._results())
+        self.assertAlmostEqual(s["avg_in_domain_f1"], 0.90)
+        self.assertEqual(s["n_in_domain_test"], 750)
+        self.assertAlmostEqual(s["matched_f1_clean"], 0.75)
+        self.assertEqual(s["n_matched_headlines"], 70 * len(DOMAINS))
+        self.assertNotEqual(s["avg_in_domain_f1"], s["matched_f1_clean"])
+
+    def test_matched_drops_are_clean_minus_level(self):
+        from evaluation_engine import summarize_model_results
+        s = summarize_model_results(self._results())
+        for lv in ("low", "medium", "high"):
+            self.assertAlmostEqual(s[f"matched_drop_{lv}"], s["matched_f1_clean"] - s[f"matched_f1_{lv}"])
+        self.assertAlmostEqual(s["matched_f1_low"], 0.70)
+        self.assertAlmostEqual(s["matched_f1_high"], 0.60)
+
+    def test_missing_perturbation_gives_none(self):
+        from evaluation_engine import summarize_model_results
+        s = summarize_model_results(_make_fake_results(include_perturbation=False))
+        self.assertIsNone(s["matched_f1_clean"])
+        self.assertIsNone(s["avg_perturbation_f1"])
+        self.assertIsNotNone(s["avg_in_domain_f1"])
+
+
+class TestDashboardData(unittest.TestCase):
+    """dashboard_data is pure pandas and must load without streamlit/torch."""
+
+    def test_tables_from_fake_results(self):
+        import dashboard_data as dd
+        results = _make_fake_results()
+        full, matched = dd.full_test_vs_matched_tables({"base": results})
+        self.assertEqual(list(matched.columns), ["model", "Clean", "Low", "Medium", "High", "headlines"])
+        self.assertIn("in-domain Macro-F1", full.columns)
+        self.assertEqual(len(dd.cross_domain_matrix(results)), len(DOMAINS))
+        self.assertFalse(dd.scenario_metrics_table({"base": results}).empty)
+
+    def test_findings_name_the_evaluation_basis(self):
+        import dashboard_data as dd
+        results = _make_fake_results()
+        for value in results["cross_domain"].values():
+            if "domain_shift" in value:   # real results use macro_f1 key names
+                value["domain_shift"].update({
+                    "sd_macro_f1": 0.05, "sd_macro_f1_pct": 5.0,
+                    "td_macro_f1": 0.05, "td_macro_f1_pct": 5.0,
+                })
+        findings = dd.reliability_findings({"base": results})
+        self.assertTrue(any("full test set" in f for f in findings))
+        self.assertTrue(any("matched subset" in f for f in findings))
+
+
+class TestDashboardGuide(unittest.TestCase):
+    """The first-time-user guide must match what the app actually does."""
+
+    def test_guide_facts_match_config_and_perturbation_engine(self):
+        import dashboard_guide as gd
+        import perturbation_engine as pe
+        text = " ".join([gd.WHAT_IS_THIS, gd.DATA_AND_MODELS, gd.PERTURB_HELP]
+                        + [g[1] for g in gd.GLOSSARY])
+        for domain in DOMAINS:
+            self.assertIn(domain, text)
+        self.assertIn(f"{pe.SIM_MIN:.2f}", text)
+        self.assertIn(f"{pe.SIM_MAX:.2f}", text)
+        for level, share in pe.PERTURBATION_INTENSITIES.items():
+            self.assertIn(f"{int(share * 100)} %", text)
+
+    def test_tab_guide_covers_every_result_tab(self):
+        import dashboard_guide as gd
+        guided = [row[0] for row in gd.TAB_GUIDE]
+        self.assertEqual(guided, [t for t in gd.TABS if t != gd.TAB_START])
+
+    def test_glossary_defines_the_terms_the_app_uses(self):
+        import dashboard_guide as gd
+        terms = " ".join(t for t, _ in gd.GLOSSARY)
+        for needed in ("Macro-F1", "Source Drop", "Target Drop", "In-domain", "Cross-domain", "Perturbation", "credible interval"):
+            self.assertIn(needed, terms)
+
+    def test_example_headlines_exist_in_the_dataset(self):
+        import dashboard_guide as gd
+        data_dir = os.path.join(os.path.dirname(__file__), "..", "dataset", "data")
+        files = {"Technology": "technology.csv", "Health": "health.csv"}
+        for _, (domain, headline) in gd.EXAMPLE_HEADLINES.items():
+            path = os.path.join(data_dir, files[domain])
+            if not os.path.exists(path):
+                self.skipTest("dataset not available")
+            with open(path, encoding="utf-8") as fh:
+                self.assertIn(headline, fh.read())
+
+    def test_takeaways_use_the_results(self):
+        import dashboard_data as dd
+        results = _make_fake_results()
+        for value in results["cross_domain"].values():
+            if "domain_shift" in value:
+                value["domain_shift"].update({"sd_macro_f1": 0.05, "sd_macro_f1_pct": 5.0,
+                                              "td_macro_f1": 0.05, "td_macro_f1_pct": 5.0})
+        self.assertIn("gap", dd.overview_takeaway({"base": results}))
+        self.assertIn("Source Drop", dd.domain_shift_takeaway(results))
+        self.assertIn("Clean", dd.perturbation_takeaway(results))
+        self.assertEqual(dd.bayesian_takeaway(None), "")
+
+    def test_contrast_table_hides_unfilled_placeholder(self):
+        import dashboard_data as dd
+        c = {"k": {"mean": 0.1, "ci_95_lower": 0.0, "ci_95_upper": 0.2, "prob_positive": 0.9,
+                   "direction_note": "Positive = base has LARGER gap than large (i.e. {m1} less robust)."}}
+        table = dd.contrasts_table(c, ["k"])
+        self.assertNotIn("{m1}", table["a positive value means"].iloc[0])
+        self.assertEqual(table["clear effect"].iloc[0], "no")
+
+
+class TestDashboardAppRegression(unittest.TestCase):
+    """Guards against the old dashboard breakages."""
+
+    def _source(self):
+        with open(os.path.join(os.path.dirname(__file__), "dashboard_app.py"), encoding="utf-8") as fh:
+            return fh.read()
+
+    def test_no_stale_references(self):
+        src = self._source()
+        self.assertNotIn("MetricsCalculator", src)
+        self.assertNotIn("typo", src)
+
+    def test_torch_not_imported_at_module_level(self):
+        tree = ast.parse(self._source())
+        for node in tree.body:
+            if isinstance(node, ast.Import):
+                self.assertNotIn("torch", [a.name for a in node.names])
+            if isinstance(node, ast.ImportFrom):
+                self.assertNotIn(node.module, ("torch", "model_trainer"))
+
+
+# ══════════════════════════════════════════════════════════════════════════════
 # 10.  SYNTAX CHECK — all .py files in src/
 # ══════════════════════════════════════════════════════════════════════════════
 

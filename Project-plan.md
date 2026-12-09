@@ -8,10 +8,10 @@
 This document outlines the complete implementation plan for an end-to-end robustness evaluation system for Indonesian clickbait detection using IndoBERT model variants. The system addresses four primary research questions through a comprehensive pipeline encompassing data preparation, model fine-tuning, perturbation testing, statistical validation, and interactive visualization.
 
 **Primary Objectives:**
-- Evaluate domain shift impact on model performance (RQ1)
-- Assess vulnerability to linguistic perturbations (RQ2)
-- Analyze interaction effects between domain shift and textual noise (RQ3)
-- Deploy functional evaluation dashboard for practical use (RQ4)
+- Evaluate how well IndoBERT keeps its performance under domain shift, using Source Drop and Target Drop (RQ1)
+- Evaluate robustness in the in-domain and cross-domain scenarios, using accuracy, precision, recall and F1 (RQ2)
+- Assess the effect of perturbation levels (low, medium, high) on robustness under domain shift and on overall robustness (RQ3)
+- Integrate the Indonesian NLP model into a web-based application (RQ4)
 
 **Technology Stack:** Python 3.8+, PyTorch, Transformers, PySastrawi, Streamlit, NumPy, Pandas, SciPy
 
@@ -170,11 +170,13 @@ For each selected word:
 - Inter-variant robustness comparison
 - Domain-specific vulnerability patterns
 - Perturbation sensitivity profiles
-- Interaction effect quantification (RQ3: cross-domain + perturbation)
+- Interaction effect quantification (RQ3: perturbation level × domain shift)
 
 ---
 
 ## 7. Dashboard Application Design
+
+**Implementation note:** the dashboard opens on a "Start here" tab (introduction, step-by-step guide, inputs, glossary, limits) followed by 6 result tabs (Overall accuracy, New topics, Reworded headlines, Statistical evidence, Try a headline, Summary & downloads) on top of `dashboard_data.py`. Result tabs read the saved JSON only; each tab states whether it uses the full test set or the matched perturbation subset (headlines perturbed at all 3 levels, so Clean/Low/Medium/High are comparable). The modules below describe the original design.
 
 **7.1 Module 1: Single-Text Prediction**
 - Text input field with real-time prediction
@@ -222,11 +224,13 @@ src/
 │                            # attach_texts_to_results
 ├── print_evaluation_summary.py  # print_evaluation_summary
 ├── dashboard_app.py         # Streamlit app
+├── dashboard_data.py        # dashboard data layer (pandas only)
+├── dashboard_guide.py       # dashboard guide text (intro, steps, glossary)
 ├── debug_logger.py          # set_debug, dbg_* hooks
 ├── train_pipeline.py        # TrainingPipeline, main()
 ├── evaluate_pipeline.py     # EvaluationPipeline, main()
 ├── utils.py                 # FileManager, Timer, safe_divide, reproducibility, …
-└── test_suite.py            # 131 unit/integration tests (no GPU)
+└── test_suite.py            # 140 unit/integration tests (no GPU)
 ```
 
 ---
@@ -288,25 +292,29 @@ src/
 
 ## 11. Research Question Mapping
 
-**RQ1: Domain Shift Impact**
+**RQ1: Domain Shift (Source Drop and Target Drop)**
+- Question: How well does IndoBERT keep its performance under domain shift, based on in-domain and cross-domain evaluation using Source Drop and Target Drop?
 - Addressed by: Cross-domain evaluation (5×5 matrix)
-- Metrics: SD, TD, F1-Score degradation
+- Metrics: SD, TD (`evaluation_engine.calculate_domain_shift_metrics`)
 - Visualization: Domain shift heatmap
-- Analysis: Bayesian significance testing across specialist pairs
+- Analysis: Descriptive SD/TD per pair; Bayesian in-domain minus cross-domain gap per model (`model_*_in_vs_cross`, `interaction_domainshift_*`)
 
-**RQ2: Linguistic Perturbation Vulnerability**
-- Addressed by: Perturbation testing (3 intensity levels — contextual semantic substitution)
-- Metrics: F1 degradation curve, word change ratio, confidence drop
+**RQ2: Robustness in In-Domain and Cross-Domain Scenarios**
+- Question: How does IndoBERT perform in the in-domain and cross-domain scenarios, based on accuracy, precision, recall and F1?
+- Addressed by: In-domain (diagonal) and cross-domain (off-diagonal) evaluation
+- Metrics: Accuracy, precision, recall, F1 (Bayesian model uses Macro-F1 only)
+- Visualization: Per-scenario metric tables
+- Analysis: Bayesian `in_domain_vs_cross_domain`; supporting comparison of Base / Large / Lite (`model_*_vs_*`)
+
+**RQ3: Perturbation Level**
+- Question: How do different perturbation levels (low, medium, high) affect robustness under domain shift and overall robustness?
+- Addressed by: Perturbation testing (3 intensity levels, contextual semantic substitution) on in-domain and cross-domain pairs
+- Metrics: F1 degradation curve, word change ratio, prediction flip
 - Visualization: Robustness degradation curves per domain
-- Analysis: Intensity gradient analysis; ROPE for practical equivalence
+- Analysis: Bayesian `clean_vs_*`, `low_vs_medium`, `medium_vs_high`; interactions `interaction_degradation_*` (model × perturbation) and `interaction_scenario_degradation_at_*` (perturbation × scenario)
 
-**RQ3: Interaction Effects**
-- Addressed by: Combined cross-domain + perturbation testing
-- Metrics: Cumulative F1 degradation, domain × perturbation interaction
-- Visualization: Multi-dimensional comparison (domain shift + noise)
-- Analysis: Whether domain shift and perturbation effects are additive or super-additive
-
-**RQ4: System Deployment**
+**RQ4: Web Integration**
+- Question: How can an Indonesian NLP model be integrated into a web-based application?
 - Addressed by: Streamlit dashboard
 - Features: All four dashboard modules
 - Usability: Interactive and user-friendly

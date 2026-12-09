@@ -4,22 +4,32 @@ IndoBERT Clickbait Detection Robustness Study
 
 PURPOSE
 -------
-This module answers the thesis's five statistical research questions about
-IndoBERT robustness by fitting a Bayesian hierarchical model to aggregate
+This module provides the Bayesian (Macro-F1) evidence for research questions
+RQ1-RQ3 of the thesis by fitting a Bayesian hierarchical model to aggregate
 Macro-F1 scores produced by EvaluationEngine.run_complete_evaluation().
+(RQ4, web integration of the model, is not a statistical question and is not
+covered here.)
 
 It does NOT retrain any model, modify predictions, or introduce headline-level
 modeling. The only response variable is aggregate Macro-F1.
 
 RESEARCH QUESTIONS ADDRESSED
 -----------------------------
-  RQ1  Do IndoBERT Base, Large, and Lite differ in Macro-F1?
-  RQ2  Does in-domain testing produce higher F1 than cross-domain?
-  RQ3  Does perturbation (Low / Medium / High) degrade F1 significantly?
-  RQ4  Does the degradation pattern differ between model variants
-       (model × perturbation interaction)?
-  RQ5  Does perturbation degrade F1 more in cross-domain than in-domain
-       (perturbation × scenario interaction)?
+  RQ1  How well does IndoBERT keep its performance under domain shift
+       (in-domain vs cross-domain; thesis metrics: Source Drop and Target Drop)?
+       Bayesian counterpart on the Macro-F1 scale: the in-domain minus
+       cross-domain gap per model and its comparison between models.
+       (Source Drop / Target Drop themselves are descriptive, computed in
+       evaluation_engine.calculate_domain_shift_metrics, not in this module.)
+  RQ2  How does robustness perform in the in-domain and cross-domain scenarios
+       (thesis metrics: accuracy, precision, recall, F1)?
+       Bayesian evidence is on Macro-F1 only: in-domain vs cross-domain, plus
+       the supporting comparison of Base / Large / Lite.
+  RQ3  How do different perturbation levels (Low / Medium / High) affect
+       robustness under domain shift and overall robustness?
+       Contrasts: clean vs each level, level vs level, model × perturbation,
+       and perturbation × scenario (in-domain vs cross-domain).
+  RQ4  Web integration of the Indonesian NLP model: not a statistical question.
 
 MODEL SPECIFICATION
 -------------------
@@ -1133,7 +1143,7 @@ def run_posterior_predictive_check(trace, obs_df_fitted: pd.DataFrame) -> Dict[s
 
 def compute_contrasts(trace, encodings: Dict[str, Any], obs_df_fitted: pd.DataFrame) -> Dict[str, Any]:
     """
-    Compute posterior contrasts for all five research questions.
+    Compute posterior contrasts for research questions RQ1-RQ3.
 
     HOW MARGINAL MEANS WORK
     -----------------------
@@ -1148,15 +1158,16 @@ def compute_contrasts(trace, encodings: Dict[str, Any], obs_df_fitted: pd.DataFr
     theoretical 3×5×5×4 grid. This avoids predicting F1 for cells that were
     never evaluated.
 
-    WHY RQ2 AND RQ5 FILTER BY SCENARIO
-    ------------------------------------
-    For RQ2 (in-domain vs cross-domain):
+    WHY THE DOMAIN-SHIFT AND SCENARIO CONTRASTS FILTER BY SCENARIO
+    ----------------------------------------------------------------
+    For the in-domain vs cross-domain contrasts (RQ1, RQ2):
       - in-domain mean  → average over only the 5 diagonal cells (src==tgt)
       - cross-domain mean → average over only the 20 off-diagonal cells
     Forcing in-domain and cross-domain D values onto ALL 25 cells would create
     counterfactual predictions that never appeared in the experiment.
 
-    For RQ5 the same logic applies: degradation under in-domain conditions uses
+    For the perturbation × scenario contrasts (RQ3) the same logic applies:
+    degradation under in-domain conditions uses
     diagonal cells only; cross-domain degradation uses off-diagonal cells only.
 
     SCALE
@@ -1216,7 +1227,8 @@ def compute_contrasts(trace, encodings: Dict[str, Any], obs_df_fitted: pd.DataFr
         pi = conditions.index(row["perturbation_condition"])
         observed_cells.add((mi, si, ti, pi))
 
-    # For fair model comparisons (RQ1, RQ4), only use cells present for EVERY model.
+    # For fair model comparisons (RQ2 supporting, RQ3 model × perturbation), only use
+    # cells present for EVERY model.
     # This prevents missing cells from biasing one model's average.
     cells_by_model: Dict[int, set] = {mi: set() for mi in range(len(models))}
     for (mi, si, ti, pi) in observed_cells:
@@ -1343,7 +1355,7 @@ def compute_contrasts(trace, encodings: Dict[str, Any], obs_df_fitted: pd.DataFr
     contrasts: Dict[str, Any] = {}
     p_map = {c: conditions.index(c) for c in conditions}
 
-    # ── RQ1: Pairwise model comparisons ───────────────────────────────────
+    # ── RQ2 (supporting): Pairwise model comparisons ──────────────────────
     # Uses only cells present for EVERY model (fair comparison).
     for i, m1 in enumerate(models):
         for j, m2 in enumerate(models):
@@ -1366,7 +1378,7 @@ def compute_contrasts(trace, encodings: Dict[str, Any], obs_df_fitted: pd.DataFr
         "In-domain uses diagonal cells; cross-domain uses off-diagonal cells.",
     )
 
-    # ── Model × Domain-shift (robustness against domain shift) ──────────────
+    # ── RQ1: Model × Domain-shift (robustness against domain shift) ─────────
     for i, m in enumerate(models):
         mu_in_m    = marginal_f1(m_i=i, in_domain=True)
         mu_cross_m = marginal_f1(m_i=i, in_domain=False)
@@ -1409,7 +1421,7 @@ def compute_contrasts(trace, encodings: Dict[str, Any], obs_df_fitted: pd.DataFr
         "Positive = F1 drops from medium to high perturbation.",
     )
 
-    # ── RQ4: Model × Perturbation interaction ─────────────────────────────
+    # ── RQ3: Model × Perturbation interaction ─────────────────────────────
     # Compare how much each model degrades from clean to each perturbed level.
     for i, m1 in enumerate(models):
         for j, m2 in enumerate(models):
@@ -1429,7 +1441,7 @@ def compute_contrasts(trace, encodings: Dict[str, Any], obs_df_fitted: pd.DataFr
                     f"Positive = {m1} degrades MORE than {m2} at {level}.",
                 )
 
-    # ── RQ5: Perturbation × Scenario interaction ──────────────────────────
+    # ── RQ3: Perturbation × Scenario interaction ──────────────────────────
     # Compare degradation within in-domain cells vs within cross-domain cells.
     for level in ["low", "medium", "high"]:
         degrad_in = (
@@ -1571,7 +1583,7 @@ def run_full_analysis(
       3. Fit the Bayesian hierarchical Beta regression (requires PyMC ≥ 5).
       4. Run convergence diagnostics (R-hat, ESS, divergences).
       5. Run posterior predictive checks (pooled + per-condition + per-scenario).
-      6. Compute posterior contrasts for all five research questions.
+      6. Compute posterior contrasts for research questions RQ1-RQ3.
       7. Validate contrasts and PPC structurally.
       8. Write JSON data dump and human-readable text report.
 
@@ -1910,17 +1922,17 @@ def _write_report(output: Dict[str, Any], output_dir: str) -> str:
             "  " + "-" * 95,
         ]
         rq_groups = [
-            ("RQ1 — Model Variant Comparisons",
-            [k for k in contrasts if k.startswith("model_") and "_in_vs_cross" not in k]),
+            ("RQ1 — Domain Shift (in-domain vs cross-domain gap per model)",
+            [k for k in contrasts if k.endswith("_in_vs_cross") or k.startswith("interaction_domainshift_")]),
             ("RQ2 — In-Domain vs Cross-Domain",
             [k for k in contrasts if k == "in_domain_vs_cross_domain"]),
-            ("Model × Domain-shift (robustness)",
-            [k for k in contrasts if k.endswith("_in_vs_cross") or k.startswith("interaction_domainshift_")]),
+            ("RQ2 (supporting) — Model Variant Comparisons",
+            [k for k in contrasts if k.startswith("model_") and "_in_vs_cross" not in k]),
             ("RQ3 — Perturbation Degradation",
             [k for k in contrasts if k.startswith("clean_vs_") or k in ("low_vs_medium", "medium_vs_high")]),
-            ("RQ4 — Model × Perturbation",
+            ("RQ3 (interaction) — Model × Perturbation",
             [k for k in contrasts if k.startswith("interaction_degradation_")]),
-            ("RQ5 — Perturbation × Scenario",
+            ("RQ3 (interaction) — Perturbation × Scenario",
             [k for k in contrasts if k.startswith("interaction_scenario_")]),
         ]
         for rq_label, rq_keys in rq_groups:
@@ -2046,7 +2058,7 @@ def _make_minimal_obs_df() -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def test_rq2_in_domain_filter():
+def test_in_domain_filter():
     """marginal_f1 with in_domain=True must only include diagonal cells."""
     import scipy.special as sp
 
@@ -2090,10 +2102,10 @@ def test_rq2_in_domain_filter():
     assert abs(mu_cross - expected_cross) < 1e-6, f"cross-domain: got {mu_cross:.4f}, want {expected_cross:.4f}"
     assert abs(mu_all   - expected_all)   < 1e-6, f"all: got {mu_all:.4f}, want {expected_all:.4f}"
     assert mu_in > mu_cross, "in-domain mean must exceed cross-domain when lambda=2.0"
-    logger.info("[test] test_rq2_in_domain_filter PASSED")
+    logger.info("[test] test_in_domain_filter PASSED")
 
 
-def test_rq5_scenario_uses_correct_cells():
+def test_scenario_uses_correct_cells():
     """Verify cell counts match the grid geometry for in-domain and cross-domain."""
     n_m, n_s, n_t, n_p = 2, 2, 2, 2
     count_in, count_cross = 0, 0
@@ -2106,7 +2118,7 @@ def test_rq5_scenario_uses_correct_cells():
 
     assert count_in    == n_m * n_s * n_p,              f"Expected {n_m*n_s*n_p}, got {count_in}"
     assert count_cross == n_m * (n_s*n_t - n_s) * n_p, f"Expected {n_m*(n_s*n_t-n_s)*n_p}, got {count_cross}"
-    logger.info("[test] test_rq5_scenario_uses_correct_cells PASSED")
+    logger.info("[test] test_scenario_uses_correct_cells PASSED")
 
 
 def test_summarise_contrast_values():
@@ -2254,8 +2266,8 @@ def run_all_tests() -> None:
     tests = [
         test_in_domain_string_bool_is_not_flipped,
         test_boundary_per_row_n_and_min_tail_direction,
-        test_rq2_in_domain_filter,
-        test_rq5_scenario_uses_correct_cells,
+        test_in_domain_filter,
+        test_scenario_uses_correct_cells,
         test_summarise_contrast_values,
         test_duplicate_handling_in_assemble,
         test_conflicting_duplicates_raise,

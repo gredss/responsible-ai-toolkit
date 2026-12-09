@@ -46,6 +46,7 @@ from evaluation_engine import (
     EvaluationEngine,
     PERTURBATION_TYPES,
     PERTURBATION_LEVELS,
+    summarize_model_results,
 )
 from perturbation_engine import PerturbationEngine
 from statistical_analyzer import StatisticalAnalyzer
@@ -457,76 +458,11 @@ class EvaluationPipeline:
             'model_summaries': {}
         }
 
+        # Two evaluation bases that must never be compared with each other:
+        #   full test set  -> in-domain and cross-domain (headline numbers)
+        #   matched subset -> Clean / Low / Medium / High (identical headlines)
         for model_name, results in all_results.items():
-            # ── in-domain F1: use the subset clean from perturbation block ──
-            # results['perturbation'][domain]['clean'] is the common-subset
-            # baseline (same N as low/medium/high).  Fall back to in_domain
-            # if the perturbation block is absent.
-            in_domain_f1 = []
-            pert_block = results.get('perturbation', {})
-            if pert_block:
-                for domain, domain_block in pert_block.items():
-                    if domain == 'clean':          # skip the top-level 'clean' key
-                        continue
-                    clean_b = domain_block.get('clean', {})
-                    if clean_b:
-                        in_domain_f1.append(
-                            float(clean_b.get('metrics', {}).get('macro_f1', 0))
-                        )
-            if not in_domain_f1:
-                # fallback: full-test-set in-domain scores
-                for domain, domain_results in results.get('in_domain', {}).items():
-                    in_domain_f1.append(
-                        float(domain_results['metrics']['macro_f1'])
-                    )
-
-            avg_in_domain_f1 = (
-                sum(in_domain_f1) / len(in_domain_f1) if in_domain_f1 else 0.0
-            )
-
-            # ── cross-domain F1 ───────────────────────────────────────────
-            # Keys in results['cross_domain'] are "Source->Target" strings.
-            cross_domain_f1 = []
-            for key, metrics_data in results.get('cross_domain', {}).items():
-                # skip in-domain diagonal (source == target)
-                if '->' in key:
-                    src, tgt = key.split('->', 1)
-                    if src.strip() == tgt.strip():
-                        continue
-                cross_domain_f1.append(
-                    float(metrics_data.get('metrics', {}).get('macro_f1', 0))
-                )
-            avg_cross_domain_f1 = (
-                sum(cross_domain_f1) / len(cross_domain_f1)
-                if cross_domain_f1 else 0.0
-            )
-
-            model_summary = {
-                'avg_in_domain_f1':    avg_in_domain_f1,
-                'avg_cross_domain_f1': avg_cross_domain_f1,
-                'in_domain_f1_scores': in_domain_f1,
-            }
-
-            # ── perturbation F1 ───────────────────────────────────────────
-            # Structure: results['perturbation'][domain]['semantic'][level]
-            if pert_block:
-                perturbation_f1 = []
-                for domain, domain_block in pert_block.items():
-                    if domain == 'clean':
-                        continue
-                    semantic = domain_block.get('semantic', {})
-                    for level in ['low', 'medium', 'high']:
-                        lvl = semantic.get(level, {})
-                        if lvl:
-                            perturbation_f1.append(
-                                float(lvl.get('metrics', {}).get('macro_f1', 0))
-                            )
-                model_summary['avg_perturbation_f1'] = (
-                    sum(perturbation_f1) / len(perturbation_f1)
-                    if perturbation_f1 else 0.0
-                )
-
-            summary['model_summaries'][model_name] = model_summary
+            summary['model_summaries'][model_name] = summarize_model_results(results)
 
         summary['statistical_analysis'] = statistical_analysis
 
@@ -534,22 +470,21 @@ class EvaluationPipeline:
         file_manager.save_json(summary, summary_file)
         logger.info(f"Summary saved to {summary_file}")
 
+        def _fmt(value):
+            return f"{value:.4f}" if value is not None else "n/a"
+
         logger.info("\nEvaluation Summary:")
-        for model_name, metrics in summary['model_summaries'].items():
+        for model_name, m in summary['model_summaries'].items():
             logger.info(f"  {model_name.upper()}:")
+            logger.info(f"    [Full test set, n={m['n_in_domain_test']}]")
+            logger.info(f"      Avg In-Domain Macro-F1:    {_fmt(m['avg_in_domain_f1'])}")
+            logger.info(f"      Avg Cross-Domain Macro-F1: {_fmt(m['avg_cross_domain_f1'])}")
             logger.info(
-                f"    Avg In-Domain Macro-F1 (subset):  "
-                f"{metrics['avg_in_domain_f1']:.4f}"
+                f"    [Matched subset, n={m['n_matched_headlines']}; "
+                "same headlines for every level]"
             )
-            logger.info(
-                f"    Avg Cross-Domain Macro-F1:        "
-                f"{metrics['avg_cross_domain_f1']:.4f}"
-            )
-            if 'avg_perturbation_f1' in metrics:
-                logger.info(
-                    f"    Avg Perturbation Macro-F1:        "
-                    f"{metrics['avg_perturbation_f1']:.4f}"
-                )
+            for label in ('clean', 'low', 'medium', 'high'):
+                logger.info(f"      Macro-F1 {label:<6}: {_fmt(m[f'matched_f1_{label}'])}")
 
         return summary
 
