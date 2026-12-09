@@ -38,13 +38,16 @@ responsible-ai-toolkit/
 │   ├── statistical_analyzer.py      # Bayesian tests, ROPE analysis, bootstrap CI
 │   ├── error_analyzer.py            # Linguistic error pattern analysis for misclassifications
 │   ├── print_evaluation_summary.py  # Pretty-print evaluation results to console / plots
-│   ├── dashboard_app.py             # Interactive Streamlit dashboard
+│   ├── dashboard_app.py             # Interactive Streamlit dashboard (Start here + 6 result tabs)
+│   ├── dashboard_data.py            # Pure-pandas data layer for the dashboard (no streamlit/torch)
+│   ├── dashboard_guide.py           # First-time-user text: intro, steps, glossary, how-to-read help
 │   ├── debug_logger.py              # Configurable debug observability for all pipeline stages
 │   ├── train_pipeline.py            # Training orchestration script (CLI)
 │   ├── evaluate_pipeline.py         # Evaluation orchestration script (CLI)
 │   ├── utils.py                     # Shared helper functions
 │   └── test_suite.py                # End-to-end unit/integration tests (no GPU required)
-├── requirements.txt
+├── requirements.txt                 # Dashboard only (Streamlit Cloud)
+├── requirements-full.txt            # Training, evaluation and Bayesian analysis
 ├── run_base.ipynb                   # Train + evaluate the base model (Colab A100)
 ├── run_large.ipynb                  # Train + evaluate the large model
 ├── run_lite.ipynb                   # Train + evaluate the lite model
@@ -140,7 +143,7 @@ The candidate with the highest similarity ≤ 0.95 is selected.
 ```bash
 git clone https://github.com/gredss/responsible-ai-toolkit
 cd responsible-ai-toolkit
-pip install -r requirements.txt
+pip install -r requirements-full.txt   # use requirements.txt for the dashboard only
 ```
 
 Edit [`src/config.py`](src/config.py) to change model variants, hyperparameters, or output paths.
@@ -184,6 +187,10 @@ python src/evaluate_pipeline.py --model base --skip-perturbation
 ```bash
 streamlit run src/dashboard_app.py
 ```
+
+The dashboard reads `final-result-T4/results/` by default; set `DASHBOARD_RESULTS_DIR` to use another results folder. Result tabs need no GPU or torch; the Live prediction tab needs torch and the per-domain checkpoints (`<ckpt>/<model>/<Domain>/best_model.pt`).
+
+**Two evaluation bases.** `model_comparison.csv` holds two groups of columns that must not be compared with each other: `avg_in_domain_f1` / `avg_cross_domain_f1` use the full test set (150 headlines per domain), while `matched_f1_clean/low/medium/high` use only the headlines perturbed successfully at all three levels, so Clean, Low, Medium and High are scored on identical headlines. In-domain on the full test set remains the main model-performance result.
 
 ### Full end-to-end notebooks (Colab)
 
@@ -245,7 +252,9 @@ Each stage is identified by a bracketed header so output can be grepped by stage
 | `error_analyzer.py` | Identifies linguistic patterns in misclassified headlines (sensational wording, numerical claims, rhetorical questions, named entities, domain jargon) |
 | `debug_logger.py` | Configurable observability layer; all hooks are no-ops unless `DEBUG_PIPELINE=1` or `--debug` is passed |
 | `print_evaluation_summary.py` | Console pretty-printer and matplotlib plots for evaluation results |
-| `dashboard_app.py` | Streamlit UI: single-text prediction, 5×5 heatmap, degradation curves, automated reliability report |
+| `dashboard_app.py` | Streamlit UI: a "Start here" guide tab plus 6 result tabs (Overall accuracy RQ2, New topics with Source/Target Drop RQ1, Reworded headlines RQ3, Statistical evidence, Try a headline RQ4, Summary & downloads). Each tab states its question, a one-line computed result, its evaluation basis and a "How to read this tab" box |
+| `dashboard_guide.py` | All explanatory text of the dashboard (intro, workflow, inputs, glossary, limits, per-tab help) |
+| `dashboard_data.py` | Loads `complete_evaluation.json` and `statistical_analysis.json` and builds the dashboard tables. No streamlit, plotly or torch imports |
 | `train_pipeline.py` | CLI wrapper for end-to-end training |
 | `evaluate_pipeline.py` | CLI wrapper for end-to-end evaluation |
 | `utils.py` | Shared helper functions |

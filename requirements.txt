@@ -1,32 +1,7 @@
-# Core ML/DL Libraries
-torch>=1.10.0
-transformers>=4.20.0
-
-# Data Processing
+# Dependencies for the Streamlit dashboard (src/dashboard_app.py), used by Streamlit Cloud.
+# Training, evaluation and Bayesian analysis need more packages: see requirements-full.txt.
+streamlit>=1.15.0
+plotly>=5.0.0
 pandas>=1.3.0
 numpy>=1.21.0
 scikit-learn>=1.0.0
-
-# Statistical Analysis
-scipy>=1.7.0
-
-# Bayesian Inference (required by statistical_analyzer.py)
-# PyMC 5 uses pytensor as its backend (replaces Theano/Aesara from PyMC 4).
-# ArviZ is used for trace diagnostics, summary statistics, and PPC plots.
-# Install both together to guarantee version compatibility:
-#   pip install "pymc>=5.0,<6.0" "arviz>=0.17"
-pymc>=5.0,<6.0
-arviz>=0.17
-
-# Visualization & Dashboard
-streamlit>=1.15.0
-plotly>=5.0.0
-
-# Utilities
-tqdm>=4.62.0
-
-# Indonesian NLP
-PySastrawi>=0.0.2
-
-# Optional
-# accelerate>=0.20.0  #for faster training with mixed precision

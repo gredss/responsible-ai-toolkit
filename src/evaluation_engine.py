@@ -148,6 +148,92 @@ def calculate_domain_shift_metrics(
     return shift_metrics
 
 
+def split_domain_pair(key) -> Tuple[str, str]:
+    """
+    Return (source, target) for one cross-domain key.
+
+    Cross-domain results are keyed by (source, target) tuples in memory and by
+    "Source->Target" strings after the JSON round-trip; both are accepted.
+    """
+    if isinstance(key, tuple):
+        return key[0], key[1]
+    source, target = key.split("->", 1)
+    return source.strip(), target.strip()
+
+
+def summarize_model_results(results: Dict[str, Any]) -> Dict[str, Any]:
+    """
+    One-model summary of Macro-F1 on TWO evaluation bases that must not be mixed.
+
+    Full test set (every test headline of every domain, 150 per domain):
+        avg_in_domain_f1     mean over the 5 in-domain specialists
+        avg_cross_domain_f1  mean over the 20 off-diagonal source->target pairs
+        in_domain_f1_scores  the 5 in-domain values
+        n_in_domain_test     total headlines behind avg_in_domain_f1
+
+    Matched subset (only headlines perturbed successfully at ALL three levels, so
+    Clean, Low, Medium and High are scored on identical headlines):
+        matched_f1_clean / _low / _medium / _high   mean over domains
+        matched_drop_low / _medium / _high          clean minus level
+        n_matched_headlines                         headlines behind each of the above
+        avg_perturbation_f1                         mean of low, medium, high
+
+    The matched-subset values are NOT comparable with the full-test values: the
+    subset is a different (and smaller) set of headlines. Compare Clean with
+    Low/Medium/High (same headlines), or in-domain with cross-domain (same basis),
+    never a full-test value with a matched-subset value.
+
+    All means are unweighted over domains (or pairs). A value is None when the
+    corresponding block is missing from ``results``.
+    """
+    def _mean(values):
+        return float(sum(values) / len(values)) if values else None
+
+    in_domain = results.get('in_domain', {})
+    in_f1 = [float(v['metrics']['macro_f1']) for v in in_domain.values()]
+
+    cross_f1 = []
+    for key, value in results.get('cross_domain', {}).items():
+        source, target = split_domain_pair(key)
+        if source != target:
+            cross_f1.append(float(value['metrics']['macro_f1']))
+
+    summary: Dict[str, Any] = {
+        'avg_in_domain_f1':    _mean(in_f1),
+        'avg_cross_domain_f1': _mean(cross_f1),
+        'in_domain_f1_scores': in_f1,
+        'n_in_domain_test':    int(sum(v.get('num_samples', 0) for v in in_domain.values())),
+    }
+
+    clean_f1, level_f1, n_matched = [], {lv: [] for lv in PERTURBATION_LEVELS}, 0
+    for block in results.get('perturbation', {}).values():
+        if not isinstance(block, dict) or 'clean' not in block:
+            continue
+        clean = block['clean']
+        clean_f1.append(float(clean['metrics']['macro_f1']))
+        n_matched += int(clean.get('common_ids_count', clean.get('num_samples', 0)))
+        for lv in PERTURBATION_LEVELS:
+            level_block = block.get('semantic', {}).get(lv)
+            if level_block:
+                level_f1[lv].append(float(level_block['metrics']['macro_f1']))
+
+    matched_clean = _mean(clean_f1)
+    summary['matched_f1_clean'] = matched_clean
+    for lv in PERTURBATION_LEVELS:
+        level_mean = _mean(level_f1[lv])
+        summary[f'matched_f1_{lv}'] = level_mean
+        summary[f'matched_drop_{lv}'] = (
+            matched_clean - level_mean
+            if matched_clean is not None and level_mean is not None else None
+        )
+    summary['n_matched_headlines'] = n_matched
+    summary['avg_perturbation_f1'] = _mean(
+        [summary[f'matched_f1_{lv}'] for lv in PERTURBATION_LEVELS
+         if summary[f'matched_f1_{lv}'] is not None]
+    )
+    return summary
+
+
 def calculate_prediction_flip(
     clean_predictions,
     perturbed_predictions,
