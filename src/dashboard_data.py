@@ -38,18 +38,18 @@ SEQUENCE: List[str] = ["clean"] + LEVELS
 
 METRIC_LABELS: Dict[str, str] = {
     "macro_f1": "Macro-F1",
-    "accuracy": "Accuracy",
+    "accuracy": "Akurasi",
     "macro_precision": "Macro-precision",
     "macro_recall": "Macro-recall",
 }
 
 FULL_TEST_NOTE = (
-    "Full test set (150 headlines per domain). Not comparable with the matched-subset "
-    "numbers on the Perturbation tab."
+    "Set uji penuh (150 judul per domain). Angkanya tidak bisa dibandingkan dengan angka "
+    "subset sepadan pada tab judul dengan kata diganti."
 )
 MATCHED_NOTE = (
-    "Matched subset: only headlines perturbed successfully at all three levels, so Clean, "
-    "Low, Medium and High use identical headlines. Not comparable with the full-test numbers."
+    "Subset sepadan: hanya judul yang berhasil diganti kata-katanya pada ketiga level, sehingga Clean, "
+    "Low, Medium, dan High memakai judul yang identik. Angkanya tidak bisa dibandingkan dengan angka set uji penuh."
 )
 
 
@@ -174,8 +174,8 @@ def domain_shift_summary(all_results: Dict[str, Dict[str, Any]],
         table = domain_shift_table(results, metric)
         if table.empty:
             continue
-        rows.append({"model": model, "mean SD": table["SD"].mean(), "mean TD": table["TD"].mean(),
-                     "pairs": len(table)})
+        rows.append({"model": model, "rata-rata SD": table["SD"].mean(), "rata-rata TD": table["TD"].mean(),
+                     "pasangan": len(table)})
     return pd.DataFrame(rows)
 
 
@@ -189,15 +189,15 @@ def full_test_vs_matched_tables(all_results: Dict[str, Dict[str, Any]]) -> Tuple
         s = summarize_model_results(results)
         full_rows.append({
             "model": model,
-            "in-domain Macro-F1": s["avg_in_domain_f1"],
-            "cross-domain Macro-F1": s["avg_cross_domain_f1"],
-            "headlines (in-domain)": s["n_in_domain_test"],
+            "Macro-F1 in-domain": s["avg_in_domain_f1"],
+            "Macro-F1 cross-domain": s["avg_cross_domain_f1"],
+            "jumlah judul (in-domain)": s["n_in_domain_test"],
         })
         matched_rows.append({
             "model": model,
             "Clean": s["matched_f1_clean"], "Low": s["matched_f1_low"],
             "Medium": s["matched_f1_medium"], "High": s["matched_f1_high"],
-            "headlines": s["n_matched_headlines"],
+            "jumlah judul": s["n_matched_headlines"],
         })
     return pd.DataFrame(full_rows), pd.DataFrame(matched_rows)
 
@@ -262,26 +262,46 @@ def contrast_groups(contrast_keys: List[str]) -> List[Tuple[str, List[str]]]:
         return [k for k in contrast_keys if pred(k)]
 
     groups = [
-        ("RQ1 domain shift: in-domain minus cross-domain gap per model",
+        ("RQ1 pergeseran domain: selisih in-domain dikurangi cross-domain untuk tiap model",
          _select(lambda k: k.endswith("_in_vs_cross") or k.startswith("interaction_domainshift_"))),
-        ("RQ2 in-domain vs cross-domain (positive = in-domain higher)",
+        ("RQ2 in-domain vs cross-domain (positif = in-domain lebih tinggi)",
          _select(lambda k: k == "in_domain_vs_cross_domain")),
-        ("RQ2 (supporting) model variants (positive = first model higher)",
+        ("RQ2 (pendukung) antarvarian model (positif = model pertama lebih tinggi)",
          _select(lambda k: k.startswith("model_") and not k.endswith("_in_vs_cross"))),
-        ("RQ3 perturbation level (positive = F1 drops)",
+        ("RQ3 level perturbasi (positif = F1 turun)",
          _select(lambda k: k.startswith("clean_vs_") or k in ("low_vs_medium", "medium_vs_high"))),
-        ("RQ3 (interaction) model x perturbation",
+        ("RQ3 (interaksi) model x perturbasi",
          _select(lambda k: k.startswith("interaction_degradation_"))),
-        ("RQ3 (interaction) perturbation x scenario (positive = in-domain drops more)",
+        ("RQ3 (interaksi) perturbasi x skenario (positif = in-domain turun lebih besar)",
          _select(lambda k: k.startswith("interaction_scenario_"))),
     ]
     return [(title, keys) for title, keys in groups if keys]
 
 
+_NOTE_TRANSLATIONS = [
+    (r"^(\w+) has higher F1 than (\w+) \(common cells only\)", r"\1 punya F1 lebih tinggi daripada \2 (hanya sel yang sama)"),
+    (r"^in-domain has higher F1 than cross-domain \(expected\)\. In-domain uses diagonal cells; cross-domain uses off-diagonal cells\.",
+     "in-domain punya F1 lebih tinggi daripada cross-domain (sesuai harapan). In-domain memakai sel diagonal; cross-domain memakai sel di luar diagonal."),
+    (r"^(\w+) has higher F1 in-domain than cross-domain \(domain-shift gap\)\. Smaller gap = more robust to domain shift\.",
+     r"\1 punya F1 in-domain lebih tinggi daripada cross-domain (selisih pergeseran domain). Selisih lebih kecil = lebih tahan terhadap pergeseran domain."),
+    (r"^(\w+) has LARGER domain-shift gap than (\w+)", r"\1 punya selisih pergeseran domain LEBIH BESAR daripada \2"),
+    (r"^F1 drops from (\w+) to (\w+) \(degradation\)\. Common cells only\.", r"F1 turun dari \1 ke \2 (penurunan kinerja). Hanya sel yang sama."),
+    (r"^F1 drops from (\w+) to (\w+) perturbation\.", r"F1 turun dari \1 ke \2 (perturbasi)."),
+    (r"^(\w+) degrades MORE than (\w+) at (\w+)\.", r"\1 turun LEBIH BESAR daripada \2 pada level \3."),
+    (r"^in-domain degrades MORE than cross-domain at (\w+)\. Negative = cross-domain degrades more \(expected direction\)\.",
+     r"in-domain turun LEBIH BESAR daripada cross-domain pada level \1. Negatif = cross-domain turun lebih besar (arah yang diharapkan)."),
+]
+
+
 def _positive_means(note: str) -> str:
-    """direction_note from the results, minus the unfilled '{m1}' placeholder some notes contain."""
+    """direction_note from the results, minus the unfilled '{m1}' placeholder, in Indonesian."""
     note = re.sub(r"\s*\(i\.e\. \{m1\}[^)]*\)", "", note or "")
-    return re.sub(r"^Positive = ", "", note).strip()
+    note = re.sub(r"^Positive = ", "", note).strip()
+    for pattern, repl in _NOTE_TRANSLATIONS:
+        translated, count = re.subn(pattern, repl, note)
+        if count:
+            return translated
+    return note
 
 
 def contrasts_table(contrasts: Dict[str, Any], keys: List[str]) -> pd.DataFrame:
@@ -289,11 +309,11 @@ def contrasts_table(contrasts: Dict[str, Any], keys: List[str]) -> pd.DataFrame:
     for key in keys:
         c = contrasts[key]
         rows.append({
-            "contrast": key, "mean": c["mean"],
-            "95% CI lower": c["ci_95_lower"], "95% CI upper": c["ci_95_upper"],
+            "perbandingan": key, "mean": c["mean"],
+            "95% CI bawah": c["ci_95_lower"], "95% CI atas": c["ci_95_upper"],
             "P(>0)": c["prob_positive"],
-            "clear effect": "yes" if not (c["ci_95_lower"] <= 0 <= c["ci_95_upper"]) else "no",
-            "a positive value means": _positive_means(c.get("direction_note", "")),
+            "efek jelas": "ya" if not (c["ci_95_lower"] <= 0 <= c["ci_95_upper"]) else "tidak",
+            "nilai positif berarti": _positive_means(c.get("direction_note", "")),
         })
     return pd.DataFrame(rows)
 
@@ -304,7 +324,7 @@ def contrasts_table(contrasts: Dict[str, Any], keys: List[str]) -> pd.DataFrame:
 
 def _range(values: List[float]) -> str:
     lo, hi = min(values), max(values)
-    return f"{lo:.3f}" if abs(hi - lo) < 5e-4 else f"{lo:.3f} to {hi:.3f}"
+    return f"{lo:.3f}" if abs(hi - lo) < 5e-4 else f"{lo:.3f} sampai {hi:.3f}"
 
 
 def overview_takeaway(all_results: Dict[str, Dict[str, Any]]) -> str:
@@ -315,8 +335,8 @@ def overview_takeaway(all_results: Dict[str, Dict[str, Any]]) -> str:
     in_f1 = [s["avg_in_domain_f1"] for s in sums]
     cross_f1 = [s["avg_cross_domain_f1"] for s in sums]
     return (
-        f"Macro-F1 is {_range(in_f1)} when a model is tested on its own topic and {_range(cross_f1)} "
-        f"on another topic (gap {_range([a - b for a, b in zip(in_f1, cross_f1)])})."
+        f"Macro-F1 sebesar {_range(in_f1)} saat model diuji pada topiknya sendiri dan {_range(cross_f1)} "
+        f"pada topik lain (selisih {_range([a - b for a, b in zip(in_f1, cross_f1)])}), dihitung dari ketiga model."
     )
 
 
@@ -328,8 +348,8 @@ def domain_shift_takeaway(results: Dict[str, Any], metric: str = "macro_f1") -> 
     best = pairs.loc[pairs["SD"].idxmin()]
     label = METRIC_LABELS[metric]
     return (
-        f"Largest Source Drop ({label}): {worst['source']} to {worst['target']} "
-        f"({worst['SD']:.3f}). Smallest: {best['source']} to {best['target']} ({best['SD']:+.3f})."
+        f"Source Drop ({label}) terbesar: {worst['source']} ke {worst['target']} "
+        f"({worst['SD']:.3f}). Terkecil: {best['source']} ke {best['target']} ({best['SD']:+.3f})."
     )
 
 
@@ -338,9 +358,9 @@ def perturbation_takeaway(results: Dict[str, Any]) -> str:
     if s["matched_f1_clean"] is None or s["matched_f1_high"] is None:
         return ""
     return (
-        f"On the same {s['n_matched_headlines']} headlines, Macro-F1 goes from Clean {s['matched_f1_clean']:.3f} "
-        f"to Low {s['matched_f1_low']:.3f}, Medium {s['matched_f1_medium']:.3f} and High {s['matched_f1_high']:.3f} "
-        f"(Clean minus High = {s['matched_drop_high']:+.3f})."
+        f"Pada {s['n_matched_headlines']} judul yang sama, Macro-F1 bergerak dari Clean {s['matched_f1_clean']:.3f} "
+        f"ke Low {s['matched_f1_low']:.3f}, Medium {s['matched_f1_medium']:.3f}, dan High {s['matched_f1_high']:.3f} "
+        f"(Clean dikurangi High = {s['matched_drop_high']:+.3f})."
     )
 
 
@@ -351,8 +371,8 @@ def bayesian_takeaway(statistics: Optional[Dict[str, Any]]) -> str:
              if not (c["ci_95_lower"] <= 0 <= c["ci_95_upper"])]
     total = len(statistics["contrasts"])
     return (
-        f"{len(clear)} of {total} comparisons have a 95% interval that excludes 0 "
-        f"({', '.join(clear) if clear else 'none'}). For the rest the data cannot separate the effect from zero."
+        f"{len(clear)} dari {total} perbandingan memiliki interval 95% yang tidak memuat 0 "
+        f"({', '.join(clear) if clear else 'tidak ada'}). Pada sisanya, data belum bisa membedakan efeknya dari nol."
     )
 
 
@@ -362,52 +382,52 @@ def bayesian_takeaway(statistics: Optional[Dict[str, Any]]) -> str:
 
 def reliability_findings(all_results: Dict[str, Dict[str, Any]],
                          statistics: Optional[Dict[str, Any]] = None) -> List[str]:
-    """Plain-language findings. No verdicts such as 'production ready' are made."""
+    """Temuan dalam bahasa sehari-hari. Tidak ada vonis seperti 'siap produksi'."""
     findings: List[str] = []
 
     for model, results in all_results.items():
         s = summarize_model_results(results)
         if s["avg_in_domain_f1"] is not None and s["avg_cross_domain_f1"] is not None:
             findings.append(
-                f"[{model}, full test set] Macro-F1 is {s['avg_in_domain_f1']:.3f} in-domain and "
-                f"{s['avg_cross_domain_f1']:.3f} cross-domain "
-                f"(gap {s['avg_in_domain_f1'] - s['avg_cross_domain_f1']:.3f})."
+                f"[{model}, set uji penuh] Macro-F1 sebesar {s['avg_in_domain_f1']:.3f} pada in-domain dan "
+                f"{s['avg_cross_domain_f1']:.3f} pada cross-domain "
+                f"(selisih {s['avg_in_domain_f1'] - s['avg_cross_domain_f1']:.3f})."
             )
         shift = domain_shift_summary({model: results})
         if not shift.empty:
             findings.append(
-                f"[{model}, full test set] mean Source Drop = Target Drop = "
-                f"{shift['mean SD'].iloc[0]:.3f} Macro-F1 over {int(shift['pairs'].iloc[0])} pairs."
+                f"[{model}, set uji penuh] rata-rata Source Drop = Target Drop = "
+                f"{shift['rata-rata SD'].iloc[0]:.3f} Macro-F1 dari {int(shift['pasangan'].iloc[0])} pasangan."
             )
         if s["matched_f1_clean"] is not None and s["matched_f1_high"] is not None:
             findings.append(
-                f"[{model}, matched subset of {s['n_matched_headlines']} headlines] Macro-F1 goes "
+                f"[{model}, subset sepadan {s['n_matched_headlines']} judul] Macro-F1 bergerak dari "
                 f"Clean {s['matched_f1_clean']:.3f}, Low {s['matched_f1_low']:.3f}, "
-                f"Medium {s['matched_f1_medium']:.3f}, High {s['matched_f1_high']:.3f} "
-                f"(Clean minus High = {s['matched_drop_high']:.3f})."
+                f"Medium {s['matched_f1_medium']:.3f}, ke High {s['matched_f1_high']:.3f} "
+                f"(Clean dikurangi High = {s['matched_drop_high']:.3f})."
             )
 
     if statistics and statistics.get("contrasts"):
         c = statistics["contrasts"].get("in_domain_vs_cross_domain")
         if c:
             findings.append(
-                f"[Bayesian] in-domain minus cross-domain Macro-F1 = {c['mean']:.3f} "
-                f"(95% CI {c['ci_95_lower']:.3f} to {c['ci_95_upper']:.3f})."
+                f"[Bayesian] Macro-F1 in-domain dikurangi cross-domain = {c['mean']:.3f} "
+                f"(CI 95% {c['ci_95_lower']:.3f} sampai {c['ci_95_upper']:.3f})."
             )
         for level in LEVELS:
             c = statistics["contrasts"].get(f"clean_vs_{level}")
             if c:
-                verdict = "excludes 0" if not (c["ci_95_lower"] <= 0 <= c["ci_95_upper"]) else "includes 0"
+                verdict = "tidak memuat 0" if not (c["ci_95_lower"] <= 0 <= c["ci_95_upper"]) else "memuat 0"
                 findings.append(
-                    f"[Bayesian] Clean minus {level.capitalize()} = {c['mean']:.4f} "
-                    f"(95% CI {c['ci_95_lower']:.4f} to {c['ci_95_upper']:.4f}, the interval {verdict})."
+                    f"[Bayesian] Clean dikurangi {level.capitalize()} = {c['mean']:.4f} "
+                    f"(CI 95% {c['ci_95_lower']:.4f} sampai {c['ci_95_upper']:.4f}; interval {verdict})."
                 )
         if statistics.get("status"):
-            findings.append(f"[Bayesian] model status: {statistics['status']}.")
+            findings.append(f"[Bayesian] status model: {statistics['status']}.")
 
     findings.append(
-        "Limits: one seed and one checkpoint per model and domain; perturbation results use the "
-        "subset of headlines that could be perturbed at all three levels, and label validity after "
-        "word substitution was not checked by humans."
+        "Keterbatasan: satu seed dan satu checkpoint per model dan domain; hasil perturbasi hanya memakai "
+        "judul yang berhasil diganti pada ketiga level, dan kesesuaian label setelah penggantian kata "
+        "belum diperiksa secara manual."
     )
     return findings

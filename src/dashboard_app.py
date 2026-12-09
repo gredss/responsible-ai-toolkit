@@ -13,13 +13,13 @@ limits) followed by six result tabs. Tabs 1 to 3 use the FULL TEST SET, tab 3's
 Clean/Low/Medium/High use the MATCHED SUBSET; the two bases are never mixed in one table
 or chart. All explanatory text lives in dashboard_guide.py.
 
-    Start here             what this is, how to use it, glossary, limits
-    1. Overall accuracy    RQ2  in-domain vs cross-domain
-    2. New topics          RQ1  5x5 matrix, Source Drop and Target Drop
-    3. Reworded headlines  RQ3  Clean / Low / Medium / High on identical headlines
-    4. Statistical evidence     Bayesian contrasts (Macro-F1)
-    5. Try a headline      RQ4  classify (and optionally reword) a typed headline
-    6. Summary & downloads plain-language findings and downloads
+    Mulai di sini                apa ini, cara memakai, glosarium, keterbatasan
+    1. Akurasi keseluruhan       RQ2  in-domain vs cross-domain
+    2. Topik baru                RQ1  matriks 5x5, Source Drop dan Target Drop
+    3. Judul dengan kata diganti RQ3  Clean / Low / Medium / High pada judul yang identik
+    4. Bukti statistik           kontras Bayesian (Macro-F1)
+    5. Coba judul sendiri        RQ4  klasifikasi (dan penggantian kata) judul yang diketik
+    6. Ringkasan & unduhan       temuan dalam bahasa sehari-hari dan unduhan
 
 Only tab 5 needs torch, transformers and the trained checkpoints; they are imported lazily,
 so every other tab works on a machine without a GPU.
@@ -53,7 +53,7 @@ MODEL_COLORS = {"base": "#1f77b4", "large": "#d62728", "lite": "#2ca02c"}
 # CACHED LOADERS
 # ─────────────────────────────────────────────────────────────────────────────
 
-@st.cache_data(show_spinner="Loading evaluation results ...")
+@st.cache_data(show_spinner="Memuat hasil evaluasi ...")
 def _load_results(root: str) -> Dict[str, Dict[str, Any]]:
     return dd.load_all_results(root)
 
@@ -63,7 +63,7 @@ def _load_statistics(root: str) -> Optional[Dict[str, Any]]:
     return dd.load_statistics(root)
 
 
-@st.cache_resource(show_spinner="Loading model checkpoint ...")
+@st.cache_resource(show_spinner="Memuat checkpoint model ...")
 def _load_specialist(model: str, checkpoint_path: str):
     """Load one domain specialist. torch / transformers are imported here, not at module level."""
     from model_trainer import ModelTrainer
@@ -72,7 +72,7 @@ def _load_specialist(model: str, checkpoint_path: str):
     return trainer
 
 
-@st.cache_resource(show_spinner="Loading perturbation engine (IndoBERT + thesaurus) ...")
+@st.cache_resource(show_spinner="Memuat mesin perturbasi (IndoBERT + tesaurus) ...")
 def _load_perturbation_engine(thesaurus_path: str):
     from perturbation_engine import PerturbationEngine
     return PerturbationEngine(thesaurus_path=thesaurus_path)
@@ -84,21 +84,21 @@ def _load_perturbation_engine(thesaurus_path: str):
 
 def _fmt_table(df: pd.DataFrame, fmt: str = "{:.4f}"):
     numeric = df.select_dtypes("number").columns
-    return df.style.format({c: fmt for c in numeric if not str(c).startswith(("headlines", "n", "pairs"))})
+    return df.style.format({c: fmt for c in numeric if not str(c).startswith(("jumlah judul", "n", "pasangan"))})
 
 
 def _pick_metric(key: str) -> str:
     """Metric selector showing the readable label and returning the results key (e.g. macro_f1)."""
     label = st.selectbox(
-        "Metric", list(dd.METRIC_LABELS.values()), key=key,
-        help="Macro-F1 is the main metric of this study. See 'Glossary' on the Start here tab.",
+        "Metrik", list(dd.METRIC_LABELS.values()), key=key,
+        help="Macro-F1 adalah metrik utama penelitian ini. Lihat 'Glosarium' di tab Mulai di sini.",
     )
     return next(k for k, v in dd.METRIC_LABELS.items() if v == label)
 
 
 def _basis_banner(kind: str):
     (st.info if kind == "full" else st.warning)(
-        ("Evaluation set: **full test set**. " if kind == "full" else "Evaluation set: **matched subset**. ")
+        ("Set evaluasi: **set uji penuh**. " if kind == "full" else "Set evaluasi: **subset sepadan**. ")
         + (dd.FULL_TEST_NOTE if kind == "full" else dd.MATCHED_NOTE)
     )
 
@@ -106,13 +106,13 @@ def _basis_banner(kind: str):
 def _header(title: str, question: str, takeaway: str = ""):
     """Tab heading: the question the tab answers, then a one-line result computed from the data."""
     st.subheader(title)
-    st.markdown(f"**Question:** {question}")
+    st.markdown(f"**Pertanyaan:** {question}")
     if takeaway:
-        st.success(f"**Result in one line:** {takeaway}")
+        st.success(f"**Hasilnya dalam satu kalimat:** {takeaway}")
 
 
 def _how_to_read(text: str, expanded: bool = False):
-    with st.expander("How to read this tab", expanded=expanded):
+    with st.expander("Cara membaca tab ini", expanded=expanded):
         st.markdown(text)
 
 
@@ -130,48 +130,48 @@ def render_start(all_results: Dict[str, Dict[str, Any]], statistics: Optional[Di
     st.markdown(gd.WHAT_IS_THIS)
 
     s = dd.summarize_model_results(all_results[model])
-    st.markdown(f"#### Key numbers for the **{model}** model (change the model in the sidebar)")
+    st.markdown(f"#### Angka kunci untuk model **{model}** (ganti model di sidebar)")
     c1, c2, c3 = st.columns(3)
     if s["avg_in_domain_f1"] is not None:
-        c1.metric("Macro-F1 on its own topic", f"{s['avg_in_domain_f1']:.3f}",
-                  help="In-domain, full test set (750 headlines). The main performance result.")
+        c1.metric("Macro-F1 pada topik sendiri", f"{s['avg_in_domain_f1']:.3f}",
+                  help="In-domain, set uji penuh (750 judul). Hasil kinerja utama.")
     if s["avg_cross_domain_f1"] is not None:
-        c2.metric("Macro-F1 on another topic", f"{s['avg_cross_domain_f1']:.3f}",
-                  help="Cross-domain, full test set, average over 20 source-to-target pairs.")
+        c2.metric("Macro-F1 pada topik lain", f"{s['avg_cross_domain_f1']:.3f}",
+                  help="Cross-domain, set uji penuh, rata-rata dari 20 pasangan sumber-ke-target.")
     if s["matched_drop_high"] is not None:
-        c3.metric("Score change when 30% of words are replaced", f"{-s['matched_drop_high']:+.3f}",
-                  help="Macro-F1 at High minus Clean, on the same matched headlines. "
-                       "A negative number means the score dropped. Computed on a different set of "
-                       "headlines than the two numbers on the left, so do not subtract them.")
-    st.caption("1.000 would be perfect. The first two numbers use the full test set; the third uses the "
-               "matched subset (see 'Two sets of headlines' below).")
+        c3.metric("Perubahan skor saat 30% kata diganti", f"{-s['matched_drop_high']:+.3f}",
+                  help="Macro-F1 pada High dikurangi Clean, pada judul sepadan yang sama. "
+                       "Angka negatif berarti skor turun. Dihitung pada set judul yang berbeda "
+                       "dari dua angka di sebelah kiri, jadi jangan dikurangkan satu sama lain.")
+    st.caption("Skor 1 berarti sempurna. Dua angka pertama memakai set uji penuh; angka ketiga memakai "
+               "subset sepadan (lihat 'Dua set judul' di bawah).")
 
-    st.markdown("#### What is in this dashboard")
+    st.markdown("#### Isi dashboard ini")
     st.dataframe(
-        pd.DataFrame(gd.TAB_GUIDE, columns=["Tab", "Question it answers", "What you can do", "Extra setup?"]),
+        pd.DataFrame(gd.TAB_GUIDE, columns=["Tab", "Pertanyaan yang dijawab", "Yang bisa dilakukan", "Perlu persiapan tambahan?"]),
         hide_index=True,
     )
 
-    st.markdown("#### How to use it, step by step")
+    st.markdown("#### Cara memakainya, langkah demi langkah")
     for number, (step, detail) in enumerate(gd.STEPS, start=1):
         st.markdown(f"**{number}. {step}** {detail}")
 
-    st.markdown("#### The data and the models")
+    st.markdown("#### Data dan model")
     st.markdown(gd.DATA_AND_MODELS)
     for name in all_results:
         st.markdown(f"- **{name}**: {gd.MODEL_BLURBS.get(name, name)}")
 
-    st.markdown("#### What you need to provide")
+    st.markdown("#### Yang perlu Anda siapkan")
     st.markdown(gd.INPUTS)
 
-    st.markdown("#### Two sets of headlines (important when reading numbers)")
+    st.markdown("#### Dua set judul (penting saat membaca angka)")
     st.markdown(gd.TWO_BASES)
 
-    with st.expander("Glossary: what the terms mean", expanded=False):
+    with st.expander("Glosarium: arti istilah yang dipakai", expanded=False):
         for term, meaning in gd.GLOSSARY:
             st.markdown(f"**{term}**: {meaning}")
 
-    st.markdown("#### Limits of this study")
+    st.markdown("#### Keterbatasan penelitian ini")
     for item in gd.LIMITS:
         st.markdown(f"- {item}")
 
@@ -182,45 +182,46 @@ def render_start(all_results: Dict[str, Dict[str, Any]], statistics: Optional[Di
 
 def render_overview(all_results: Dict[str, Dict[str, Any]]):
     table = dd.scenario_metrics_table(all_results)
-    _header("1. Overall accuracy: own topic vs a new topic (RQ2)",
-            "How much worse is each model on a topic it was not trained on?",
+    _header("1. Akurasi keseluruhan: topik sendiri vs topik baru (RQ2)",
+            "Seberapa jauh kinerja tiap model menurun pada topik yang tidak dipelajarinya?",
             dd.overview_takeaway(all_results))
     _basis_banner("full")
     _how_to_read(gd.OVERVIEW_HELP)
     if table.empty:
-        st.warning("No in-domain / cross-domain results found.")
+        st.warning("Hasil in-domain / cross-domain tidak ditemukan.")
         return
 
-    metric = st.selectbox("Metric", list(dd.METRIC_LABELS.values()), index=0, key="ov_metric",
-                          help="Macro-F1 is the main metric of this study.")
+    metric = st.selectbox("Metrik", list(dd.METRIC_LABELS.values()), index=0, key="ov_metric",
+                          help="Macro-F1 adalah metrik utama penelitian ini.")
     sub = table[table["metric"] == metric]
     fig = go.Figure()
-    fig.add_bar(x=sub["model"], y=sub["in_domain"], name="Own topic (in-domain, 5 specialists)")
-    fig.add_bar(x=sub["model"], y=sub["cross_domain"], name="Another topic (cross-domain, 20 pairs)")
+    fig.add_bar(x=sub["model"], y=sub["in_domain"], name="Topik sendiri (in-domain, 5 spesialis)")
+    fig.add_bar(x=sub["model"], y=sub["cross_domain"], name="Topik lain (cross-domain, 20 pasangan)")
     fig.update_layout(barmode="group", yaxis_title=metric, xaxis_title="Model",
                       yaxis_range=[0.7, 1.0], height=380, legend=dict(orientation="h", y=-0.25))
     st.plotly_chart(fig)
-    st.caption("The vertical axis starts at 0.7 so small differences are visible; bar heights are not proportional to the score.")
+    st.caption("Sumbu vertikal dimulai dari 0.7 agar selisih kecil terlihat; tinggi batang tidak sebanding dengan skor.")
 
-    st.markdown("**All four metrics**")
+    st.markdown("**Keempat metrik**")
     pivot = table.pivot_table(index=["model", "metric"], values=["in_domain", "cross_domain", "gap"])
     pivot = pivot[["in_domain", "cross_domain", "gap"]].reset_index().rename(columns={
-        "in_domain": "own topic", "cross_domain": "another topic", "gap": "gap (own minus another)"})
+        "in_domain": "topik sendiri", "cross_domain": "topik lain", "gap": "selisih (sendiri dikurangi lain)",
+        "metric": "metrik"})
     st.dataframe(_fmt_table(pivot), hide_index=True)
 
-    st.markdown("**Macro-F1 on each topic's own test set (in-domain)**")
+    st.markdown("**Macro-F1 pada set uji tiap topik sendiri (in-domain)**")
     rows = [
         {"model": m, **{d: r["in_domain"][d]["metrics"]["macro_f1"] for d in dd.domains_of(r)}}
         for m, r in all_results.items()
     ]
     st.dataframe(_fmt_table(pd.DataFrame(rows)), hide_index=True)
 
-    with st.expander("The same numbers in the layout of model_comparison.csv"):
+    with st.expander("Angka yang sama dalam susunan model_comparison.csv"):
         full, matched = dd.full_test_vs_matched_tables(all_results)
-        st.caption("Full test set (own topic and another topic)")
+        st.caption("Set uji penuh (topik sendiri dan topik lain)")
         st.dataframe(_fmt_table(full), hide_index=True)
-        st.caption("Matched subset (Clean / Low / Medium / High use identical headlines; "
-                   "do not compare with the table above)")
+        st.caption("Subset sepadan (Clean / Low / Medium / High memakai judul yang identik; "
+                   "jangan dibandingkan dengan tabel di atas)")
         st.dataframe(_fmt_table(matched), hide_index=True)
 
 
@@ -230,13 +231,13 @@ def render_overview(all_results: Dict[str, Dict[str, Any]]):
 
 def render_domain_shift(all_results: Dict[str, Dict[str, Any]], model: str):
     results = all_results[model]
-    st.subheader("2. New topics: where does performance drop? (RQ1)")
-    st.markdown(f"**Question:** when a specialist trained on one topic is used on another, how much does it lose? "
-                f"(showing the **{model}** model; change it in the sidebar)")
+    st.subheader("2. Topik baru: di mana kinerja menurun? (RQ1)")
+    st.markdown(f"**Pertanyaan:** saat spesialis yang dilatih pada satu topik dipakai pada topik lain, seberapa besar kinerjanya turun? "
+                f"(menampilkan model **{model}**; ganti di sidebar)")
     metric_key = _pick_metric("ds_metric")
     takeaway = dd.domain_shift_takeaway(results, metric_key)
     if takeaway:
-        st.success(f"**Result in one line:** {takeaway}")
+        st.success(f"**Hasilnya dalam satu kalimat:** {takeaway}")
     _basis_banner("full")
     _how_to_read(gd.SHIFT_HELP)
 
@@ -245,33 +246,34 @@ def render_domain_shift(all_results: Dict[str, Dict[str, Any]], model: str):
         z=matrix.values, x=list(matrix.columns), y=list(matrix.index),
         colorscale=HEATMAP_COLORSCALE, text=matrix.values, texttemplate="%{text:.3f}",
         colorbar=dict(title=dd.METRIC_LABELS[metric_key]),
-        hovertemplate="Trained on: %{y}<br>Tested on: %{x}<br>score: %{z:.4f}<extra></extra>",
+        hovertemplate="Dilatih pada: %{y}<br>Diuji pada: %{x}<br>skor: %{z:.4f}<extra></extra>",
     ))
     fig.update_layout(
-        title=f"{model}: {dd.METRIC_LABELS[metric_key]} of each specialist on each topic",
-        xaxis_title="Tested on (target topic)", yaxis_title="Trained on (source topic)", height=480,
+        title=f"{model}: {dd.METRIC_LABELS[metric_key]} tiap spesialis pada tiap topik",
+        xaxis_title="Diuji pada (topik target)", yaxis_title="Dilatih pada (topik sumber)", height=480,
     )
     st.plotly_chart(fig)
-    st.caption("The diagonal is the model on its own topic. Green = higher score, red = lower.")
+    st.caption("Diagonal adalah model pada topiknya sendiri. Hijau = skor lebih tinggi, merah = lebih rendah.")
 
     diag = np.diag(matrix.values)
     off = matrix.values[~np.eye(len(matrix), dtype=bool)]
     c1, c2, c3 = st.columns(3)
-    c1.metric("Own topic (diagonal)", f"{diag.mean():.4f}", help="Average of the 5 cells on the diagonal.")
-    c2.metric("Another topic (off-diagonal)", f"{off.mean():.4f}", help="Average of the 20 other cells.")
-    c3.metric("Gap", f"{diag.mean() - off.mean():.4f}", help="Own topic minus another topic.")
+    c1.metric("Topik sendiri (diagonal)", f"{diag.mean():.4f}", help="Rata-rata dari 5 sel pada diagonal.")
+    c2.metric("Topik lain (di luar diagonal)", f"{off.mean():.4f}", help="Rata-rata dari 20 sel lainnya.")
+    c3.metric("Selisih", f"{diag.mean() - off.mean():.4f}", help="Topik sendiri dikurangi topik lain.")
 
-    st.markdown(f"**Average Source Drop and Target Drop over the 20 pairs ({dd.METRIC_LABELS[metric_key]}, all models)**")
+    st.markdown(f"**Rata-rata Source Drop dan Target Drop dari 20 pasangan ({dd.METRIC_LABELS[metric_key]}, semua model)**")
     st.dataframe(_fmt_table(dd.domain_shift_summary(all_results, metric_key)), hide_index=True)
     st.caption(
-        "The two averages are always equal, because every topic is the source 4 times and the target 4 times. "
-        "They differ for an individual pair; see the table below."
+        "Kedua rata-rata selalu sama, karena setiap topik menjadi sumber 4 kali dan target 4 kali. "
+        "Pada tiap pasangan keduanya bisa berbeda; lihat tabel di bawah."
     )
 
     pairs = dd.domain_shift_table(results, metric_key)
-    with st.expander(f"Source Drop and Target Drop for each of the 20 pairs ({model})"):
-        st.caption("Sorted from the largest Source Drop. SD (%) and TD (%) are the drops relative to the starting score.")
-        st.dataframe(_fmt_table(pairs.sort_values("SD", ascending=False), "{:.4f}"), hide_index=True)
+    with st.expander(f"Source Drop dan Target Drop untuk tiap 20 pasangan ({model})"):
+        st.caption("Diurutkan dari Source Drop terbesar. SD (%) dan TD (%) adalah penurunan relatif terhadap skor awal.")
+        st.dataframe(_fmt_table(pairs.sort_values("SD", ascending=False).rename(
+            columns={"source": "sumber", "target": "target"}), "{:.4f}"), hide_index=True)
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -279,17 +281,17 @@ def render_domain_shift(all_results: Dict[str, Dict[str, Any]], model: str):
 # ─────────────────────────────────────────────────────────────────────────────
 
 def render_perturbation(all_results: Dict[str, Dict[str, Any]], model: str):
-    st.subheader("3. Reworded headlines: does swapping words for synonyms hurt? (RQ3)")
-    st.markdown(f"**Question:** if 10%, 20% or 30% of the words are replaced by synonyms, does the model still "
-                f"classify the headline the same way? (detail tables show the **{model}** model)")
+    st.subheader("3. Judul dengan kata diganti: apakah penggantian sinonim merugikan? (RQ3)")
+    st.markdown(f"**Pertanyaan:** bila 10%, 20%, atau 30% kata diganti sinonim, apakah model masih "
+                f"mengklasifikasikan judul dengan cara yang sama? (tabel rinci menampilkan model **{model}**)")
     metric_key = _pick_metric("pt_metric")
     takeaway = dd.perturbation_takeaway(all_results[model])
     if takeaway:
-        st.success(f"**Result in one line ({model}):** {takeaway}")
+        st.success(f"**Hasilnya dalam satu kalimat ({model}):** {takeaway}")
     _basis_banner("matched")
     _how_to_read(gd.PERTURB_HELP)
 
-    st.markdown("**Score at each level, averaged over topics (all models)**")
+    st.markdown("**Skor pada tiap level, dirata-rata dari semua topik (semua model)**")
     fig = go.Figure()
     for name, res in all_results.items():
         for scenario, dash in (("in_domain", "solid"), ("cross_domain", "dot")):
@@ -298,46 +300,48 @@ def render_perturbation(all_results: Dict[str, Dict[str, Any]], model: str):
                 fig.add_scatter(
                     x=[LEVEL_LABELS[s] for s in dd.SEQUENCE], y=[curve[s] for s in dd.SEQUENCE],
                     mode="lines+markers",
-                    name=f"{name}, {'own topic' if scenario == 'in_domain' else 'another topic'}",
+                    name=f"{name}, {'topik sendiri' if scenario == 'in_domain' else 'topik lain'}",
                     line=dict(color=MODEL_COLORS.get(name), dash=dash, width=3),
                 )
-    fig.update_layout(yaxis_title=dd.METRIC_LABELS[metric_key], xaxis_title="Share of words replaced",
+    fig.update_layout(yaxis_title=dd.METRIC_LABELS[metric_key], xaxis_title="Persentase kata yang diganti",
                       height=420, legend=dict(orientation="h", y=-0.3))
     st.plotly_chart(fig)
-    st.caption("Solid line = own topic (in-domain), dotted line = another topic (cross-domain). "
-               "A flat line means the rewording made no measurable difference.")
+    st.caption("Garis penuh = topik sendiri (in-domain), garis titik-titik = topik lain (cross-domain). "
+               "Garis yang datar berarti penggantian kata tidak membawa perbedaan yang terukur.")
 
-    st.markdown(f"**{model}: how much did the score change? (Clean minus level; positive = the score dropped)**")
+    st.markdown(f"**{model}: seberapa besar skor berubah? (Clean dikurangi level; positif = skor turun)**")
     drops = []
     for scenario in ("in_domain", "cross_domain"):
         rows = dd.perturbation_rows(all_results[model], scenario, metric_key)
         if rows.empty:
             continue
         drops.append({
-            "scenario": "own topic" if scenario == "in_domain" else "another topic",
-            "rows": len(rows), "headlines per row (mean)": rows["n"].mean(),
+            "skenario": "topik sendiri" if scenario == "in_domain" else "topik lain",
+            "baris": len(rows), "judul per baris (rata-rata)": rows["n"].mean(),
             "Clean": rows["clean"].mean(),
             **{f"Clean - {lv.capitalize()}": rows[f"drop_{lv}"].mean() for lv in dd.LEVELS},
             **{f"flip % {lv}": rows[f"flip_{lv}"].mean() for lv in dd.LEVELS},
         })
     st.dataframe(pd.DataFrame(drops).style.format(precision=4), hide_index=True)
-    st.caption("flip % = share of predictions that changed compared with the Clean prediction on the same headline.")
+    st.caption("flip % = persentase prediksi yang berubah dibandingkan prediksi Clean pada judul yang sama.")
 
-    scenario_label = st.radio("Show detail for", ["in-domain (own topic)", "cross-domain (another topic)"],
+    scenario_label = st.radio("Tampilkan rincian untuk", ["in-domain (topik sendiri)", "cross-domain (topik lain)"],
                               horizontal=True, key="pt_detail")
     scenario = "in_domain" if scenario_label.startswith("in-domain") else "cross_domain"
     detail = dd.perturbation_rows(all_results[model], scenario, metric_key)
     if not detail.empty:
-        st.caption("One row per topic (own topic) or per source-to-target pair (another topic). "
-                   "n = number of matched headlines in the row.")
-        st.dataframe(detail.style.format(precision=4), hide_index=True)
+        st.caption("Satu baris per topik (topik sendiri) atau per pasangan sumber-ke-target (topik lain). "
+                   "n = jumlah judul sepadan pada baris tersebut.")
+        st.dataframe(detail.rename(columns={"source": "sumber", **{f"drop_{lv}": f"Clean - {lv}" for lv in dd.LEVELS},
+                                            **{f"flip_{lv}": f"flip % {lv}" for lv in dd.LEVELS}})
+                     .style.format(precision=4), hide_index=True)
 
-    with st.expander("Why is Clean different from the number on tab 1?"):
+    with st.expander("Mengapa Clean berbeda dari angka di tab 1?"):
         st.write(
-            "Clean is re-scored on exactly the headlines kept for Low, Medium and High. "
-            "That makes Clean versus Low/Medium/High a like-for-like comparison. "
-            "Do not compare this Clean value with the own-topic value on tab 1: "
-            "that one is computed on the full test set (a different set of headlines)."
+            "Clean dinilai ulang tepat pada judul-judul yang dipertahankan untuk Low, Medium, dan High. "
+            "Dengan begitu, perbandingan Clean dengan Low/Medium/High benar-benar sepadan. "
+            "Jangan bandingkan nilai Clean ini dengan nilai topik sendiri di tab 1: "
+            "nilai itu dihitung pada set uji penuh (set judul yang berbeda)."
         )
 
 
@@ -346,43 +350,43 @@ def render_perturbation(all_results: Dict[str, Dict[str, Any]], model: str):
 # ─────────────────────────────────────────────────────────────────────────────
 
 def render_bayesian(statistics: Optional[Dict[str, Any]]):
-    _header("4. Statistical evidence: which differences are real?",
-            "Can the differences in tabs 1 to 3 be told apart from noise?",
+    _header("4. Bukti statistik: perbedaan mana yang nyata?",
+            "Apakah perbedaan pada tab 1 sampai 3 bisa dibedakan dari kebetulan?",
             dd.bayesian_takeaway(statistics))
     if not statistics:
-        st.warning("No statistical_analysis.json found in the results folder. "
-                   "Run run_bayesian_statistics.ipynb to create it, or choose another results folder in the sidebar.")
+        st.warning("File statistical_analysis.json tidak ditemukan di folder hasil. "
+                   "Jalankan run_bayesian_statistics.ipynb untuk membuatnya, atau pilih folder hasil lain di sidebar.")
         return
     st.warning(
-        "Evaluation set: **matched subset**. 300 observations = 3 models x 25 source/target pairs x 4 conditions. "
-        "One seed and one checkpoint per cell."
+        "Set evaluasi: **subset sepadan**. 300 observasi = 3 model x 25 pasangan sumber/target x 4 kondisi. "
+        "Satu seed dan satu checkpoint per sel."
     )
     _how_to_read(gd.BAYES_HELP)
 
     conv = statistics.get("convergence", {})
-    st.markdown("**Was the statistical model fitted reliably?**")
+    st.markdown("**Apakah model statistik berhasil dipasang dengan andal?**")
     c1, c2, c3, c4 = st.columns(4)
     c1.metric("Status", statistics.get("status", "?"),
-              help="'completed_with_warnings' means sampling was fine but the model does not reproduce every feature of the data (see below).")
-    c2.metric("R-hat max", f"{conv.get('rhat_max', float('nan')):.4f}", help="Wanted: at most 1.01.")
+              help="'completed_with_warnings' berarti sampling berjalan baik, tetapi model belum mereproduksi semua ciri data (lihat di bawah).")
+    c2.metric("R-hat max", f"{conv.get('rhat_max', float('nan')):.4f}", help="Yang diharapkan: paling tinggi 1.01.")
     c3.metric("ESS bulk min", f"{conv.get('ess_bulk_min', float('nan')):.0f}",
-              help="Effective number of independent draws; larger is better.")
-    c4.metric("Divergences", conv.get("n_divergences", "?"), help="Wanted: 0.")
+              help="Jumlah sampel yang efektif independen; makin besar makin baik.")
+    c4.metric("Divergences", conv.get("n_divergences", "?"), help="Yang diharapkan: 0.")
     fit = statistics.get("model_fit", {})
     if fit.get("ppc_fit_issues"):
         st.caption(
-            "Warning: the model does not reproduce the most extreme scores "
-            f"({', '.join(fit['ppc_fit_issues'])}). The comparisons below are about averages, "
-            "so this is expected to matter little, but that was not tested."
+            "Peringatan: model belum mereproduksi skor yang paling ekstrem "
+            f"({', '.join(fit['ppc_fit_issues'])}). Perbandingan di bawah membahas rata-rata, "
+            "jadi dampaknya diperkirakan kecil, tetapi hal ini belum diuji."
         )
 
     contrasts = statistics.get("contrasts", {})
-    st.markdown("**Comparisons (each row is one comparison)**")
+    st.markdown("**Perbandingan (satu baris = satu perbandingan)**")
     for title, keys in dd.contrast_groups(list(contrasts)):
         st.markdown(f"**{title}**")
         st.dataframe(
             dd.contrasts_table(contrasts, keys).style.format(
-                {"mean": "{:+.4f}", "95% CI lower": "{:+.4f}", "95% CI upper": "{:+.4f}", "P(>0)": "{:.3f}"}
+                {"mean": "{:+.4f}", "95% CI bawah": "{:+.4f}", "95% CI atas": "{:+.4f}", "P(>0)": "{:.3f}"}
             ),
             hide_index=True,
         )
@@ -393,75 +397,75 @@ def render_bayesian(statistics: Optional[Dict[str, Any]]):
 # ─────────────────────────────────────────────────────────────────────────────
 
 def render_live_prediction(model: str):
-    st.subheader("5. Try a headline (RQ4)")
-    st.markdown(f"**Question:** what does a trained model say about a headline I type? "
-                f"(uses the **{model}** model; change it in the sidebar)")
+    st.subheader("5. Coba judul sendiri (RQ4)")
+    st.markdown(f"**Pertanyaan:** apa kata model terlatih tentang judul yang saya ketik? "
+                f"(memakai model **{model}**; ganti di sidebar)")
     _how_to_read(gd.LIVE_HELP)
 
     repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    with st.expander("Settings: where the checkpoints and the thesaurus are"):
-        ck_root = st.text_input("Checkpoint folder", value=os.environ.get("DASHBOARD_CHECKPOINT_DIR", os.path.join(repo, "checkpoints")),
-                                help="Expected layout: <folder>/<model>/<Domain>/best_model.pt")
-        thesaurus = st.text_input("Thesaurus file (dict.json)", value=os.path.join(repo, "dataset", "data", "dict.json"),
-                                  help="Used only if you tick 'Also reword it'.")
+    with st.expander("Pengaturan: lokasi checkpoint dan tesaurus"):
+        ck_root = st.text_input("Folder checkpoint", value=os.environ.get("DASHBOARD_CHECKPOINT_DIR", os.path.join(repo, "checkpoints")),
+                                help="Susunan yang diharapkan: <folder>/<model>/<Domain>/best_model.pt")
+        thesaurus = st.text_input("File tesaurus (dict.json)", value=os.path.join(repo, "dataset", "data", "dict.json"),
+                                  help="Hanya dipakai bila Anda mencentang 'Ganti juga kata-katanya'.")
 
     found = [d for d in DOMAINS if os.path.exists(os.path.join(ck_root, model, d, "best_model.pt"))]
-    st.markdown("**Is this tab ready to use?**")
+    st.markdown("**Apakah tab ini siap dipakai?**")
     st.markdown(
-        f"- {'OK' if _torch_available() else 'Missing'}: `torch` and `transformers` installed\n"
-        f"- {'OK' if found else 'Missing'}: trained checkpoints for **{model}** ({len(found)} of {len(DOMAINS)} domains found)\n"
-        f"- {'OK' if os.path.exists(thesaurus) else 'Missing'}: thesaurus file (only needed for rewording)"
+        f"- {'Siap' if _torch_available() else 'Belum ada'}: `torch` dan `transformers` terpasang\n"
+        f"- {'Siap' if found else 'Belum ada'}: checkpoint terlatih untuk **{model}** ({len(found)} dari {len(DOMAINS)} domain ditemukan)\n"
+        f"- {'Siap' if os.path.exists(thesaurus) else 'Belum ada'}: file tesaurus (hanya perlu untuk penggantian kata)"
     )
     if not _torch_available() or not found:
         st.info(
-            "This tab is optional. Every other tab works without it. To enable it: "
-            "(1) `pip install torch transformers`; "
-            "(2) copy the trained checkpoints to the checkpoint folder so that "
-            f"`<folder>/{model}/<Domain>/best_model.pt` exists (or set `DASHBOARD_CHECKPOINT_DIR`); "
-            "(3) reload this page."
+            "Tab ini bersifat opsional. Semua tab lain tetap berfungsi tanpanya. Untuk mengaktifkannya: "
+            "(1) jalankan `pip install torch transformers`; "
+            "(2) salin checkpoint terlatih ke folder checkpoint sehingga "
+            f"`<folder>/{model}/<Domain>/best_model.pt` tersedia (atau atur `DASHBOARD_CHECKPOINT_DIR`); "
+            "(3) muat ulang halaman ini."
         )
         return
 
-    st.markdown("**Step 1: choose a domain specialist**")
-    domain = st.selectbox("Domain specialist", found, key="live_domain",
-                          help="Each specialist was trained on one news topic. Pick the topic closest to your headline.")
+    st.markdown("**Langkah 1: pilih spesialis domain**")
+    domain = st.selectbox("Spesialis domain", found, key="live_domain",
+                          help="Setiap spesialis dilatih pada satu topik berita. Pilih topik yang paling dekat dengan judul Anda.")
     ckpt = os.path.join(ck_root, model, domain, "best_model.pt")
 
-    st.markdown("**Step 2: enter a headline (Indonesian)**")
-    options = ["Type my own"] + list(gd.EXAMPLE_HEADLINES)
-    choice = st.selectbox("Start from an example", options, key="live_example",
-                          help="Examples are real headlines from the dataset.")
+    st.markdown("**Langkah 2: masukkan judul (berbahasa Indonesia)**")
+    options = ["Ketik sendiri"] + list(gd.EXAMPLE_HEADLINES)
+    choice = st.selectbox("Mulai dari contoh", options, key="live_example",
+                          help="Contoh-contoh ini adalah judul asli dari dataset.")
     example = gd.EXAMPLE_HEADLINES.get(choice)
     if example:
-        st.caption(f"This example is from the {example[0]} domain; choose that specialist above for the best match.")
-    text = st.text_area("Headline", value=example[1] if example else "", height=100,
+        st.caption(f"Contoh ini berasal dari domain {example[0]}; pilih spesialis itu di atas agar paling sesuai.")
+    text = st.text_area("Judul", value=example[1] if example else "", height=100,
                         placeholder="Masukkan judul berita ...", key=f"live_text_{choice}")
 
-    st.markdown("**Step 3 (optional): reword it**")
-    use_perturbation = st.checkbox("Also reword it (replace words with synonyms)",
-                                   help="Applies the same synonym substitution used in the experiment.")
-    level_label = st.selectbox("How many words to replace", [LEVEL_LABELS[x] for x in dd.LEVELS]) if use_perturbation else None
+    st.markdown("**Langkah 3 (opsional): ganti kata-katanya**")
+    use_perturbation = st.checkbox("Ganti juga kata-katanya (diganti dengan sinonim)",
+                                   help="Memakai penggantian sinonim yang sama seperti pada eksperimen.")
+    level_label = st.selectbox("Berapa banyak kata yang diganti", [LEVEL_LABELS[x] for x in dd.LEVELS]) if use_perturbation else None
     level = next((k for k in dd.LEVELS if LEVEL_LABELS[k] == level_label), None)
 
-    st.markdown("**Step 4: run**")
-    if not st.button("Analyze", type="primary"):
+    st.markdown("**Langkah 4: jalankan**")
+    if not st.button("Analisis", type="primary"):
         return
     if not text.strip():
-        st.warning("Enter a headline first.")
+        st.warning("Masukkan judul terlebih dahulu.")
         return
 
     try:
         trainer = _load_specialist(model, ckpt)
-    except Exception as exc:  # missing torch, bad checkpoint, no network for the tokenizer ...
-        st.error(f"Could not load the model: {exc}")
+    except Exception as exc:  # torch tidak ada, checkpoint rusak, tokenizer tidak bisa diunduh ...
+        st.error(f"Model tidak bisa dimuat: {exc}")
         return
 
     pred, proba = trainer.predict([text])
     label, conf = int(pred[0]), float(proba[0][int(pred[0])])
-    st.markdown("**Result**")
+    st.markdown("**Hasil**")
     c1, c2 = st.columns(2)
-    c1.metric("Prediction (original headline)", "Clickbait" if label == 1 else "Non-clickbait")
-    c2.metric("Confidence", f"{conf:.1%}", help="The model's own probability for this prediction. Not a guarantee that it is correct.")
+    c1.metric("Prediksi (judul asli)", "Clickbait" if label == 1 else "Non-clickbait")
+    c2.metric("Tingkat keyakinan", f"{conf:.1%}", help="Probabilitas dari model itu sendiri untuk prediksi ini. Bukan jaminan bahwa prediksinya benar.")
 
     if not use_perturbation:
         return
@@ -469,34 +473,34 @@ def render_live_prediction(model: str):
         engine = _load_perturbation_engine(thesaurus)
         meta = engine.apply_perturbation_with_metadata(text, level)
     except Exception as exc:
-        st.error(f"Could not reword the headline: {exc}")
+        st.error(f"Kata-kata judul tidak bisa diganti: {exc}")
         return
 
-    st.markdown(f"**Reworded headline ({LEVEL_LABELS[level]})**")
+    st.markdown(f"**Judul setelah kata diganti ({LEVEL_LABELS[level]})**")
     st.write(meta["perturbed_text"])
     if not meta["perturbation_success"]:
         st.warning(
-            f"Rewording did not meet all success criteria ({meta.get('feasibility_reason', 'n/a')}); "
-            f"{meta['words_changed']} of {meta['total_words']} words changed. In the experiment such "
-            "headlines are excluded from the matched subset."
+            f"Penggantian kata tidak memenuhi semua kriteria keberhasilan ({meta.get('feasibility_reason', 'n/a')}); "
+            f"{meta['words_changed']} dari {meta['total_words']} kata berubah. Pada eksperimen, judul "
+            "seperti ini dikeluarkan dari subset sepadan."
         )
-    changes = [{"original": r["original"], "replacement": r["replacement"],
-                "similarity (cosine)": r["word_cosine_similarity"]} for r in meta.get("replacements", [])]
+    changes = [{"kata asli": r["original"], "pengganti": r["replacement"],
+                "kemiripan (cosine)": r["word_cosine_similarity"]} for r in meta.get("replacements", [])]
     if changes:
-        st.caption("Words that were replaced")
-        st.dataframe(pd.DataFrame(changes).style.format({"similarity (cosine)": "{:.3f}"}), hide_index=True)
+        st.caption("Kata yang diganti")
+        st.dataframe(pd.DataFrame(changes).style.format({"kemiripan (cosine)": "{:.3f}"}), hide_index=True)
 
     p_pred, p_proba = trainer.predict([meta["perturbed_text"]])
     p_label, p_conf = int(p_pred[0]), float(p_proba[0][int(p_pred[0])])
     c1, c2 = st.columns(2)
-    c1.metric("Prediction (reworded headline)", "Clickbait" if p_label == 1 else "Non-clickbait",
-              delta="changed" if p_label != label else "unchanged", delta_color="inverse" if p_label != label else "off")
-    c2.metric("Confidence", f"{p_conf:.1%}", delta=f"{p_conf - conf:+.1%}")
+    c1.metric("Prediksi (judul setelah kata diganti)", "Clickbait" if p_label == 1 else "Non-clickbait",
+              delta="berubah" if p_label != label else "tetap", delta_color="inverse" if p_label != label else "off")
+    c2.metric("Tingkat keyakinan", f"{p_conf:.1%}", delta=f"{p_conf - conf:+.1%}")
 
     fig = go.Figure()
-    fig.add_bar(name="Original", x=["Non-clickbait", "Clickbait"], y=list(map(float, proba[0])))
-    fig.add_bar(name="Reworded", x=["Non-clickbait", "Clickbait"], y=list(map(float, p_proba[0])))
-    fig.update_layout(barmode="group", yaxis_title="Probability", height=300)
+    fig.add_bar(name="Asli", x=["Non-clickbait", "Clickbait"], y=list(map(float, proba[0])))
+    fig.add_bar(name="Kata diganti", x=["Non-clickbait", "Clickbait"], y=list(map(float, p_proba[0])))
+    fig.update_layout(barmode="group", yaxis_title="Probabilitas", height=300)
     st.plotly_chart(fig)
 
 
@@ -505,21 +509,21 @@ def render_live_prediction(model: str):
 # ─────────────────────────────────────────────────────────────────────────────
 
 def render_reliability(all_results: Dict[str, Dict[str, Any]], statistics: Optional[Dict[str, Any]]):
-    _header("6. Summary & downloads", "What are the main findings, in plain language?")
+    _header("6. Ringkasan & unduhan", "Apa temuan utamanya, dalam bahasa sehari-hari?")
     st.markdown(gd.SUMMARY_HELP)
     findings = dd.reliability_findings(all_results, statistics)
     for line in findings:
         st.markdown(f"- {line}")
 
-    st.markdown("**Download**")
+    st.markdown("**Unduh**")
     full, matched = dd.full_test_vs_matched_tables(all_results)
     c1, c2 = st.columns(2)
-    c1.download_button("Findings (.txt)", "\n".join(findings), "reliability_summary.txt", "text/plain")
+    c1.download_button("Temuan (.txt)", "\n".join(findings), "reliability_summary.txt", "text/plain")
     c2.download_button(
-        "Model comparison (.csv)",
-        full.merge(matched, on="model", suffixes=(" [full test]", " [matched subset]")).to_csv(index=False),
+        "Perbandingan model (.csv)",
+        full.merge(matched, on="model", suffixes=(" [set uji penuh]", " [subset sepadan]")).to_csv(index=False),
         "model_comparison_split.csv", "text/csv",
-        help="Columns are tagged [full test] or [matched subset]; do not compare across the two groups.",
+        help="Kolom diberi tag [set uji penuh] atau [subset sepadan]; jangan dibandingkan antar kedua kelompok.",
     )
 
 
@@ -528,39 +532,39 @@ def render_reliability(all_results: Dict[str, Dict[str, Any]], statistics: Optio
 # ─────────────────────────────────────────────────────────────────────────────
 
 def main():
-    st.set_page_config(page_title="Clickbait detection reliability", layout="wide")
+    st.set_page_config(page_title="Keandalan deteksi clickbait", layout="wide")
     st.title(gd.APP_TITLE)
 
     with st.sidebar:
-        st.header("About")
-        st.caption("Results of three IndoBERT clickbait detectors on Indonesian news headlines. "
-                   "New here? Open the **Start here** tab.")
+        st.header("Tentang")
+        st.caption("Hasil tiga detektor clickbait IndoBERT pada judul berita berbahasa Indonesia. "
+                   "Baru pertama kali? Buka tab **Mulai di sini**.")
         default_root = dd.find_results_root(dd.candidate_results_roots(__file__))
-        with st.expander("Advanced: results folder"):
-            root = st.text_input("Results folder", value=default_root,
-                                 help="Folder that contains base/, large/, lite/ and statistical_analysis/. "
-                                      "Found automatically; change it only to load other results.")
+        with st.expander("Lanjutan: folder hasil"):
+            root = st.text_input("Folder hasil", value=default_root,
+                                 help="Folder yang berisi base/, large/, lite/, dan statistical_analysis/. "
+                                      "Ditemukan otomatis; ubah hanya bila ingin memuat hasil lain.")
 
     all_results = _load_results(root) if root else {}
     if not all_results:
         st.error(
-            f"No <model>/complete_evaluation.json found under '{root}'. "
-            "Open 'Advanced: results folder' in the sidebar and enter the folder that contains base/, large/ and lite/ "
-            "(or set the DASHBOARD_RESULTS_DIR environment variable and restart)."
+            f"File <model>/complete_evaluation.json tidak ditemukan di '{root}'. "
+            "Buka 'Lanjutan: folder hasil' di sidebar dan isi dengan folder yang berisi base/, large/, dan lite/ "
+            "(atau atur variabel lingkungan DASHBOARD_RESULTS_DIR lalu jalankan ulang)."
         )
         return
     statistics = _load_statistics(root)
 
     with st.sidebar:
         model = st.selectbox(
-            "Model to inspect", list(all_results),
-            help="Used by the heatmap (tab 2), the detail tables (tab 3) and the live demo (tab 5). "
-                 "Tabs 1, 4 and 6 always show all models.",
+            "Model yang ditinjau", list(all_results),
+            help="Dipakai oleh heatmap (tab 2), tabel rinci (tab 3), dan demo langsung (tab 5). "
+                 "Tab 1, 4, dan 6 selalu menampilkan semua model.",
         )
         st.caption(gd.MODEL_BLURBS.get(model, model))
         st.divider()
-        st.caption("Loaded models: " + ", ".join(all_results))
-        st.caption("Statistical results: " + ("found" if statistics else "not found (tab 4 will be empty)"))
+        st.caption("Model yang dimuat: " + ", ".join(all_results))
+        st.caption("Hasil statistik: " + ("ditemukan" if statistics else "tidak ditemukan (tab 4 akan kosong)"))
 
     tabs = st.tabs(gd.TABS)
     with tabs[0]:

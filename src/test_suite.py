@@ -1533,8 +1533,8 @@ class TestDashboardData(unittest.TestCase):
         import dashboard_data as dd
         results = _make_fake_results()
         full, matched = dd.full_test_vs_matched_tables({"base": results})
-        self.assertEqual(list(matched.columns), ["model", "Clean", "Low", "Medium", "High", "headlines"])
-        self.assertIn("in-domain Macro-F1", full.columns)
+        self.assertEqual(list(matched.columns), ["model", "Clean", "Low", "Medium", "High", "jumlah judul"])
+        self.assertIn("Macro-F1 in-domain", full.columns)
         self.assertEqual(len(dd.cross_domain_matrix(results)), len(DOMAINS))
         self.assertFalse(dd.scenario_metrics_table({"base": results}).empty)
 
@@ -1548,8 +1548,8 @@ class TestDashboardData(unittest.TestCase):
                     "td_macro_f1": 0.05, "td_macro_f1_pct": 5.0,
                 })
         findings = dd.reliability_findings({"base": results})
-        self.assertTrue(any("full test set" in f for f in findings))
-        self.assertTrue(any("matched subset" in f for f in findings))
+        self.assertTrue(any("set uji penuh" in f for f in findings))
+        self.assertTrue(any("subset sepadan" in f for f in findings))
 
 
 class TestDashboardGuide(unittest.TestCase):
@@ -1565,7 +1565,7 @@ class TestDashboardGuide(unittest.TestCase):
         self.assertIn(f"{pe.SIM_MIN:.2f}", text)
         self.assertIn(f"{pe.SIM_MAX:.2f}", text)
         for level, share in pe.PERTURBATION_INTENSITIES.items():
-            self.assertIn(f"{int(share * 100)} %", text)
+            self.assertIn(f"{int(share * 100)}%", text)
 
     def test_tab_guide_covers_every_result_tab(self):
         import dashboard_guide as gd
@@ -1575,7 +1575,7 @@ class TestDashboardGuide(unittest.TestCase):
     def test_glossary_defines_the_terms_the_app_uses(self):
         import dashboard_guide as gd
         terms = " ".join(t for t, _ in gd.GLOSSARY)
-        for needed in ("Macro-F1", "Source Drop", "Target Drop", "In-domain", "Cross-domain", "Perturbation", "credible interval"):
+        for needed in ("Macro-F1", "Source Drop", "Target Drop", "In-domain", "Cross-domain", "Perturbasi", "Credible interval"):
             self.assertIn(needed, terms)
 
     def test_example_headlines_exist_in_the_dataset(self):
@@ -1596,7 +1596,7 @@ class TestDashboardGuide(unittest.TestCase):
             if "domain_shift" in value:
                 value["domain_shift"].update({"sd_macro_f1": 0.05, "sd_macro_f1_pct": 5.0,
                                               "td_macro_f1": 0.05, "td_macro_f1_pct": 5.0})
-        self.assertIn("gap", dd.overview_takeaway({"base": results}))
+        self.assertIn("selisih", dd.overview_takeaway({"base": results}))
         self.assertIn("Source Drop", dd.domain_shift_takeaway(results))
         self.assertIn("Clean", dd.perturbation_takeaway(results))
         self.assertEqual(dd.bayesian_takeaway(None), "")
@@ -1606,8 +1606,8 @@ class TestDashboardGuide(unittest.TestCase):
         c = {"k": {"mean": 0.1, "ci_95_lower": 0.0, "ci_95_upper": 0.2, "prob_positive": 0.9,
                    "direction_note": "Positive = base has LARGER gap than large (i.e. {m1} less robust)."}}
         table = dd.contrasts_table(c, ["k"])
-        self.assertNotIn("{m1}", table["a positive value means"].iloc[0])
-        self.assertEqual(table["clear effect"].iloc[0], "no")
+        self.assertNotIn("{m1}", table["nilai positif berarti"].iloc[0])
+        self.assertEqual(table["efek jelas"].iloc[0], "tidak")
 
 
 class TestDashboardAppRegression(unittest.TestCase):
