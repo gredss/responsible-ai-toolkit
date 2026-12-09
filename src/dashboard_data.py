@@ -44,11 +44,11 @@ METRIC_LABELS: Dict[str, str] = {
 }
 
 FULL_TEST_NOTE = (
-    "Set uji penuh (150 judul per domain). Angkanya tidak bisa dibandingkan dengan angka "
+    "Terdiri dari 150 judul per domain. Angkanya tidak bisa dibandingkan dengan angka "
     "subset sepadan pada tab judul dengan kata diganti."
 )
 MATCHED_NOTE = (
-    "Subset sepadan: hanya judul yang berhasil diganti kata-katanya pada ketiga level, sehingga Clean, "
+    "Hanya judul yang berhasil diganti kata-katanya pada ketiga level, sehingga Clean, "
     "Low, Medium, dan High memakai judul yang identik. Angkanya tidak bisa dibandingkan dengan angka set uji penuh."
 )
 
