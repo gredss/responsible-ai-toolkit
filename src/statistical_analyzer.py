@@ -286,7 +286,7 @@ def assemble_observations(all_results: Dict[str, Dict[str, Any]]) -> pd.DataFram
         f1_match = np.allclose(
             f1_values,
             f1_values[0],
-            atol=0.0001,
+            atol=0,
             rtol=0
         )
 
@@ -551,9 +551,9 @@ def fit_model(
 
     # Resolve pair_mode (supporting pair_effect boolean for backward compatibility)
     mode = str(pair_mode).upper() 
-    if mode not in ("A", "B", "C", "D"):
+    if mode not in ("A", "B", "C", "D", "E"):
         raise ValueError(
-            f"Invalid pair_mode: {mode!r}. Must be 'A', 'B', 'C', or 'D'."
+            f"Invalid pair_mode: {mode!r}. Must be 'A', 'B', 'C', 'D', or 'E'."
         )
         
     os.makedirs(output_dir, exist_ok=True)
@@ -614,11 +614,12 @@ def fit_model(
         "targets":    targets,
         "conditions": conditions,
         "pair_mode":  mode,
-        "pair_effect": mode in ("B", "C", "D"),
+        "pair_effect": mode in ("B", "C", "D", "E"),
     }
-    if mode in ("B", "C", "D") and sources != targets:
-        raise ValueError("pair_mode B/C needs identical source and target level lists "
-                         f"(got {sources} vs {targets}).")
+    if mode in ("B", "C", "D", "E") and sources != targets:
+        raise ValueError(
+            "pair modes B/C/D/E require identical source and target domains"
+        )
 
     n_m = len(models)
     n_s = len(sources)
@@ -730,6 +731,20 @@ def fit_model(
             )
             pair_term = w_st[m_idx, s_idx, t_idx]
 
+        elif mode == "E":
+            sigma_w = pm.HalfNormal("sigma_w", sigma=0.3)
+            w_raw = pm.Normal(
+                "w_raw",
+                mu=0.0,
+                sigma=1.0,
+                shape=(n_m, n_s, n_t),
+            )
+            w_st = pm.Deterministic(
+                "w_st",
+                w_raw * sigma_w * (1.0 - np.eye(n_s, n_t))[None, :, :],
+            )
+            pair_term = w_st[m_idx, s_idx, t_idx]
+            
         else:
             pair_term = 0.0
 
