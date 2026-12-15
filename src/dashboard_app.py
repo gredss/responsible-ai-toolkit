@@ -52,130 +52,40 @@ MODEL_COLORS = {"base": "#3b82f6", "large": "#ef4444", "lite": "#22c55e"}
 
 CUSTOM_CSS = """
 <style>
-/* Main Background and Typography */
-.stApp {
-    background-color: #0e1117;
-    color: #fafafa;
-    font-family: "Source Sans Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-}
-
-/* Sidebar styling */
-[data-testid="stSidebar"] {
-    background-color: #262730;
-    border-right: 1px solid rgba(255, 255, 255, 0.1);
-}
-[data-testid="stSidebar"] hr {
-    border-color: rgba(255, 255, 255, 0.1) !important;
-}
-
-/* Base custom boxes */
+/* Tidak ada warna latar/teks/ukuran font global: semua mengikuti tema Streamlit
+   (terang/gelap) dan ukuran default. Kotak memakai currentColor supaya otomatis
+   kontras di kedua tema. */
 .st-box {
-    background-color: #1a1d24;
-    border: 1px solid rgba(250, 250, 250, 0.12);
+    background-color: color-mix(in srgb, currentColor 5%, transparent);
+    border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
     border-radius: 0.5rem;
     padding: 1rem;
     margin-bottom: 1rem;
 }
-
-.st-insight {
-    background-color: rgba(16, 185, 129, 0.12);
-    border-left: 0.25rem solid #10b981;
+.st-insight, .st-info-box, .st-warning-box {
+    border-left: 0.25rem solid;
     border-radius: 0.35rem;
     padding: 0.85rem 1rem;
-    color: #f1f5f9;
-    font-size: 0.85rem;
     line-height: 1.5;
     margin-bottom: 1rem;
 }
+.st-insight { background-color: rgba(16, 185, 129, 0.14); border-left-color: #10b981; }
+.st-info-box { background-color: rgba(28, 131, 225, 0.14); border-left-color: #1c83e1; }
+.st-warning-box { background-color: rgba(255, 171, 0, 0.16); border-left-color: #ffab00; }
 
-.st-info-box {
-    background-color: rgba(0, 104, 201, 0.18);
-    border-left: 0.25rem solid #0068c9;
-    border-radius: 0.35rem;
-    padding: 0.75rem 0.9rem;
-    color: #f1f5f9;
-    font-size: 0.82rem;
-    line-height: 1.5;
-    margin-bottom: 0.85rem;
-}
+/* Teks pendukung dan angka besar (ukuran kata kunci CSS, bukan angka tetap) */
+.st-muted { font-size: smaller; opacity: 0.7; }
+.st-value { font-size: x-large; font-weight: 700; }
+.st-value-mono { font-size: x-large; font-weight: 700; font-family: monospace; }
+.st-accent { color: #1c83e1; }
+.st-good { color: #09ab3b; }
+.st-bad { color: #ff4b4b; }
 
-.st-warning-box {
-    background-color: rgba(255, 171, 0, 0.16);
-    border-left: 0.25rem solid #ffab00;
-    border-radius: 0.35rem;
-    padding: 0.85rem 1rem;
-    color: #fef3c7;
-    font-size: 0.85rem;
-    line-height: 1.5;
-    margin-bottom: 1rem;
-}
-
-/* Metric card styling */
-div[data-testid="stMetric"] {
-    background-color: #1a1d24;
-    border: 1px solid rgba(250, 250, 250, 0.12);
-    border-radius: 0.5rem;
-    padding: 0.9rem 1rem;
-}
-div[data-testid="stMetric"] label {
-    font-size: 0.75rem !important;
-    color: #94a3b8 !important;
-}
-div[data-testid="stMetric"] div[data-testid="stMetricValue"] {
-    font-size: 1.5rem !important;
-    font-weight: 700 !important;
-    color: #ffffff !important;
-}
-
-/* Tabs styling matching mockup */
-.stTabs [data-baseweb="tab-list"] {
-    gap: 1rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    background-color: transparent;
-    padding-bottom: 0;
-}
-.stTabs [data-baseweb="tab"] {
-    color: #a3a8b8;
-    font-size: 0.85rem;
-    font-weight: 500;
-    border-bottom: 2px solid transparent;
-    background-color: transparent !important;
-    padding: 0.5rem 0.25rem 0.65rem 0.25rem;
-}
-.stTabs [data-baseweb="tab"]:hover {
-    color: #fafafa;
-}
-.stTabs [aria-selected="true"] {
-    color: #ff4b4b !important;
-    border-bottom: 2px solid #ff4b4b !important;
-    font-weight: 600 !important;
-}
-
-/* Native button primary */
-button[kind="primary"] {
-    background-color: #ff4b4b !important;
-    border: none !important;
-    color: #ffffff !important;
-    font-weight: 600 !important;
-}
-button[kind="primary"]:hover {
-    background-color: #e63e3e !important;
-}
-
-/* Tables in dark theme */
-div[data-testid="stDataFrame"] {
-    background-color: #1a1d24;
-    border: 1px solid rgba(250, 250, 250, 0.12);
-    border-radius: 0.5rem;
-    padding: 0.25rem;
-}
-
-/* Expander styling */
-div[data-testid="stExpander"] {
-    background-color: #1a1d24;
-    border: 1px solid rgba(250, 250, 250, 0.12);
+div[data-testid="stMetric"], div[data-testid="stExpander"] {
+    border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
     border-radius: 0.5rem;
 }
+div[data-testid="stMetric"] { padding: 0.9rem 1rem; }
 </style>
 """
 
@@ -295,7 +205,7 @@ def render_start(all_results: Dict[str, Dict[str, Any]], statistics: Optional[Di
     )
 
     s = dd.summarize_model_results(all_results[model])
-    st.markdown(f"##### Angka utama untuk model <span style='color: #38bdf8;'>{model}</span> (bisa diganti di sidebar)", unsafe_allow_html=True)
+    st.markdown(f"##### Angka utama untuk model <span style='color: #1c83e1;'>{model}</span> (bisa diganti di sidebar)", unsafe_allow_html=True)
     
     in_val = s.get("avg_in_domain_f1")
     cross_val = s.get("avg_cross_domain_f1")
@@ -311,11 +221,11 @@ def render_start(all_results: Dict[str, Dict[str, Any]], statistics: Optional[Di
         st.markdown(
             f"""
             <div class="st-box">
-              <div style="font-size: 0.75rem; color: #94a3b8;">Macro-F1 domain sendiri</div>
-              <div style="font-size: 1.5rem; font-weight: 700; color: #ffffff; margin-top: 0.25rem;">
+              <div class="st-muted">Macro-F1 domain sendiri</div>
+              <div class="st-value" style="margin-top: 0.25rem;">
                 {f"{in_val:.3f}" if in_val is not None else "—"}
               </div>
-              <div style="font-size: 0.75rem; color: #94a3b8; margin-top: 0.25rem;">Sangat tinggi saat domain sesuai latihan</div>
+              <div class="st-muted" style="margin-top: 0.25rem;">Sangat tinggi saat domain sesuai latihan</div>
             </div>
             """,
             unsafe_allow_html=True,
@@ -324,11 +234,11 @@ def render_start(all_results: Dict[str, Dict[str, Any]], statistics: Optional[Di
         st.markdown(
             f"""
             <div class="st-box">
-              <div style="font-size: 0.75rem; color: #94a3b8;">Macro-F1 domain lain</div>
-              <div style="font-size: 1.5rem; font-weight: 700; color: #ffffff; margin-top: 0.25rem;">
+              <div class="st-muted">Macro-F1 domain lain</div>
+              <div class="st-value" style="margin-top: 0.25rem;">
                 {f"{cross_val:.3f}" if cross_val is not None else "—"}
               </div>
-              <div style="font-size: 0.75rem; color: #fb7185; margin-top: 0.25rem;">{delta_str if delta_str else "—"}</div>
+              <div class="st-muted st-bad" style="margin-top: 0.25rem;">{delta_str if delta_str else "—"}</div>
             </div>
             """,
             unsafe_allow_html=True,
@@ -338,11 +248,11 @@ def render_start(all_results: Dict[str, Dict[str, Any]], statistics: Optional[Di
         st.markdown(
             f"""
             <div class="st-box">
-              <div style="font-size: 0.75rem; color: #94a3b8;">Perubahan saat 30% kata diganti</div>
-              <div style="font-size: 1.5rem; font-weight: 700; color: #ffffff; margin-top: 0.25rem;">
+              <div class="st-muted">Perubahan saat 30% kata diganti</div>
+              <div class="st-value" style="margin-top: 0.25rem;">
                 {syn_display}
               </div>
-              <div style="font-size: 0.75rem; color: #34d399; margin-top: 0.25rem;">Hampir tidak berubah meski kata diganti</div>
+              <div class="st-muted st-good" style="margin-top: 0.25rem;">Hampir tidak berubah meski kata diganti</div>
             </div>
             """,
             unsafe_allow_html=True,
@@ -352,44 +262,44 @@ def render_start(all_results: Dict[str, Dict[str, Any]], statistics: Optional[Di
     st.markdown(
         """
         <div class="st-box" style="padding: 0; overflow-x: auto;">
-          <table style="width: 100%; text-align: left; font-size: 0.8rem; border-collapse: collapse;">
+          <table style="width: 100%; text-align: left; border-collapse: collapse;">
             <thead>
-              <tr style="background-color: #0e1117; color: #cbd5e1; border-bottom: 1px solid rgba(255,255,255,0.1);">
+              <tr style="background-color: color-mix(in srgb, currentColor 8%, transparent); border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent);">
                 <th style="padding: 0.65rem 0.85rem;">Tab</th>
                 <th style="padding: 0.65rem 0.85rem;">Apa yang bisa kamu lihat di sini</th>
                 <th style="padding: 0.65rem 0.85rem;">Petunjuk</th>
               </tr>
             </thead>
-            <tbody style="color: #e2e8f0;">
-              <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
+            <tbody>
+              <tr style="border-bottom: 1px solid color-mix(in srgb, currentColor 10%, transparent);">
                 <td style="padding: 0.6rem 0.85rem; font-weight: 500;">1. Akurasi keseluruhan</td>
                 <td style="padding: 0.6rem 0.85rem;">Perbandingan skor saat domain sama vs domain baru di ketiga model.</td>
-                <td style="padding: 0.6rem 0.85rem; color: #38bdf8;">Pilih Tab 1 di atas</td>
+                <td style="padding: 0.6rem 0.85rem; color: #1c83e1;">Pilih Tab 1 di atas</td>
               </tr>
-              <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
+              <tr style="border-bottom: 1px solid color-mix(in srgb, currentColor 10%, transparent);">
                 <td style="padding: 0.6rem 0.85rem; font-weight: 500;">2. Domain baru</td>
                 <td style="padding: 0.6rem 0.85rem;">Peta perpindahan domain mana yang paling bikin skor turun.</td>
-                <td style="padding: 0.6rem 0.85rem; color: #38bdf8;">Pilih Tab 2 di atas</td>
+                <td style="padding: 0.6rem 0.85rem; color: #1c83e1;">Pilih Tab 2 di atas</td>
               </tr>
-              <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
+              <tr style="border-bottom: 1px solid color-mix(in srgb, currentColor 10%, transparent);">
                 <td style="padding: 0.6rem 0.85rem; font-weight: 500;">3. Judul dengan kata diganti</td>
                 <td style="padding: 0.6rem 0.85rem;">Efek mengganti 10%, 20%, atau 30% kata dengan sinonim.</td>
-                <td style="padding: 0.6rem 0.85rem; color: #38bdf8;">Pilih Tab 3 di atas</td>
+                <td style="padding: 0.6rem 0.85rem; color: #1c83e1;">Pilih Tab 3 di atas</td>
               </tr>
-              <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
+              <tr style="border-bottom: 1px solid color-mix(in srgb, currentColor 10%, transparent);">
                 <td style="padding: 0.6rem 0.85rem; font-weight: 500;">4. Bukti statistik</td>
                 <td style="padding: 0.6rem 0.85rem;">Cek apakah selisih skor memang nyata atau kebetulan.</td>
-                <td style="padding: 0.6rem 0.85rem; color: #38bdf8;">Pilih Tab 4 di atas</td>
+                <td style="padding: 0.6rem 0.85rem; color: #1c83e1;">Pilih Tab 4 di atas</td>
               </tr>
-              <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
+              <tr style="border-bottom: 1px solid color-mix(in srgb, currentColor 10%, transparent);">
                 <td style="padding: 0.6rem 0.85rem; font-weight: 500;">5. Coba judul sendiri</td>
                 <td style="padding: 0.6rem 0.85rem;">Ketik judul berita sendiri dan lihat hasil tebakan model.</td>
-                <td style="padding: 0.6rem 0.85rem; color: #38bdf8;">Pilih Tab 5 di atas</td>
+                <td style="padding: 0.6rem 0.85rem; color: #1c83e1;">Pilih Tab 5 di atas</td>
               </tr>
               <tr>
                 <td style="padding: 0.6rem 0.85rem; font-weight: 500;">6. Ringkasan & unduhan</td>
                 <td style="padding: 0.6rem 0.85rem;">Kesimpulan singkat, catatan batasan, dan tombol unduh.</td>
-                <td style="padding: 0.6rem 0.85rem; color: #38bdf8;">Pilih Tab 6 di atas</td>
+                <td style="padding: 0.6rem 0.85rem; color: #1c83e1;">Pilih Tab 6 di atas</td>
               </tr>
             </tbody>
           </table>
@@ -472,13 +382,10 @@ def render_overview(all_results: Dict[str, Dict[str, Any]]):
         xaxis_title="Model",
         yaxis_range=[0.70, 1.00],
         height=380,
-        plot_bgcolor="#1a1d24",
-        paper_bgcolor="#1a1d24",
-        font=dict(color="#fafafa", size=12),
-        legend=dict(orientation="h", y=-0.2, font=dict(color="#cbd5e1")),
+        legend=dict(orientation="h", y=-0.2),
         margin=dict(l=40, r=40, t=30, b=50),
-        xaxis=dict(gridcolor="rgba(255,255,255,0.08)"),
-        yaxis=dict(gridcolor="rgba(255,255,255,0.08)"),
+        xaxis=dict(),
+        yaxis=dict(),
     )
     st.plotly_chart(fig, use_container_width=True)
 
@@ -502,7 +409,7 @@ def render_overview(all_results: Dict[str, Dict[str, Any]]):
 def render_domain_shift(all_results: Dict[str, Dict[str, Any]], model: str):
     results = all_results[model]
     st.markdown("### 2. Domain baru: di mana kinerja paling turun?")
-    st.markdown(f"<p style='color: #cbd5e1; font-size: 0.85rem;'>Menampilkan model <strong style='color: #38bdf8;'>{model}</strong>. Setiap baris adalah model spesialis satu domain yang diuji ke semua kolom domain.</p>", unsafe_allow_html=True)
+    st.markdown(f"<p>Menampilkan model <strong style='color: #1c83e1;'>{model}</strong>. Setiap baris adalah model spesialis satu domain yang diuji ke semua kolom domain.</p>", unsafe_allow_html=True)
 
     metric_key = "macro_f1"
     matrix = dd.cross_domain_matrix(results, metric_key)
@@ -518,17 +425,14 @@ def render_domain_shift(all_results: Dict[str, Dict[str, Any]], model: str):
             colorscale=[[0.0, "#991b1b"], [0.5, "#d97706"], [1.0, "#059669"]],
             text=matrix.values,
             texttemplate="%{text:.3f}",
-            colorbar=dict(title=dict(text="Macro-F1", font=dict(color="#ffffff")), tickfont=dict(color="#ffffff")),
+            colorbar=dict(title=dict(text="Macro-F1")),
             hovertemplate="Latihan: %{y}<br>Uji: %{x}<br>Skor: %{z:.4f}<extra></extra>",
         ))
         fig.update_layout(
             height=360,
-            plot_bgcolor="#1a1d24",
-            paper_bgcolor="#1a1d24",
-            font=dict(color="#fafafa", size=11),
             margin=dict(l=40, r=40, t=20, b=40),
-            xaxis=dict(title="Domain uji", gridcolor="rgba(255,255,255,0.08)"),
-            yaxis=dict(title="Domain latihan", gridcolor="rgba(255,255,255,0.08)"),
+            xaxis=dict(title="Domain uji"),
+            yaxis=dict(title="Domain latihan"),
         )
         st.plotly_chart(fig, use_container_width=True)
 
@@ -543,7 +447,7 @@ def render_domain_shift(all_results: Dict[str, Dict[str, Any]], model: str):
             )
         st.markdown(
             """
-            <div style="font-size: 0.75rem; color: #94a3b8; line-height: 1.4; margin-top: 0.5rem;">
+            <div class="st-muted" style="line-height: 1.4; margin-top: 0.5rem;">
               <strong>SD (Source Drop):</strong> seberapa besar skor turun saat spesialis dipakai di domain lain.<br>
               <strong>TD (Target Drop):</strong> seberapa tertinggal dibanding spesialis asli domain tujuan.
             </div>
@@ -607,18 +511,15 @@ def render_perturbation(all_results: Dict[str, Dict[str, Any]], model: str):
         yaxis_title="Macro-F1",
         xaxis_title="Persentase kata yang diganti",
         height=380,
-        plot_bgcolor="#1a1d24",
-        paper_bgcolor="#1a1d24",
-        font=dict(color="#fafafa", size=12),
-        legend=dict(orientation="h", y=-0.25, font=dict(color="#cbd5e1")),
+        legend=dict(orientation="h", y=-0.25),
         margin=dict(l=40, r=40, t=30, b=50),
-        xaxis=dict(gridcolor="rgba(255,255,255,0.08)"),
-        yaxis=dict(gridcolor="rgba(255,255,255,0.08)"),
+        xaxis=dict(),
+        yaxis=dict(),
     )
     st.plotly_chart(fig, use_container_width=True)
 
     # Table matching mockup
-    st.markdown(f"##### Ringkasan perubahan skor & flip % per skenario (model <span style='color: #38bdf8;'>{model}</span>)", unsafe_allow_html=True)
+    st.markdown(f"##### Ringkasan perubahan skor & flip % per skenario (model <span style='color: #1c83e1;'>{model}</span>)", unsafe_allow_html=True)
     drops = []
     for scenario in ("in_domain", "cross_domain"):
         rows = dd.perturbation_rows(all_results[model], scenario, metric_key)
@@ -682,8 +583,8 @@ def render_bayesian(statistics: Optional[Dict[str, Any]]):
         st.markdown(
             f"""
             <div class="st-box">
-              <div style="font-size: 0.75rem; color: #94a3b8;">R-hat max (≤ 1.01 = baik)</div>
-              <div style="font-size: 1.35rem; font-weight: 700; color: #34d399; font-family: monospace; margin-top: 0.25rem;">
+              <div class="st-muted">R-hat max (≤ 1.01 = baik)</div>
+              <div class="st-value-mono st-good" style="margin-top: 0.25rem;">
                 {f"{rhat:.4f}" if pd.notnull(rhat) else "—"}
               </div>
             </div>
@@ -694,8 +595,8 @@ def render_bayesian(statistics: Optional[Dict[str, Any]]):
         st.markdown(
             f"""
             <div class="st-box">
-              <div style="font-size: 0.75rem; color: #94a3b8;">ESS bulk min</div>
-              <div style="font-size: 1.35rem; font-weight: 700; color: #34d399; font-family: monospace; margin-top: 0.25rem;">
+              <div class="st-muted">ESS bulk min</div>
+              <div class="st-value-mono st-good" style="margin-top: 0.25rem;">
                 {f"{ess:.0f}" if pd.notnull(ess) else "—"}
               </div>
             </div>
@@ -706,8 +607,8 @@ def render_bayesian(statistics: Optional[Dict[str, Any]]):
         st.markdown(
             f"""
             <div class="st-box">
-              <div style="font-size: 0.75rem; color: #94a3b8;">Divergences</div>
-              <div style="font-size: 1.35rem; font-weight: 700; color: #34d399; font-family: monospace; margin-top: 0.25rem;">
+              <div class="st-muted">Divergences</div>
+              <div class="st-value-mono st-good" style="margin-top: 0.25rem;">
                 {div}
               </div>
             </div>
@@ -747,7 +648,7 @@ def render_bayesian(statistics: Optional[Dict[str, Any]]):
 
 def render_live_prediction(model: str):
     st.markdown("### 5. Coba judul sendiri")
-    st.markdown(f"<p style='color: #cbd5e1; font-size: 0.85rem;'>Memakai model <strong style='color: #38bdf8;'>{model}</strong>. Masukkan judul berita, pilih apakah mau diuji tanpa ganti kata (<strong>Clean</strong>) atau dengan sinonim, lalu jalankan.</p>", unsafe_allow_html=True)
+    st.markdown(f"<p>Memakai model <strong style='color: #1c83e1;'>{model}</strong>. Masukkan judul berita, pilih apakah mau diuji tanpa ganti kata (<strong>Clean</strong>) atau dengan sinonim, lalu jalankan.</p>", unsafe_allow_html=True)
 
     space = _setting("DASHBOARD_SPACE")
     token = _setting("HF_TOKEN")
@@ -825,13 +726,13 @@ def render_live_prediction(model: str):
     with c_res1:
         st.markdown(
             f"""
-            <div class="st-box" style="background-color: #0e1117;">
-              <div style="font-size: 0.75rem; color: #94a3b8;">Tebakan model (judul asli)</div>
-              <div style="font-size: 1.15rem; font-weight: 700; color: {label_color}; margin-top: 0.25rem;">
+            <div class="st-box">
+              <div class="st-muted">Tebakan model (judul asli)</div>
+              <div style="font-size: large; font-weight: 700; color: {label_color}; margin-top: 0.25rem;">
                 {label_str}
               </div>
-              <div style="font-size: 0.75rem; color: #94a3b8; margin-top: 0.5rem;">
-                Keyakinan: <strong style="color: #ffffff;">{conf:.1%}</strong>
+              <div class="st-muted" style="margin-top: 0.5rem;">
+                Keyakinan: <strong>{conf:.1%}</strong>
               </div>
             </div>
             """,
@@ -840,12 +741,12 @@ def render_live_prediction(model: str):
     with c_res2:
         st.markdown(
             f"""
-            <div class="st-box" style="background-color: #0e1117;">
-              <div style="font-size: 0.75rem; color: #94a3b8;">Kondisi uji ({level_label})</div>
-              <div style="font-size: 0.95rem; font-weight: 600; color: #ffffff; margin-top: 0.25rem;">
+            <div class="st-box">
+              <div class="st-muted">Kondisi uji ({level_label})</div>
+              <div style="font-weight: 600; margin-top: 0.25rem;">
                 {pert_text}
               </div>
-              <div style="font-size: 0.75rem; color: #94a3b8; margin-top: 0.5rem;">
+              <div class="st-muted" style="margin-top: 0.5rem;">
                 {swap_info}
               </div>
             </div>
@@ -863,11 +764,11 @@ def render_reliability(all_results: Dict[str, Dict[str, Any]], statistics: Optio
     st.caption("Poin-poin utama hasil penelitian yang bisa langsung kamu pakai atau unduh.")
 
     findings = dd.reliability_findings(all_results, statistics)
-    findings_html = "".join([f"<p style='margin-bottom: 0.4rem;'>• {re.sub(r'(\[[^\]]+\])', r'<span style=\"color: #38bdf8; font-family: monospace;\">\1</span>', f)}</p>" for f in findings])
+    findings_html = "".join([f"<p style='margin-bottom: 0.4rem;'>• {re.sub(r'(\[[^\]]+\])', r'<span style=\"color: #1c83e1; font-family: monospace;\">\1</span>', f)}</p>" for f in findings])
 
     st.markdown(
         f"""
-        <div class="st-box" style="line-height: 1.6; font-size: 0.85rem; color: #e2e8f0;">
+        <div class="st-box" style="line-height: 1.6;">
           {findings_html}
         </div>
         """,
@@ -920,7 +821,7 @@ def main():
 
     # Sidebar matching mockup
     with st.sidebar:
-        st.markdown("<label style='font-size: 0.75rem; color: #cbd5e1;'>Folder hasil</label>", unsafe_allow_html=True)
+        st.markdown("<label class='st-muted'>Folder hasil</label>", unsafe_allow_html=True)
         default_root = dd.find_results_root(dd.candidate_results_roots(__file__))
         root = st.text_input("Folder hasil", value=default_root, label_visibility="collapsed")
 
@@ -932,7 +833,7 @@ def main():
             stat_status = "ditemukan" if statistics else "tidak ditemukan"
             st.markdown(
                 f"""
-                <div style="font-size: 0.75rem; color: #e2e8f0; margin-top: 0.5rem; line-height: 1.5;">
+                <div style="font-size: smaller; margin-top: 0.5rem; line-height: 1.5;">
                   <div>✅ Model yang dimuat: <strong>{loaded_models}</strong></div>
                   <div>✅ Hasil statistik: <strong>{stat_status}</strong></div>
                 </div>
@@ -942,7 +843,7 @@ def main():
 
         st.divider()
 
-        st.markdown("<label style='font-size: 0.75rem; color: #cbd5e1;'>Model yang ditinjau</label>", unsafe_allow_html=True)
+        st.markdown("<label class='st-muted'>Model yang ditinjau</label>", unsafe_allow_html=True)
         model_options = list(all_results.keys()) if all_results else ["base", "large", "lite"]
         model = st.selectbox("Model yang ditinjau", model_options, label_visibility="collapsed")
         
@@ -952,7 +853,7 @@ def main():
             f"""
             <div class="st-info-box">
               <strong>Macro-F1</strong> = skor ketepatan seimbang (skala 0–1; makin dekat 1 makin baik untuk mendeteksi judul clickbait maupun bukan clickbait).
-              <div style="margin-top: 0.35rem; color: #7dd3fc;">Model aktif sekarang: <strong>{model}</strong></div>
+              <div style="margin-top: 0.35rem; color: #1c83e1;">Model aktif sekarang: <strong>{model}</strong></div>
             </div>
             """,
             unsafe_allow_html=True,
@@ -960,7 +861,7 @@ def main():
 
         st.markdown(
             """
-            <div style="font-size: 0.7rem; color: #94a3b8; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 0.75rem; margin-top: 1.5rem;">
+            <div class="st-muted" style="border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent); padding-top: 0.75rem; margin-top: 1.5rem;">
               Tesis deteksi clickbait berita Indonesia • 3 varian IndoBERT
             </div>
             """,
@@ -978,10 +879,10 @@ def main():
     st.markdown(
         """
         <div style="margin-bottom: 1rem;">
-          <h1 style="font-size: 1.75rem; font-weight: 700; color: #ffffff; margin-bottom: 0.25rem;">
+          <h1 style="margin-bottom: 0.25rem;">
             Deteksi clickbait berbahasa Indonesia: seberapa andal?
           </h1>
-          <p style="font-size: 0.85rem; color: #cbd5e1; margin-top: 0;">
+          <p style="margin-top: 0;">
             Melihat seberapa tepat model AI mengenali judul clickbait, dan apakah ketepatannya tetap terjaga saat domain berita berganti atau katanya diganti sinonim.
           </p>
         </div>
