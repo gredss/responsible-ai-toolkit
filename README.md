@@ -106,11 +106,11 @@ graph TD
     S --> T[Error Analyzer<br/>Linguistic Pattern Breakdown]
 
     S & T --> U[Streamlit Dashboard / Hugging Face Inference Space]
-    U --> V[1. Akurasi Keseluruhan]
-    U --> W[2. Domain Baru / Heatmap]
-    U --> X[3. Judul Diganti Sinonim]
-    U --> Y[4. Bukti Statistik]
-    U --> Z[5. Coba Judul Sendiri]
+    U --> V[1. Overall Accuracy]
+    U --> W[2. New Domains / Heatmap]
+    U --> X[3. Title Replaced with Synonyms]
+    U --> Y[4. Statistical Evidence]
+    U --> Z[5. Test Your Own Title]
 ```
 
 ---
