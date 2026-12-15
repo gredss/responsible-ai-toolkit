@@ -188,7 +188,28 @@ python src/evaluate_pipeline.py --model base --skip-perturbation
 streamlit run src/dashboard_app.py
 ```
 
-The dashboard reads `final-result-T4/results/` by default; set `DASHBOARD_RESULTS_DIR` to use another results folder. Result tabs need no GPU or torch; the Live prediction tab needs torch and the per-domain checkpoints (`<ckpt>/<model>/<Domain>/best_model.pt`).
+The dashboard reads `final-result-T4/results/` by default; set `DASHBOARD_RESULTS_DIR` to use another results folder. Result tabs need no GPU or torch. The "Try a headline" tab runs in one of two ways:
+
+- **Remote (deployed):** set `DASHBOARD_SPACE="<user>/<space>"` (environment variable or Streamlit secret). The tab calls the inference Space and the host needs no torch. See [Deployment](#deployment).
+- **Local:** leave it unset, install `requirements-live.txt`, and provide the per-domain checkpoints (`<ckpt>/<model>/<Domain>/best_model.pt`).
+
+### Deployment
+
+The public demo has three parts:
+
+| Part | Where | What it holds |
+|---|---|---|
+| Dashboard (7 tabs) | Streamlit Community Cloud, entry file `src/dashboard_app.py`, secret `DASHBOARD_SPACE` | UI and the saved results in `results/` |
+| Inference engine | Hugging Face Space `Gredss/indobert-clickbait-inference` (Gradio, ZeroGPU hardware), source in `deploy/gradio_space/` | Loads a specialist and classifies a headline, with optional synonym replacement. Runs on CPU by default; set the Space variable `USE_GPU=1` to try the GPU |
+| Model weights | Hugging Face model repo `Gredss/indobert-clickbait-models`, layout `<size>/<Domain>/best_model.pt` | 15 fine-tuned checkpoints |
+
+Publish or update the inference Space (needs `HF_TOKEN` with write access):
+
+```bash
+python tools/deploy_gradio_space.py --repo-id Gredss/indobert-clickbait-inference
+```
+
+The script copies `model_trainer.py`, `perturbation_engine.py` and the thesaurus next to `app.py`, so the Space runs the same code as the thesis.
 
 **Two evaluation bases.** `model_comparison.csv` holds two groups of columns that must not be compared with each other: `avg_in_domain_f1` / `avg_cross_domain_f1` use the full test set (150 headlines per domain), while `matched_f1_clean/low/medium/high` use only the headlines perturbed successfully at all three levels, so Clean, Low, Medium and High are scored on identical headlines. In-domain on the full test set remains the main model-performance result.
 
