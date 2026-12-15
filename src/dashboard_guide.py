@@ -41,7 +41,7 @@ TAB_GUIDE: List[Tuple[str, str, str, str]] = [
     (TAB_BAYES, "Apakah perbedaan yang terlihat nyata, atau hanya kebetulan?",
      "Baca credible interval untuk setiap perbandingan dalam penelitian ini.", "Tidak"),
     (TAB_LIVE, "Apa kata model terlatih tentang judul yang saya tulis sendiri? (RQ4)",
-     "Ketik sebuah judul, ubah kata-katanya bila mau, lalu lihat kedua prediksinya.", "Ya: torch + checkpoint model"),
+     "Ketik sebuah judul, ubah kata-katanya bila mau, lalu lihat kedua prediksinya.", "Ya: mesin inferensi (atau torch + checkpoint model bila dijalankan sendiri)"),
     (TAB_SUMMARY, "Apa temuan utamanya, dalam bahasa yang mudah dipahami?",
      "Baca temuan dan keterbatasan penelitian, lalu unduh bila perlu.", "Tidak"),
 ]
@@ -98,7 +98,7 @@ file evaluasi yang sudah tersimpan secara otomatis:
 | Hasil evaluasi (`<model>/complete_evaluation.json`) | *Folder hasil* di sidebar (ditemukan otomatis) | tab 1, 2, 3, 6 |
 | Hasil Bayesian (`statistical_analysis/statistical_analysis.json`) | folder yang sama | tab 4 (dan sebagian tab 6) |
 | Judul yang Anda ketik | kotak teks di tab 5 | hanya tab 5 |
-| Checkpoint model (`<folder checkpoint>/<model>/<Domain>/best_model.pt`) dan `torch` | komputer Anda | hanya tab 5 |
+| Model terlatih untuk prediksi | mesin inferensi terpisah di Hugging Face; bila dashboard dijalankan sendiri, bisa juga checkpoint (`<folder checkpoint>/<model>/<Domain>/best_model.pt`) dan `torch` | hanya tab 5 |
 
 **Pilihan yang bisa Anda atur:** model (sidebar), metrik (menu pilihan di tab 2 dan 3), serta domain dan
 tingkat perturbasi (tab 5).
@@ -121,7 +121,7 @@ LIMITS = [
     "Hasil penggantian kata hanya memakai judul yang berhasil diganti pada ketiga level (361 dari 750), sehingga cenderung condong ke judul yang mudah diubah.",
     "Belum ada pemeriksaan manual apakah label sebuah judul tetap sama setelah kata-katanya diganti.",
     "Model statistik selesai dengan peringatan: cocok untuk bagian tengah data, tetapi kurang cocok untuk nilai-nilai ekstrem (lihat tab 4).",
-    "Demo langsung (tab 5) hanya tersedia bila torch dan checkpoint model terpasang di komputer yang menjalankan dashboard ini.",
+    "Demo langsung (tab 5) bergantung pada mesin inferensi terpisah. Setelah lama tidak dipakai mesin itu perlu waktu untuk bangun, dan pemakaian gratisnya dibatasi, jadi satu analisis bisa gagal dan perlu diulang.",
 ]
 
 # ─────────────────────────────────────────────────────────────────────────────

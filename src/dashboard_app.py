@@ -21,8 +21,12 @@ or chart. All explanatory text lives in dashboard_guide.py.
     5. Coba judul sendiri        RQ4  klasifikasi (dan penggantian kata) judul yang diketik
     6. Ringkasan & unduhan       temuan dalam bahasa sehari-hari dan unduhan
 
-Only tab 5 needs torch, transformers and the trained checkpoints; they are imported lazily,
-so every other tab works on a machine without a GPU.
+Tab 5 runs a model in one of two ways, both imported lazily so every other tab works on a
+machine without torch or a GPU:
+
+    remote  DASHBOARD_SPACE="<user>/<space>" (env var or Streamlit secret; HF_TOKEN optional)
+            calls the inference Space (deploy/gradio_space), so the host needs no torch.
+    local   otherwise: torch, transformers and <checkpoints>/<model>/<Domain>/best_model.pt.
 """
 
 import importlib.util
@@ -63,19 +67,32 @@ def _load_statistics(root: str) -> Optional[Dict[str, Any]]:
     return dd.load_statistics(root)
 
 
-# Optional: weights hosted on the Hugging Face Hub, laid out as <model>/<Domain>/best_model.pt
-# (see tools/extract_weights.py). Set DASHBOARD_HF_REPO="<user>/<repo>" (and HF_TOKEN if private).
-# On a small host only one specialist is kept in memory; locally every loaded one stays cached.
-HF_REPO = os.environ.get("DASHBOARD_HF_REPO", "").strip()
+def _setting(name: str) -> str:
+    """Environment variable first, then Streamlit secrets (how Community Cloud passes settings)."""
+    value = os.environ.get(name, "").strip()
+    if value:
+        return value
+    try:
+        return str(st.secrets.get(name, "")).strip()
+    except Exception:  # no secrets file
+        return ""
 
 
-@st.cache_resource(show_spinner="Memuat checkpoint model ...", max_entries=1 if HF_REPO else None)
-def _load_specialist(model: str, domain: str, checkpoint_path: str, hf_repo: str = ""):
+@st.cache_resource(show_spinner="Menghubungkan ke mesin inferensi ...")
+def _space_client(space: str, token: str):
+    from gradio_client import Client  # lazy: only tab 5 in remote mode needs it
+    return Client(space, token=token or None)
+
+
+def _remote_analyze(space: str, token: str, model: str, domain: str, text: str, level: Optional[str]) -> Dict[str, Any]:
+    """Call the inference Space. Returns the same dict shape as _local_analyze."""
+    return _space_client(space, token).predict(model, domain, text, level or "", api_name="/analyze")
+
+
+@st.cache_resource(show_spinner="Memuat checkpoint model ...")
+def _load_specialist(model: str, checkpoint_path: str):
     """Load one domain specialist. torch / transformers are imported here, not at module level."""
     from model_trainer import ModelTrainer
-    if hf_repo and not os.path.exists(checkpoint_path):
-        from huggingface_hub import hf_hub_download
-        checkpoint_path = hf_hub_download(repo_id=hf_repo, filename=f"{model}/{domain}/best_model.pt")
     trainer = ModelTrainer(model_name=MODEL_NAMES[model])
     trainer.load_checkpoint(checkpoint_path)
     return trainer
@@ -85,6 +102,42 @@ def _load_specialist(model: str, domain: str, checkpoint_path: str, hf_repo: str
 def _load_perturbation_engine(thesaurus_path: str):
     from perturbation_engine import PerturbationEngine
     return PerturbationEngine(thesaurus_path=thesaurus_path)
+
+
+def _local_analyze(model: str, ckpt: str, thesaurus: str, text: str, level: Optional[str]) -> Dict[str, Any]:
+    """Run the specialist on this machine. Returns the same dict shape the inference Space returns."""
+    trainer = _load_specialist(model, ckpt)
+
+    def classify(t: str) -> Dict[str, Any]:
+        pred, proba = trainer.predict([t])
+        label = int(pred[0])
+        return {"text": t, "label_id": label, "confidence": float(proba[0][label]),
+                "probs": [float(proba[0][0]), float(proba[0][1])]}
+
+    result: Dict[str, Any] = {"original": classify(text)}
+    if level:
+        meta = _load_perturbation_engine(thesaurus).apply_perturbation_with_metadata(text, level)
+        result["perturbed"] = {
+            **classify(meta["perturbed_text"]),
+            "perturbation_success": bool(meta["perturbation_success"]),
+            "feasibility_reason": str(meta.get("feasibility_reason", "")),
+            "words_changed": int(meta["words_changed"]),
+            "total_words": int(meta["total_words"]),
+            "replacements": [{"original": r["original"], "replacement": r["replacement"],
+                              "word_cosine_similarity": float(r["word_cosine_similarity"])}
+                             for r in meta.get("replacements", [])],
+        }
+    return result
+
+
+def _explain_remote_error(exc: Exception) -> str:
+    """Plain-Indonesian message for the failures seen with the inference Space."""
+    msg = str(exc)
+    if "quota" in msg.lower() or "exceeded" in msg.lower() or "limit" in msg.lower():
+        return "Batas pemakaian mesin inferensi sedang tercapai. Coba lagi beberapa menit lagi."
+    return ("Mesin inferensi belum merespons. Bila baru lama tidak dipakai, ia perlu sekitar satu menit untuk "
+            "bangun; tunggu sebentar lalu tekan Analisis lagi. "
+            f"(Rincian teknis: {type(exc).__name__}: {msg[:200]})")
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -411,29 +464,38 @@ def render_live_prediction(model: str):
                 f"(memakai model **{model}**; ganti di sidebar)")
     _how_to_read(gd.LIVE_HELP)
 
+    space = _setting("DASHBOARD_SPACE")
+    token = _setting("HF_TOKEN")
     repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    with st.expander("Pengaturan: lokasi checkpoint dan tesaurus"):
-        ck_root = st.text_input("Folder checkpoint", value=os.environ.get("DASHBOARD_CHECKPOINT_DIR", os.path.join(repo, "checkpoints")),
-                                help="Susunan yang diharapkan: <folder>/<model>/<Domain>/best_model.pt")
-        thesaurus = st.text_input("File tesaurus (dict.json)", value=os.path.join(repo, "dataset", "data", "dict.json"),
-                                  help="Hanya dipakai bila Anda mencentang 'Ganti juga kata-katanya'.")
 
-    found = [d for d in DOMAINS if HF_REPO or os.path.exists(os.path.join(ck_root, model, d, "best_model.pt"))]
-    st.markdown("**Apakah tab ini siap dipakai?**")
-    st.markdown(
-        f"- {'Siap' if _torch_available() else 'Belum ada'}: `torch` dan `transformers` terpasang\n"
-        f"- {'Siap' if found else 'Belum ada'}: checkpoint terlatih untuk **{model}** ({len(found)} dari {len(DOMAINS)} domain ditemukan)\n"
-        f"- {'Siap' if os.path.exists(thesaurus) else 'Belum ada'}: file tesaurus (hanya perlu untuk penggantian kata)"
-    )
-    if not _torch_available() or not found:
-        st.info(
-            "Tab ini bersifat opsional. Semua tab lain tetap berfungsi tanpanya. Untuk mengaktifkannya: "
-            "(1) jalankan `pip install torch transformers`; "
-            "(2) salin checkpoint terlatih ke folder checkpoint sehingga "
-            f"`<folder>/{model}/<Domain>/best_model.pt` tersedia (atau atur `DASHBOARD_CHECKPOINT_DIR`); "
-            "(3) muat ulang halaman ini."
+    if space:
+        # Remote mode: the model runs on the inference Space, this host needs no torch or checkpoints.
+        ck_root = thesaurus = ""
+        found = list(DOMAINS)
+        st.markdown("**Apakah tab ini siap dipakai?**")
+        st.markdown(f"- Siap: model dijalankan di mesin inferensi terpisah (`{space}`), jadi tidak ada yang perlu dipasang di sini")
+    else:
+        with st.expander("Pengaturan: lokasi checkpoint dan tesaurus"):
+            ck_root = st.text_input("Folder checkpoint", value=os.environ.get("DASHBOARD_CHECKPOINT_DIR", os.path.join(repo, "checkpoints")),
+                                    help="Susunan yang diharapkan: <folder>/<model>/<Domain>/best_model.pt")
+            thesaurus = st.text_input("File tesaurus (dict.json)", value=os.path.join(repo, "dataset", "data", "dict.json"),
+                                      help="Hanya dipakai bila Anda mencentang 'Ganti juga kata-katanya'.")
+        found = [d for d in DOMAINS if os.path.exists(os.path.join(ck_root, model, d, "best_model.pt"))]
+        st.markdown("**Apakah tab ini siap dipakai?**")
+        st.markdown(
+            f"- {'Siap' if _torch_available() else 'Belum ada'}: `torch` dan `transformers` terpasang\n"
+            f"- {'Siap' if found else 'Belum ada'}: checkpoint terlatih untuk **{model}** ({len(found)} dari {len(DOMAINS)} domain ditemukan)\n"
+            f"- {'Siap' if os.path.exists(thesaurus) else 'Belum ada'}: file tesaurus (hanya perlu untuk penggantian kata)"
         )
-        return
+        if not _torch_available() or not found:
+            st.info(
+                "Tab ini bersifat opsional. Semua tab lain tetap berfungsi tanpanya. Untuk mengaktifkannya: "
+                "(1) jalankan `pip install torch transformers`; "
+                "(2) salin checkpoint terlatih ke folder checkpoint sehingga "
+                f"`<folder>/{model}/<Domain>/best_model.pt` tersedia (atau atur `DASHBOARD_CHECKPOINT_DIR`); "
+                "(3) muat ulang halaman ini. Alternatif: atur `DASHBOARD_SPACE` ke mesin inferensi jarak jauh."
+            )
+            return
 
     st.markdown("**Langkah 1: pilih spesialis domain**")
     domain = st.selectbox("Spesialis domain", found, key="live_domain",
@@ -464,51 +526,49 @@ def render_live_prediction(model: str):
         return
 
     try:
-        trainer = _load_specialist(model, domain, ckpt, HF_REPO)
-    except Exception as exc:  # torch tidak ada, checkpoint rusak, tokenizer tidak bisa diunduh ...
-        st.error(f"Model tidak bisa dimuat: {exc}")
+        if space:
+            with st.spinner("Menganalisis di mesin inferensi (panggilan pertama bisa memakan waktu agak lama) ..."):
+                result = _remote_analyze(space, token, model, domain, text, level)
+        else:
+            result = _local_analyze(model, ckpt, thesaurus, text, level)
+    except Exception as exc:  # Space tertidur atau kuota habis; torch tidak ada; checkpoint rusak ...
+        st.error(_explain_remote_error(exc) if space else f"Model tidak bisa dimuat: {exc}")
         return
 
-    pred, proba = trainer.predict([text])
-    label, conf = int(pred[0]), float(proba[0][int(pred[0])])
+    orig = result["original"]
+    label, conf, proba = orig["label_id"], orig["confidence"], orig["probs"]
     st.markdown("**Hasil**")
     c1, c2 = st.columns(2)
     c1.metric("Prediksi (judul asli)", "Clickbait" if label == 1 else "Non-clickbait")
     c2.metric("Tingkat keyakinan", f"{conf:.1%}", help="Probabilitas dari model itu sendiri untuk prediksi ini. Bukan jaminan bahwa prediksinya benar.")
 
-    if not use_perturbation:
-        return
-    try:
-        engine = _load_perturbation_engine(thesaurus)
-        meta = engine.apply_perturbation_with_metadata(text, level)
-    except Exception as exc:
-        st.error(f"Kata-kata judul tidak bisa diganti: {exc}")
+    pert = result.get("perturbed")
+    if not use_perturbation or pert is None:
         return
 
     st.markdown(f"**Judul setelah kata diganti ({LEVEL_LABELS[level]})**")
-    st.write(meta["perturbed_text"])
-    if not meta["perturbation_success"]:
+    st.write(pert["text"])
+    if not pert["perturbation_success"]:
         st.warning(
-            f"Penggantian kata tidak memenuhi semua kriteria keberhasilan ({meta.get('feasibility_reason', 'n/a')}); "
-            f"{meta['words_changed']} dari {meta['total_words']} kata berubah. Pada eksperimen, judul "
+            f"Penggantian kata tidak memenuhi semua kriteria keberhasilan ({pert.get('feasibility_reason') or 'n/a'}); "
+            f"{pert['words_changed']} dari {pert['total_words']} kata berubah. Pada eksperimen, judul "
             "seperti ini dikeluarkan dari subset sepadan."
         )
     changes = [{"kata asli": r["original"], "pengganti": r["replacement"],
-                "kemiripan (cosine)": r["word_cosine_similarity"]} for r in meta.get("replacements", [])]
+                "kemiripan (cosine)": r["word_cosine_similarity"]} for r in pert.get("replacements", [])]
     if changes:
         st.caption("Kata yang diganti")
         st.dataframe(pd.DataFrame(changes).style.format({"kemiripan (cosine)": "{:.3f}"}), hide_index=True)
 
-    p_pred, p_proba = trainer.predict([meta["perturbed_text"]])
-    p_label, p_conf = int(p_pred[0]), float(p_proba[0][int(p_pred[0])])
+    p_label, p_conf, p_proba = pert["label_id"], pert["confidence"], pert["probs"]
     c1, c2 = st.columns(2)
     c1.metric("Prediksi (judul setelah kata diganti)", "Clickbait" if p_label == 1 else "Non-clickbait",
               delta="berubah" if p_label != label else "tetap", delta_color="inverse" if p_label != label else "off")
     c2.metric("Tingkat keyakinan", f"{p_conf:.1%}", delta=f"{p_conf - conf:+.1%}")
 
     fig = go.Figure()
-    fig.add_bar(name="Asli", x=["Non-clickbait", "Clickbait"], y=list(map(float, proba[0])))
-    fig.add_bar(name="Kata diganti", x=["Non-clickbait", "Clickbait"], y=list(map(float, p_proba[0])))
+    fig.add_bar(name="Asli", x=["Non-clickbait", "Clickbait"], y=list(map(float, proba)))
+    fig.add_bar(name="Kata diganti", x=["Non-clickbait", "Clickbait"], y=list(map(float, p_proba)))
     fig.update_layout(barmode="group", yaxis_title="Probabilitas", height=300)
     st.plotly_chart(fig)
 
