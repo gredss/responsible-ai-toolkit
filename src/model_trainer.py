@@ -9,6 +9,7 @@ batched prediction, and hyperparameter grid search for IndoBERT variants
 import os
 import gc
 import json
+import pickle
 import shutil
 import time
 import contextlib
@@ -492,7 +493,12 @@ class ModelTrainer:
             raise FileNotFoundError(f"Checkpoint not found: {checkpoint_path}")
         # Load to CPU first: the file also holds AdamW state (~3x the weights), and
         # materialising that on the GPU would spike VRAM for every specialist loaded.
-        checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
+        # Weights-only files (tools/extract_weights.py) load safely; full training
+        # checkpoints hold numpy scalars and need the unrestricted unpickler.
+        try:
+            checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=True)
+        except pickle.UnpicklingError:
+            checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
         if self.model is None:
             self.initialize_model()
         self.model.load_state_dict(checkpoint['model_state_dict'])

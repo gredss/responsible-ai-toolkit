@@ -1,0 +1,9 @@
+# Extra packages for tab 5 "Coba judul sendiri" (live prediction), on top of requirements.txt:
+#   pip install -r requirements.txt -r requirements-live.txt
+# PySastrawi is needed by the synonym-replacement step (perturbation_engine.py).
+# huggingface_hub is only used when DASHBOARD_HF_REPO is set (weights hosted on the Hub).
+torch>=1.10.0
+transformers>=4.20.0
+PySastrawi>=0.0.2
+huggingface_hub>=0.20.0
+tqdm>=4.62.0

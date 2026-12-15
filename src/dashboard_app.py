@@ -63,10 +63,19 @@ def _load_statistics(root: str) -> Optional[Dict[str, Any]]:
     return dd.load_statistics(root)
 
 
-@st.cache_resource(show_spinner="Memuat checkpoint model ...")
-def _load_specialist(model: str, checkpoint_path: str):
+# Optional: weights hosted on the Hugging Face Hub, laid out as <model>/<Domain>/best_model.pt
+# (see tools/extract_weights.py). Set DASHBOARD_HF_REPO="<user>/<repo>" (and HF_TOKEN if private).
+# On a small host only one specialist is kept in memory; locally every loaded one stays cached.
+HF_REPO = os.environ.get("DASHBOARD_HF_REPO", "").strip()
+
+
+@st.cache_resource(show_spinner="Memuat checkpoint model ...", max_entries=1 if HF_REPO else None)
+def _load_specialist(model: str, domain: str, checkpoint_path: str, hf_repo: str = ""):
     """Load one domain specialist. torch / transformers are imported here, not at module level."""
     from model_trainer import ModelTrainer
+    if hf_repo and not os.path.exists(checkpoint_path):
+        from huggingface_hub import hf_hub_download
+        checkpoint_path = hf_hub_download(repo_id=hf_repo, filename=f"{model}/{domain}/best_model.pt")
     trainer = ModelTrainer(model_name=MODEL_NAMES[model])
     trainer.load_checkpoint(checkpoint_path)
     return trainer
@@ -409,7 +418,7 @@ def render_live_prediction(model: str):
         thesaurus = st.text_input("File tesaurus (dict.json)", value=os.path.join(repo, "dataset", "data", "dict.json"),
                                   help="Hanya dipakai bila Anda mencentang 'Ganti juga kata-katanya'.")
 
-    found = [d for d in DOMAINS if os.path.exists(os.path.join(ck_root, model, d, "best_model.pt"))]
+    found = [d for d in DOMAINS if HF_REPO or os.path.exists(os.path.join(ck_root, model, d, "best_model.pt"))]
     st.markdown("**Apakah tab ini siap dipakai?**")
     st.markdown(
         f"- {'Siap' if _torch_available() else 'Belum ada'}: `torch` dan `transformers` terpasang\n"
@@ -455,7 +464,7 @@ def render_live_prediction(model: str):
         return
 
     try:
-        trainer = _load_specialist(model, ckpt)
+        trainer = _load_specialist(model, domain, ckpt, HF_REPO)
     except Exception as exc:  # torch tidak ada, checkpoint rusak, tokenizer tidak bisa diunduh ...
         st.error(f"Model tidak bisa dimuat: {exc}")
         return
