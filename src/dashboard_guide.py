@@ -26,9 +26,8 @@ TAB_SHIFT = "2. Topik baru"
 TAB_PERTURB = "3. Judul dengan kata diganti"
 TAB_BAYES = "4. Bukti statistik"
 TAB_LIVE = "5. Coba judul sendiri"
-TAB_SUMMARY = "6. Ringkasan & unduhan"
 
-TABS: List[str] = [TAB_START, TAB_OVERVIEW, TAB_SHIFT, TAB_PERTURB, TAB_BAYES, TAB_LIVE, TAB_SUMMARY]
+TABS: List[str] = [TAB_START, TAB_OVERVIEW, TAB_SHIFT, TAB_PERTURB, TAB_BAYES, TAB_LIVE]
 
 # (tab, pertanyaan yang dijawab, yang bisa dilakukan, perlu persiapan tambahan?)
 TAB_GUIDE: List[Tuple[str, str, str, str]] = [
@@ -41,9 +40,7 @@ TAB_GUIDE: List[Tuple[str, str, str, str]] = [
     (TAB_BAYES, "Apakah perbedaan yang terlihat nyata, atau hanya kebetulan?",
      "Baca credible interval untuk setiap perbandingan dalam penelitian ini.", "Tidak"),
     (TAB_LIVE, "Apa kata model terlatih tentang judul yang saya tulis sendiri? (RQ4)",
-     "Ketik sebuah judul, ubah kata-katanya bila mau, lalu lihat kedua prediksinya.", "Ya: mesin inferensi (atau torch + checkpoint model bila dijalankan sendiri)"),
-    (TAB_SUMMARY, "Apa temuan utamanya, dalam bahasa yang mudah dipahami?",
-     "Baca temuan dan keterbatasan penelitian, lalu unduh bila perlu.", "Tidak"),
+     "Ketik sebuah judul, ubah kata-katanya bila mau, lihat prediksinya, serta unduh ringkasan temuan.", "Ya: mesin inferensi (atau torch + checkpoint model bila dijalankan sendiri)"),
 ]
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -76,7 +73,7 @@ DATA_AND_MODELS = """
 
 STEPS: List[Tuple[str, str]] = [
     ("Pilih model di sidebar (boleh dilewati).",
-     "Pilihan ini menentukan heatmap (tab 2), tabel rinci (tab 3), dan demo langsung (tab 5). Tab 1, 4, dan 6 selalu menampilkan ketiga model."),
+     "Pilihan ini menentukan heatmap (tab 2), tabel rinci (tab 3), dan demo langsung (tab 5). Tab 1 dan 4 selalu menampilkan ketiga model."),
     ("Baca tab 1 untuk angka utamanya.",
      "Tab ini menunjukkan seberapa baik model pada topiknya sendiri (in-domain) dibandingkan dengan topik lain (cross-domain)."),
     ("Buka tab 2 untuk melihat di mana model kesulitan.",
@@ -85,18 +82,18 @@ STEPS: List[Tuple[str, str]] = [
      "Clean, Low, Medium, dan High dinilai pada judul yang sama, jadi perubahan skor murni berasal dari penggantian kata."),
     ("Gunakan tab 4 bila ingin tahu apakah suatu perbedaan bisa dipercaya.",
      "Tab ini memberi bukti statistik di balik perbandingan pada tab 1 sampai 3."),
-    ("Coba judul Anda sendiri di tab 5 (jika sudah disiapkan), lalu baca tab 6 untuk ringkasannya.",
-     "Tab 6 memuat temuan dan keterbatasan penelitian, dan bisa diunduh."),
+    ("Coba judul Anda sendiri di tab 5 dan unduh ringkasan temuan.",
+     "Tab 5 memuat uji langsung, temuan dan keterbatasan penelitian, serta tombol unduh data."),
 ]
 
 INPUTS = """
-**Anda tidak perlu mengunggah apa pun untuk membaca hasilnya.** Tab 1 sampai 4 dan tab 6 membaca
+**Anda tidak perlu mengunggah apa pun untuk membaca hasilnya.** Tab 1 sampai 5 membaca
 file evaluasi yang sudah tersimpan secara otomatis:
 
 | Apa | Dari mana | Dipakai untuk |
 |---|---|---|
-| Hasil evaluasi (`<model>/complete_evaluation.json`) | *Folder hasil* di sidebar (ditemukan otomatis) | tab 1, 2, 3, 6 |
-| Hasil Bayesian (`statistical_analysis/statistical_analysis.json`) | folder yang sama | tab 4 (dan sebagian tab 6) |
+| Hasil evaluasi (`<model>/complete_evaluation.json`) | *Folder hasil* di sidebar (ditemukan otomatis) | tab 1, 2, 3, 5 |
+| Hasil Bayesian (`statistical_analysis/statistical_analysis.json`) | folder yang sama | tab 4 (dan sebagian tab 5) |
 | Judul yang Anda ketik | kotak teks di tab 5 | hanya tab 5 |
 | Model terlatih untuk prediksi | mesin inferensi terpisah di Hugging Face; bila dashboard dijalankan sendiri, bisa juga checkpoint (`<folder checkpoint>/<model>/<Domain>/best_model.pt`) dan `torch` | hanya tab 5 |
 

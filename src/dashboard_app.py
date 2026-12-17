@@ -81,6 +81,27 @@ CUSTOM_CSS = """
 .st-good { color: #09ab3b; }
 .st-bad { color: #ff4b4b; }
 
+/* Custom radio tabs styling to look like segmented button/tab bar */
+div[data-testid="stRadio"] > div[role="radiogroup"] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    background-color: color-mix(in srgb, currentColor 6%, transparent);
+    padding: 0.35rem;
+    border-radius: 0.5rem;
+    margin-bottom: 1.25rem;
+}
+div[data-testid="stRadio"] > div[role="radiogroup"] > label {
+    background-color: transparent;
+    padding: 0.4rem 0.85rem;
+    border-radius: 0.35rem;
+    cursor: pointer;
+    font-weight: 500;
+}
+div[data-testid="stRadio"] > div[role="radiogroup"] > label:hover {
+    background-color: color-mix(in srgb, currentColor 10%, transparent);
+}
+
 div[data-testid="stMetric"], div[data-testid="stExpander"] {
     border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
     border-radius: 0.5rem;
@@ -181,8 +202,19 @@ def _explain_remote_error(exc: Exception) -> str:
 # ─────────────────────────────────────────────────────────────────────────────
 
 def _fmt_table(df: pd.DataFrame, fmt: str = "{:.4f}"):
-    numeric = df.select_dtypes("number").columns
-    return df.style.format({c: fmt for c in numeric if not str(c).startswith(("jumlah judul", "n", "pasangan"))})
+    """Format DataFrame into a string-typed copy with fixed numeric precision.
+    
+    Using string formatting rather than pandas Styler eliminates Streamlit's
+    built-in column number format popover menu on header clicks.
+    """
+    out = df.copy()
+    numeric = out.select_dtypes("number").columns
+    for c in numeric:
+        if str(c).startswith(("jumlah judul", "n", "pasangan")):
+            out[c] = out[c].apply(lambda v: "" if pd.isna(v) else f"{int(v)}")
+        else:
+            out[c] = out[c].apply(lambda v: "" if pd.isna(v) else fmt.format(v))
+    return out
 
 
 def _torch_available() -> bool:
@@ -258,55 +290,43 @@ def render_start(all_results: Dict[str, Dict[str, Any]], statistics: Optional[Di
             unsafe_allow_html=True,
         )
 
-    # Navigation summary table
+    # Navigation summary table with clickable buttons to switch tabs
     st.markdown(
         """
-        <div class="st-box" style="padding: 0; overflow-x: auto;">
+        <div class="st-box" style="padding: 0; overflow-x: auto; margin-bottom: 0.5rem;">
           <table style="width: 100%; text-align: left; border-collapse: collapse;">
             <thead>
               <tr style="background-color: color-mix(in srgb, currentColor 8%, transparent); border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent);">
-                <th style="padding: 0.65rem 0.85rem;">Tab</th>
-                <th style="padding: 0.65rem 0.85rem;">Apa yang bisa kamu lihat di sini</th>
-                <th style="padding: 0.65rem 0.85rem;">Petunjuk</th>
+                <th style="padding: 0.65rem 0.85rem; width: 30%;">Tab</th>
+                <th style="padding: 0.65rem 0.85rem; width: 45%;">Apa yang bisa kamu lihat di sini</th>
+                <th style="padding: 0.65rem 0.85rem; width: 25%;">Arahkan ke Tab</th>
               </tr>
             </thead>
-            <tbody>
-              <tr style="border-bottom: 1px solid color-mix(in srgb, currentColor 10%, transparent);">
-                <td style="padding: 0.6rem 0.85rem; font-weight: 500;">1. Akurasi keseluruhan</td>
-                <td style="padding: 0.6rem 0.85rem;">Perbandingan skor saat domain sama vs domain baru di ketiga model.</td>
-                <td style="padding: 0.6rem 0.85rem; color: #1c83e1;">Pilih Tab 1 di atas</td>
-              </tr>
-              <tr style="border-bottom: 1px solid color-mix(in srgb, currentColor 10%, transparent);">
-                <td style="padding: 0.6rem 0.85rem; font-weight: 500;">2. Domain baru</td>
-                <td style="padding: 0.6rem 0.85rem;">Peta perpindahan domain mana yang paling bikin skor turun.</td>
-                <td style="padding: 0.6rem 0.85rem; color: #1c83e1;">Pilih Tab 2 di atas</td>
-              </tr>
-              <tr style="border-bottom: 1px solid color-mix(in srgb, currentColor 10%, transparent);">
-                <td style="padding: 0.6rem 0.85rem; font-weight: 500;">3. Judul dengan kata diganti</td>
-                <td style="padding: 0.6rem 0.85rem;">Efek mengganti 10%, 20%, atau 30% kata dengan sinonim.</td>
-                <td style="padding: 0.6rem 0.85rem; color: #1c83e1;">Pilih Tab 3 di atas</td>
-              </tr>
-              <tr style="border-bottom: 1px solid color-mix(in srgb, currentColor 10%, transparent);">
-                <td style="padding: 0.6rem 0.85rem; font-weight: 500;">4. Bukti statistik</td>
-                <td style="padding: 0.6rem 0.85rem;">Cek apakah selisih skor memang nyata atau kebetulan.</td>
-                <td style="padding: 0.6rem 0.85rem; color: #1c83e1;">Pilih Tab 4 di atas</td>
-              </tr>
-              <tr style="border-bottom: 1px solid color-mix(in srgb, currentColor 10%, transparent);">
-                <td style="padding: 0.6rem 0.85rem; font-weight: 500;">5. Coba judul sendiri</td>
-                <td style="padding: 0.6rem 0.85rem;">Ketik judul berita sendiri dan lihat hasil tebakan model.</td>
-                <td style="padding: 0.6rem 0.85rem; color: #1c83e1;">Pilih Tab 5 di atas</td>
-              </tr>
-              <tr>
-                <td style="padding: 0.6rem 0.85rem; font-weight: 500;">6. Ringkasan & unduhan</td>
-                <td style="padding: 0.6rem 0.85rem;">Kesimpulan singkat, catatan batasan, dan tombol unduh.</td>
-                <td style="padding: 0.6rem 0.85rem; color: #1c83e1;">Pilih Tab 6 di atas</td>
-              </tr>
-            </tbody>
           </table>
         </div>
         """,
         unsafe_allow_html=True,
     )
+
+    nav_items = [
+        ("1. Akurasi keseluruhan", "Perbandingan skor saat domain sama vs domain baru di ketiga model.", "Buka Tab 1 ➔", 1),
+        ("2. Domain baru", "Peta perpindahan domain mana yang paling bikin skor turun.", "Buka Tab 2 ➔", 2),
+        ("3. Judul dengan kata diganti", "Efek mengganti 10%, 20%, atau 30% kata dengan sinonim.", "Buka Tab 3 ➔", 3),
+        ("4. Bukti statistik", "Cek apakah selisih skor memang nyata atau kebetulan.", "Buka Tab 4 ➔", 4),
+        ("5. Coba judul sendiri", "Ketik judul sendiri, coba sinonim, dan unduh ringkasan temuan.", "Buka Tab 5 ➔", 5),
+    ]
+
+    for title, desc, btn_label, target_idx in nav_items:
+        c_title, c_desc, c_btn = st.columns([3, 4.5, 2.5])
+        with c_title:
+            st.markdown(f"**{title}**")
+        with c_desc:
+            st.markdown(f"<span class='st-muted'>{desc}</span>", unsafe_allow_html=True)
+        with c_btn:
+            if st.button(btn_label, key=f"nav_to_tab_{target_idx}", use_container_width=True):
+                st.session_state["active_tab_index"] = target_idx
+                st.rerun()
+        st.markdown("<hr style='margin: 0.25rem 0 0.5rem 0; opacity: 0.15;'>", unsafe_allow_html=True)
 
     with st.expander("Info data & perbedaan 2 set judul (klik untuk membaca)", expanded=False):
         st.markdown(
@@ -389,17 +409,15 @@ def render_overview(all_results: Dict[str, Dict[str, Any]]):
     )
     st.plotly_chart(fig, use_container_width=True)
 
-    # Table matching mockup
-    st.markdown("##### Tabel metrik lengkap")
-    pivot = table.pivot_table(index=["model", "metric"], values=["in_domain", "cross_domain", "gap"])
-    pivot = pivot[["in_domain", "cross_domain", "gap"]].reset_index().rename(columns={
+    # Table matching mockup, filtered by chosen metric
+    st.markdown(f"##### Tabel performa model ({metric_label})")
+    filtered_table = table[table["metric"] == metric_label][["model", "in_domain", "cross_domain", "gap"]].rename(columns={
+        "model": "Model",
         "in_domain": "Domain sendiri",
         "cross_domain": "Domain lain",
         "gap": "Selisih",
-        "metric": "Metrik",
-        "model": "Model",
     })
-    st.dataframe(_fmt_table(pivot), hide_index=True, use_container_width=True)
+    st.dataframe(_fmt_table(filtered_table), hide_index=True, use_container_width=True)
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -422,6 +440,8 @@ def render_domain_shift(all_results: Dict[str, Dict[str, Any]], model: str):
             z=matrix.values,
             x=list(matrix.columns),
             y=list(matrix.index),
+            xgap=2,
+            ygap=2,
             colorscale=[[0.0, "#991b1b"], [0.5, "#d97706"], [1.0, "#059669"]],
             text=matrix.values,
             texttemplate="%{text:.3f}",
@@ -441,7 +461,7 @@ def render_domain_shift(all_results: Dict[str, Dict[str, Any]], model: str):
         summary_df = dd.domain_shift_summary(all_results, metric_key)
         if not summary_df.empty:
             st.dataframe(
-                summary_df[["model", "rata-rata SD", "rata-rata TD"]].style.format({"rata-rata SD": "{:.4f}", "rata-rata TD": "{:.4f}"}),
+                _fmt_table(summary_df[["model", "rata-rata SD", "rata-rata TD"]]),
                 hide_index=True,
                 use_container_width=True,
             )
@@ -538,14 +558,12 @@ def render_perturbation(all_results: Dict[str, Dict[str, Any]], model: str):
         })
     df_drops = pd.DataFrame(drops)
     if not df_drops.empty:
+        formatted_drops = df_drops.copy()
+        for col in ["Clean", "Low (10%)", "Medium (20%)", "High (30%)"]:
+            formatted_drops[col] = formatted_drops[col].apply(lambda v: f"{v:.4f}" if pd.notnull(v) else "—")
+        formatted_drops["Clean - High"] = formatted_drops["Clean - High"].apply(lambda v: f"{v:+.4f}" if pd.notnull(v) else "—")
         st.dataframe(
-            df_drops.style.format({
-                "Clean": "{:.4f}",
-                "Low (10%)": "{:.4f}",
-                "Medium (20%)": "{:.4f}",
-                "High (30%)": "{:.4f}",
-                "Clean - High": "{:+.4f}",
-            }),
+            formatted_drops,
             hide_index=True,
             use_container_width=True,
         )
@@ -630,23 +648,28 @@ def render_bayesian(statistics: Optional[Dict[str, Any]]):
     for title, keys in dd.contrast_groups(list(contrasts)):
         st.markdown(f"**{title}**")
         df_c = dd.contrasts_table(contrasts, keys)
+        formatted_c = df_c.copy()
+        for col in ["mean", "95% CI bawah", "95% CI atas"]:
+            formatted_c[col] = formatted_c[col].apply(lambda v: f"{v:+.4f}" if pd.notnull(v) else "—")
+        formatted_c["P(>0)"] = formatted_c["P(>0)"].apply(lambda v: f"{v:.3f}" if pd.notnull(v) else "—")
         st.dataframe(
-            df_c.style.format({
-                "mean": "{:+.4f}",
-                "95% CI bawah": "{:+.4f}",
-                "95% CI atas": "{:+.4f}",
-                "P(>0)": "{:.3f}",
-            }),
+            formatted_c,
             hide_index=True,
             use_container_width=True,
+            column_config={
+                "nilai positif berarti": st.column_config.TextColumn(
+                    "nilai positif berarti",
+                    width="large",
+                ),
+            },
         )
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# TAB 5: 5. COBA JUDUL SENDIRI (RQ4)
+# TAB 5: 5. COBA JUDUL SENDIRI (RQ4) & RINGKASAN
 # ─────────────────────────────────────────────────────────────────────────────
 
-def render_live_prediction(model: str):
+def render_live_prediction(all_results: Dict[str, Dict[str, Any]], statistics: Optional[Dict[str, Any]], model: str):
     st.markdown("### 5. Coba judul sendiri")
     st.markdown(f"<p>Memakai model <strong style='color: #1c83e1;'>{model}</strong>. Masukkan judul berita, pilih apakah mau diuji tanpa ganti kata (<strong>Clean</strong>) atau dengan sinonim, lalu jalankan.</p>", unsafe_allow_html=True)
 
@@ -689,78 +712,89 @@ def render_live_prediction(model: str):
     with col_btn1:
         run_clicked = st.button("Jalankan analisis", type="primary", use_container_width=True)
 
-    if not run_clicked:
-        return
-
-    if len(text.strip().split()) < 3:
-        st.warning("Tulis minimal 3 kata dulu ya supaya konteksnya terbaca.")
-        return
-
-    ckpt = os.path.join(ck_root, model, domain, "best_model.pt") if not space else ""
-
-    try:
-        if space:
-            with st.spinner("Menganalisis di mesin inferensi ..."):
-                result = _remote_analyze(space, token, model, domain, text, level if level != "clean" else None)
+    if run_clicked:
+        if len(text.strip().split()) < 3:
+            st.warning("Tulis minimal 3 kata dulu ya supaya konteksnya terbaca.")
         else:
-            result = _local_analyze(model, ckpt, thesaurus, text, level if level != "clean" else None)
-    except Exception as exc:
-        st.error(_explain_remote_error(exc) if space else f"Model tidak bisa dimuat: {exc}")
-        return
+            ckpt = os.path.join(ck_root, model, domain, "best_model.pt") if not space else ""
 
-    orig = result["original"]
-    label_id = orig["label_id"]
-    conf = orig["confidence"]
-    is_clickbait = label_id == 1
+            try:
+                if space:
+                    with st.spinner("Menganalisis di mesin inferensi ..."):
+                        result = _remote_analyze(space, token, model, domain, text, level if level != "clean" else None)
+                else:
+                    result = _local_analyze(model, ckpt, thesaurus, text, level if level != "clean" else None)
+            except Exception as exc:
+                st.error(_explain_remote_error(exc) if space else f"Model tidak bisa dimuat: {exc}")
+                result = None
 
-    label_str = "Clickbait" if is_clickbait else "Non-clickbait"
-    label_color = "#f43f5e" if is_clickbait else "#10b981"
+            if result is not None:
+                orig = result["original"]
+                label_id = orig["label_id"]
+                conf = orig["confidence"]
+                is_clickbait = label_id == 1
 
-    pert = result.get("perturbed")
-    pert_text = pert["text"] if pert else text
-    swap_info = "Tidak ada kata yang diganti (mode Clean)." if level == "clean" else (
-        f"{pert.get('words_changed', 0)} kata diganti sinonim." if pert else "Tidak ada kata yang diganti."
-    )
+                label_str = "Clickbait" if is_clickbait else "Non-clickbait"
+                label_color = "#f43f5e" if is_clickbait else "#10b981"
 
-    c_res1, c_res2 = st.columns(2)
-    with c_res1:
-        st.markdown(
-            f"""
-            <div class="st-box">
-              <div class="st-muted">Tebakan model (judul asli)</div>
-              <div style="font-size: large; font-weight: 700; color: {label_color}; margin-top: 0.25rem;">
-                {label_str}
-              </div>
-              <div class="st-muted" style="margin-top: 0.5rem;">
-                Keyakinan: <strong>{conf:.1%}</strong>
-              </div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-    with c_res2:
-        st.markdown(
-            f"""
-            <div class="st-box">
-              <div class="st-muted">Kondisi uji ({level_label})</div>
-              <div style="font-weight: 600; margin-top: 0.25rem;">
-                {pert_text}
-              </div>
-              <div class="st-muted" style="margin-top: 0.5rem;">
-                {swap_info}
-              </div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
+                pert = result.get("perturbed")
+                pert_text = pert["text"] if pert else text
 
+                # Alasan jelas bila 0 kata terganti pada level perturbasi
+                words_changed = pert.get("words_changed", 0) if pert else 0
+                if level == "clean":
+                    swap_info = "Tidak ada kata yang diganti (mode Clean)."
+                    zero_reason_note = None
+                elif words_changed > 0:
+                    swap_info = f"{words_changed} kata diganti sinonim."
+                    zero_reason_note = None
+                else:
+                    swap_info = "0 kata diganti sinonim."
+                    words_count = len(text.strip().split())
+                    if words_count < 4:
+                        zero_reason_note = "Teks terlalu pendek untuk memenuhi target rasio penggantian kata."
+                    else:
+                        zero_reason_note = "Tidak ada kata yang memenuhi syarat padanan tesaurus dalam rentang kemiripan semantik [0.80, 0.95]."
 
-# ─────────────────────────────────────────────────────────────────────────────
-# TAB 6: 6. RINGKASAN & UNDUHAN
-# ─────────────────────────────────────────────────────────────────────────────
+                c_res1, c_res2 = st.columns(2)
+                with c_res1:
+                    st.markdown(
+                        f"""
+                        <div class="st-box">
+                          <div class="st-muted">Tebakan model (judul asli)</div>
+                          <div style="font-size: large; font-weight: 700; color: {label_color}; margin-top: 0.25rem;">
+                            {label_str}
+                          </div>
+                          <div class="st-muted" style="margin-top: 0.5rem;">
+                            Keyakinan: <strong>{conf:.1%}</strong>
+                          </div>
+                        </div>
+                        """,
+                        unsafe_allow_html=True,
+                    )
+                with c_res2:
+                    st.markdown(
+                        f"""
+                        <div class="st-box">
+                          <div class="st-muted">Kondisi uji ({level_label})</div>
+                          <div style="font-weight: 600; margin-top: 0.25rem;">
+                            {pert_text}
+                          </div>
+                          <div class="st-muted" style="margin-top: 0.5rem;">
+                            {swap_info}
+                          </div>
+                        </div>
+                        """,
+                        unsafe_allow_html=True,
+                    )
 
-def render_reliability(all_results: Dict[str, Dict[str, Any]], statistics: Optional[Dict[str, Any]]):
-    st.markdown("### 6. Ringkasan & unduhan")
+                if zero_reason_note:
+                    st.info(f"ℹ️ **Keterangan Perturbasi:** {zero_reason_note}")
+
+    st.divider()
+
+    # Section Ringkasan Temuan & Unduhan (dipindahkan dari Tab 6)
+    st.markdown("#### Ringkasan temuan & unduhan data")
     st.caption("Poin-poin utama hasil penelitian yang bisa langsung kamu pakai atau unduh.")
 
     findings = dd.reliability_findings(all_results, statistics)
@@ -890,7 +924,7 @@ def main():
         unsafe_allow_html=True,
     )
 
-    # 7 TABS MATCHING MOCKUP
+    # 6 TABS (Tab 6 digabung ke Tab 5)
     tab_titles = [
         "Mulai di sini",
         "1. Akurasi keseluruhan",
@@ -898,24 +932,32 @@ def main():
         "3. Judul dengan kata diganti",
         "4. Bukti statistik",
         "5. Coba judul sendiri",
-        "6. Ringkasan & unduhan",
     ]
-    tabs = st.tabs(tab_titles)
 
-    with tabs[0]:
+    active_idx = st.session_state.get("active_tab_index", 0)
+    # Gunakan radio baris horizontal atau st.tabs
+    # Menjaga kompatibilitas tabs dengan default selector
+    selected_tab = st.radio(
+        "Navigasi Tab:",
+        tab_titles,
+        index=active_idx if 0 <= active_idx < len(tab_titles) else 0,
+        horizontal=True,
+        key="main_tab_selector",
+        label_visibility="collapsed",
+    )
+
+    if selected_tab == tab_titles[0]:
         render_start(all_results, statistics, model)
-    with tabs[1]:
+    elif selected_tab == tab_titles[1]:
         render_overview(all_results)
-    with tabs[2]:
+    elif selected_tab == tab_titles[2]:
         render_domain_shift(all_results, model)
-    with tabs[3]:
+    elif selected_tab == tab_titles[3]:
         render_perturbation(all_results, model)
-    with tabs[4]:
+    elif selected_tab == tab_titles[4]:
         render_bayesian(statistics)
-    with tabs[5]:
-        render_live_prediction(model)
-    with tabs[6]:
-        render_reliability(all_results, statistics)
+    elif selected_tab == tab_titles[5]:
+        render_live_prediction(all_results, statistics, model)
 
 
 if __name__ == "__main__":
