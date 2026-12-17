@@ -1,0 +1,14 @@
+﻿text,label,pred_in,pred_cross,correct_in,correct_cross,transition,Error_Type,Actual_Label,CrossDomain_Prediction
+"Daftar 35 Cabor Kontingen Indonesia di Asian Games 2026, Tanpa Sepakbola",0,0,1,True,False,Correct -> Incorrect,False Positive,Non-Clickbait,Clickbait
+"Update Klasemen Medali Asian Games 2026: China di Puncak, Indonesia Peringkat ke-20",0,0,1,True,False,Correct -> Incorrect,False Positive,Non-Clickbait,Clickbait
+5 Fakta Pesta Bola Dunia 2026 yang Perlu Diketahui,1,1,0,True,False,Correct -> Incorrect,False Negative,Clickbait,Non-Clickbait
+Daftar Top Skor Liga Spanyol: Mbappe Memimpin Usai Hattrick,0,0,1,True,False,Correct -> Incorrect,False Positive,Non-Clickbait,Clickbait
+Komentar Hansi Flick Usai Skor Barcelona Vs Rayo Vallecano 5-2,1,1,0,True,False,Correct -> Incorrect,False Negative,Clickbait,Non-Clickbait
+Ini Wakil-Wakil RI yang Akan Berebut Emas Bulutangkis Asian Games 2026,1,1,0,True,False,Correct -> Incorrect,False Negative,Clickbait,Non-Clickbait
+Kata-kata Fajar/Fikri usai Lolos ke Semifinal Asian Games 2026,1,1,0,True,False,Correct -> Incorrect,False Negative,Clickbait,Non-Clickbait
+Ini Dia 20 Pebulutangkis Indonesia di Asian Games 2026,1,1,0,True,False,Correct -> Incorrect,False Negative,Clickbait,Non-Clickbait
+Update Klasemen Medali Asian Games 2026: Indonesia ke Posisi 15,0,0,1,True,False,Correct -> Incorrect,False Positive,Non-Clickbait,Clickbait
+Kata Leo/Daniel usai Libas Unggulan Satu dan ke Final Asian Games,1,1,0,True,False,Correct -> Incorrect,False Negative,Clickbait,Non-Clickbait
+"Daftar Entri Ketat di Angkat Besi Asian Games 2026, Ricko dan Eko Yuli Siap Bertarung di Grup A",0,0,1,True,False,Correct -> Incorrect,False Positive,Non-Clickbait,Clickbait
+"Cara Nonton Opening Ceremony Asian Games 2026, Link Streaming dan Tayang di Mana",0,0,1,True,False,Correct -> Incorrect,False Positive,Non-Clickbait,Clickbait
+Kata Luluk Diana Usai Persembahkan Perunggu di Debut Asian Games 2026,1,1,0,True,False,Correct -> Incorrect,False Negative,Clickbait,Non-Clickbait

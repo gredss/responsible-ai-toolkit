@@ -1,0 +1,4 @@
+model,avg_in_domain_f1,avg_cross_domain_f1,n_in_domain_test,matched_f1_clean,matched_f1_low,matched_drop_low,matched_f1_medium,matched_drop_medium,matched_f1_high,matched_drop_high,n_matched_headlines,avg_perturbation_f1
+base,0.916286,0.854839,750,0.938403,0.935783,0.002619,0.938403,0.0,0.93541,0.002992,361,0.936532
+large,0.910908,0.859584,750,0.932634,0.929996,0.002638,0.922326,0.010309,0.918876,0.013759,361,0.923733
+lite,0.898272,0.860321,750,0.91589,0.930729,-0.014839,0.926123,-0.010232,0.920333,-0.004442,361,0.925728

@@ -1,0 +1,4 @@
+﻿Model,Correct -> Correct,Correct -> Incorrect,Incorrect -> Correct,Incorrect -> Incorrect,Matched_Count,Correct_to_Correct_Pct,Correct_to_Incorrect_Pct,Incorrect_to_Correct_Pct,Incorrect_to_Incorrect_Pct
+Base,2668,172,52,108,3000,88.93333333333334,5.733333333333333,1.7333333333333332,3.5999999999999996
+Large,2658,166,64,112,3000,88.6,5.533333333333333,2.1333333333333333,3.733333333333334
+Lite,2681,131,50,138,3000,89.36666666666667,4.366666666666666,1.6666666666666667,4.6

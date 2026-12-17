@@ -1,0 +1,2 @@
+model,avg_in_domain_f1,avg_cross_domain_f1,n_in_domain_test,matched_f1_clean,matched_f1_low,matched_drop_low,matched_f1_medium,matched_drop_medium,matched_f1_high,matched_drop_high,n_matched_headlines,avg_perturbation_f1
+base,0.916286,0.854839,750,0.938403,0.935783,0.002619,0.938403,0.0,0.93541,0.002992,361,0.936532

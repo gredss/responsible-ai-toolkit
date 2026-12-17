@@ -1,0 +1,145 @@
+================================================================================
+BAYESIAN STATISTICAL ANALYSIS REPORT
+IndoBERT Clickbait Robustness Study
+================================================================================
+
+Status : completed_with_warnings
+Detail : {'sampling_converged': True, 'ppc_structurally_valid': True, 'ppc_fit_ok': False, 'contrasts_valid': True, 'design_complete_300': True}
+  ('completed' = sampling converged AND PPC fit acceptable AND full 300-cell design.
+   Structural PPC validation alone does NOT mean the model fits the data.)
+
+OBSERVATION SUMMARY
+----------------------------------------
+  Total observations   : 300
+  Missing F1           : 0
+  Boundary F1=0        : 0
+  Boundary F1=1        : 2
+  F1 range             : [0.5931, 1.0000]
+  F1 mean (std)        : 0.8722 (0.0667)
+  Missing combinations : 0
+
+  WARNING: 2 observation(s) have F1=1.0. Smithson-Verkuilen boundary correction will be applied.
+
+CONVERGENCE DIAGNOSTICS
+----------------------------------------
+  R-hat max            : 1.0023
+  Bulk-ESS min         : 2156
+  Tail-ESS min         : 3211
+  Divergences          : 0
+  Converged            : True
+  (R-hat near 1.0, ESS > ~400, 0 divergences = good)
+
+
+POSTERIOR PREDICTIVE CHECK
+----------------------------------------
+  Pooled (all 300 observations):
+  Statistic    Observed  Predicted    Bayes-p
+  ------------------------------------------
+  mean           0.8709     0.8710      0.519
+  std            0.0664     0.0675      0.729
+  min            0.5928     0.6173      0.888
+  max            0.9983     0.9914      0.008
+  q10            0.7804     0.7873      0.851
+  q90            0.9340     0.9423      0.998
+  (Bayes-p = one-sided P(rep >= obs); for min/q10 a value near 1 is the misfit side.)
+  Two-sided extremeness (< 0.05 = misfit): mean=0.961, std=0.542, min=0.224, max=0.016, q10=0.298, q90=0.003
+  Observations outside own 95% interval: 7 (expected about 15)
+  Source x target residual structure: P(rep >= obs) = 0.525
+  PPC MISFIT FLAGS: ['max', 'q90']
+
+  By perturbation condition:
+  Condition    Obs mean  Pred mean    Bayes-p      N
+  --------------------------------------------------
+  clean          0.8751     0.8754      0.543     75
+  low            0.8727     0.8727      0.485     75
+  medium         0.8699     0.8700      0.516     75
+  high           0.8659     0.8658      0.497     75
+
+  By scenario:
+  Scenario         Obs mean  Pred mean    Bayes-p      N
+  ------------------------------------------------------
+  in_domain          0.9273     0.9274      0.514     60
+  cross_domain       0.8568     0.8569      0.514    240
+
+
+POSTERIOR CONTRASTS  (F1 scale)
+----------------------------------------
+  Mean = average contrast in Macro-F1 percentage points.
+  CI   = 95% credible interval.
+  P(+) = P(contrast > 0).  P(-) = P(contrast < 0).
+  No significance threshold applied — interpret magnitude directly.
+
+  Contrast                                                Mean                95% CI   P(+)   P(-)
+  -----------------------------------------------------------------------------------------------
+
+  RQ1 — Domain Shift (in-domain vs cross-domain gap per model)
+  model_base_in_vs_cross                               +0.0895    [+0.0820, +0.0968]  1.000  0.000
+    -> Positive = base has higher F1 in-domain than cross-domain (domain-shift gap). Smaller gap = more robust to domain shift.
+  model_large_in_vs_cross                              +0.0519    [+0.0442, +0.0596]  1.000  0.000
+    -> Positive = large has higher F1 in-domain than cross-domain (domain-shift gap). Smaller gap = more robust to domain shift.
+  model_lite_in_vs_cross                               +0.0701    [+0.0621, +0.0779]  1.000  0.000
+    -> Positive = lite has higher F1 in-domain than cross-domain (domain-shift gap). Smaller gap = more robust to domain shift.
+  interaction_domainshift_base_vs_large                +0.0376    [+0.0270, +0.0480]  1.000  0.000
+    -> Positive = base has LARGER domain-shift gap than large (i.e. {m1} less robust to domain shift).
+  interaction_domainshift_base_vs_lite                 +0.0194    [+0.0085, +0.0300]  1.000  0.000
+    -> Positive = base has LARGER domain-shift gap than lite (i.e. {m1} less robust to domain shift).
+  interaction_domainshift_large_vs_lite                -0.0182    [-0.0293, -0.0071]  0.001  0.999
+    -> Positive = large has LARGER domain-shift gap than lite (i.e. {m1} less robust to domain shift).
+
+  RQ2 — In-Domain vs Cross-Domain
+  in_domain_vs_cross_domain                            +0.0705    [+0.0661, +0.0751]  1.000  0.000
+    -> Positive = in-domain has higher F1 than cross-domain (expected). In-domain uses diagonal cells; cross-domain uses off-diagonal cells.
+
+  RQ2 (supporting) — Model Variant Comparisons
+  model_base_vs_large                                  -0.0228    [-0.0280, -0.0176]  0.000  1.000
+    -> Positive = base has higher F1 than large (common cells only)
+  model_base_vs_lite                                   -0.0038    [-0.0090, +0.0016]  0.082  0.918
+    -> Positive = base has higher F1 than lite (common cells only)
+  model_large_vs_lite                                  +0.0190    [+0.0137, +0.0242]  1.000  0.000
+    -> Positive = large has higher F1 than lite (common cells only)
+
+  RQ3 — Perturbation Degradation
+  clean_vs_low                                         +0.0027    [-0.0033, +0.0084]  0.816  0.184
+    -> Positive = F1 drops from clean to low (degradation). Common cells only.
+  clean_vs_medium                                      +0.0053    [-0.0006, +0.0113]  0.961  0.039
+    -> Positive = F1 drops from clean to medium (degradation). Common cells only.
+  clean_vs_high                                        +0.0095    [+0.0034, +0.0157]  0.998  0.002
+    -> Positive = F1 drops from clean to high (degradation). Common cells only.
+  low_vs_medium                                        +0.0027    [-0.0034, +0.0088]  0.807  0.193
+    -> Positive = F1 drops from low to medium perturbation.
+  medium_vs_high                                       +0.0041    [-0.0019, +0.0103]  0.905  0.095
+    -> Positive = F1 drops from medium to high perturbation.
+
+  RQ3 (interaction) — Model × Perturbation
+  interaction_degradation_base_vs_large_at_low         -0.0011    [-0.0157, +0.0135]  0.440  0.560
+    -> Positive = base degrades MORE than large at low.
+  interaction_degradation_base_vs_large_at_medium      -0.0053    [-0.0200, +0.0090]  0.239  0.761
+    -> Positive = base degrades MORE than large at medium.
+  interaction_degradation_base_vs_large_at_high        -0.0046    [-0.0195, +0.0101]  0.264  0.736
+    -> Positive = base degrades MORE than large at high.
+  interaction_degradation_base_vs_lite_at_low          +0.0049    [-0.0101, +0.0197]  0.744  0.256
+    -> Positive = base degrades MORE than lite at low.
+  interaction_degradation_base_vs_lite_at_medium       -0.0046    [-0.0199, +0.0105]  0.274  0.726
+    -> Positive = base degrades MORE than lite at medium.
+  interaction_degradation_base_vs_lite_at_high         +0.0064    [-0.0086, +0.0216]  0.801  0.199
+    -> Positive = base degrades MORE than lite at high.
+  interaction_degradation_large_vs_lite_at_low         +0.0059    [-0.0086, +0.0206]  0.789  0.211
+    -> Positive = large degrades MORE than lite at low.
+  interaction_degradation_large_vs_lite_at_medium      +0.0007    [-0.0142, +0.0154]  0.535  0.465
+    -> Positive = large degrades MORE than lite at medium.
+  interaction_degradation_large_vs_lite_at_high        +0.0110    [-0.0033, +0.0259]  0.936  0.064
+    -> Positive = large degrades MORE than lite at high.
+
+  RQ3 (interaction) — Perturbation × Scenario
+  interaction_scenario_degradation_at_low              -0.0075    [-0.0200, +0.0049]  0.119  0.881
+    -> Positive = in-domain degrades MORE than cross-domain at low. Negative = cross-domain degrades more (expected direction).
+  interaction_scenario_degradation_at_medium           -0.0055    [-0.0182, +0.0070]  0.193  0.807
+    -> Positive = in-domain degrades MORE than cross-domain at medium. Negative = cross-domain degrades more (expected direction).
+  interaction_scenario_degradation_at_high             -0.0057    [-0.0187, +0.0070]  0.189  0.811
+    -> Positive = in-domain degrades MORE than cross-domain at high. Negative = cross-domain degrades more (expected direction).
+
+  Contrast validation: 27/27 passed
+
+================================================================================
+END OF REPORT
+================================================================================

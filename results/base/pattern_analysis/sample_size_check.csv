@@ -1,0 +1,11 @@
+domain,setting,expected_n,observed_n,matches
+Education,overall_matched,88,88,True
+Education,all_different,78,78,True
+Health,overall_matched,77,77,True
+Health,all_different,70,70,True
+Politics,overall_matched,83,83,True
+Politics,all_different,75,75,True
+Sport,overall_matched,51,51,True
+Sport,all_different,40,40,True
+Technology,overall_matched,62,62,True
+Technology,all_different,49,49,True

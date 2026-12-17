@@ -1,0 +1,151 @@
+﻿text,label,pred_in,pred_cross,correct_in,correct_cross,transition
+Semenyo Bicara soal Iman dan Sepakbola,0,0,0,True,True,Correct -> Correct
+Tim Bulutangkis RI TC di Tokyo Sebelum Berjuang di Asian Games 2026,0,0,0,True,True,Correct -> Correct
+"Arema FC di Puncak Super League, Rahasia di Balik 3 Gol Bola Mati",1,0,0,False,False,Incorrect -> Incorrect
+"Samuel Marbun Bidik Emas Asian Games 2026, Ingin Segera TC ke China",0,0,0,True,True,Correct -> Correct
+"Spanyol Taklukkan Argentina, Kemenangan untuk Sepakbola!'",0,0,0,True,True,Correct -> Correct
+Campus League Basket Seri Nasional Diharapkan Jadi Awal Mimpi Besar,0,0,0,True,True,Correct -> Correct
+Asosiasi Sepak Bola Argentina Siapkan Penghormatan Khusus untuk Messi,0,0,0,True,True,Correct -> Correct
+Nurisa Dian Ashrifah Sumbang Emas Kelima RI di Asian Games 2026,0,0,0,True,True,Correct -> Correct
+Indonesia Raih Medali Perak Ke-11 di Asian Games Lewat Padel,0,0,0,True,True,Correct -> Correct
+Tekad Rachel/Febi Lebih Konsisten di Nomor Individu Asian Games 2026,0,0,0,True,True,Correct -> Correct
+"Hasil Asian Games: False Start, Aditya Gagal Raih Medali Nomor Speed",0,0,0,True,True,Correct -> Correct
+Fakta Unik Stadion Azteca: Lokasi 'Penahbisan' 2 GOAT Sepakbola,0,1,0,False,True,Incorrect -> Correct
+Skor Juventus Vs AC Milan 1-1: Rekor Alphadjo Cisse Tak Berujung Tripoin,0,0,0,True,True,Correct -> Correct
+Seraf Naro Siregar Sumbang Medali Pertama Indonesia di Asian Games 2026,0,0,0,True,True,Correct -> Correct
+Fadona/Fitriani Jaga Asa Medali Emas Padel di Asian Games 2026,0,0,0,True,True,Correct -> Correct
+"Sepak Bola Bukan Perang, Mourinho!",0,0,0,True,True,Correct -> Correct
+"Jonatan usai Kalah di Asian Games: Kurang Tidur, Kehabisan Tenaga",0,0,0,True,True,Correct -> Correct
+Ibra Kepada Amerika Serikat: Besok Sebutnya Football Jangan Soccer,0,0,0,True,True,Correct -> Correct
+Top Skor Liga Champions Jelang PSG Vs Arsenal: Siapa Masih Bisa Ancam Mbappe?,1,1,1,True,True,Correct -> Correct
+"Sempat Ada Banjir, Asian Games 2026 di Jepang Dipastikan Aman",0,0,0,True,True,Correct -> Correct
+"Gilas Filipina 2-0, Ganda Putri Padel Indonesia ke Final Asian Games",0,0,0,True,True,Correct -> Correct
+"Top Skor Piala Dunia 2026: Yang Lain Baru 2 Gol, Messi Langsung Hat-trick",0,0,0,True,True,Correct -> Correct
+Yenni Doakan 4 Atlet Panjat Tebing Indonesia Raih Emas Asian Games,0,0,0,True,True,Correct -> Correct
+"Top Skor Liga Champions: Haaland, Guirassy, dan Bartra Sama-sama 2 Gol",0,0,0,True,True,Correct -> Correct
+Jadwal Atlet Indonesia di Asian Games 2026 Kamis 1 Oktober,0,0,0,True,True,Correct -> Correct
+"Daftar 35 Cabor Kontingen Indonesia di Asian Games 2026, Tanpa Sepakbola",0,0,1,True,False,Correct -> Incorrect
+Filipina Menang di Sepakbola Asian Games Setelah 68 Tahun Lamanya,0,0,0,True,True,Correct -> Correct
+Perjuangan Jonatan Christie Main Dini Hari di Asian Games 2026,0,0,0,True,True,Correct -> Correct
+Timnas PUBG Indonesia Bidik Medali di Asian Games 2026,0,0,0,True,True,Correct -> Correct
+Koeman Bela Diri Dikritik: Kalian Lihat Sepakbola dari Pinggir Lapangan!,0,0,0,True,True,Correct -> Correct
+Joao Felix Jagokan Yamal di Ballon d'Or: Dia Adalah Sepakbola,0,0,0,True,True,Correct -> Correct
+"Update Klasemen Medali Asian Games 2026: China di Puncak, Indonesia Peringkat ke-20",0,0,1,True,False,Correct -> Incorrect
+Live Skor Malaysia Vs Singapura: Harimau Malaya Ubah Skor Jadi 5-0,0,0,0,True,True,Correct -> Correct
+Coach Timo Soroti Kesinambungan Kompetisi Kelompok Usia Sepakbola Putri,0,0,0,True,True,Correct -> Correct
+Perjuangan Desak Made Back to Back Rebut Emas Asian Games,0,0,0,True,True,Correct -> Correct
+"Target Emas Asian Games 2026 Terlampaui, Timnas MLBB Indonesia OTW Tambah Medali ke-6",0,0,0,True,True,Correct -> Correct
+5 Fakta Pesta Bola Dunia 2026 yang Perlu Diketahui,1,1,0,True,False,Correct -> Incorrect
+"Hasil Final MLBB Asian Games 2026: Kalah dari Myanmar, Indonesia Raih Perak",0,0,0,True,True,Correct -> Correct
+I Made Pajar Ariyana Bawa Selancar Sumbang Medali Perak Asian Games 2026,0,0,0,True,True,Correct -> Correct
+Jadwal Atlet Indonesia di Asian Games 2026 Minggu 27 September,0,0,0,True,True,Correct -> Correct
+Indonesia Kebut Persiapan Non Teknis Sebulan Jelang Asian Games,0,0,0,True,True,Correct -> Correct
+Hasil dan Klasemen Liga Inggris Pekan Pertama Usai Skor Fulham Vs Chelsea 2-3,0,0,0,True,True,Correct -> Correct
+"Skor Barcelona vs Feyenoord 5-1, Raphinha Sorot Mentalitas Lamine Yamal",0,0,0,True,True,Correct -> Correct
+Hasil Asian Games 2026: Timnas Voli Putra Indonesia Bekuk Filipina 3-1,0,0,0,True,True,Correct -> Correct
+"Juara Asian Games, Ini yang Dibicarakan Leo/Daniel saat Tertinggal",1,1,1,True,True,Correct -> Correct
+"Dapat Emas ke-7, Malaysia Jauhi Indonesia di Asian Games 2026",0,0,0,True,True,Correct -> Correct
+PTN Hoops Fest 2026 Jadi Ajang Nolstagia & Sinergi di Lapangan Basket,0,0,0,True,True,Correct -> Correct
+Daftar Top Skor Liga Spanyol: Mbappe Memimpin Usai Hattrick,0,0,1,True,False,Correct -> Incorrect
+"Panjat Tebing Gagal Raih Emas, Srondeng Finis Kelima Asian Games",0,0,0,True,True,Correct -> Correct
+Komentar Hansi Flick Usai Skor Barcelona Vs Rayo Vallecano 5-2,1,1,0,True,False,Correct -> Incorrect
+Prediksi Skor dan Line Up Aston Villa Vs Arsenal di Liga Inggris,0,0,0,True,True,Correct -> Correct
+"Gacor di Asian Games, Leo/Daniel Kini Bidik Tur Eropa",0,0,0,True,True,Correct -> Correct
+Emas Asian Games Bersejarah Milik Nurisa Dian Ashrifah,0,0,0,True,True,Correct -> Correct
+Ini Wakil-Wakil RI yang Akan Berebut Emas Bulutangkis Asian Games 2026,1,1,0,True,False,Correct -> Incorrect
+Hasil Basket Asian Games 2026: Timnas Indonesia Kalah dari Jepang,0,0,0,True,True,Correct -> Correct
+"Serunya Argentina Vs Mesir, Alasan Keane Cintai Sepakbola",1,0,0,False,False,Incorrect -> Incorrect
+"Hasil Undian Basket Asian Games 2026, Indonesia Gabung Siapa?",1,1,1,True,True,Correct -> Correct
+Timnas Korea Selatan U-23 Tak Anggap Remeh Vietnam di Asian Games,0,0,0,True,True,Correct -> Correct
+Timnas Basket Putri RI Lolos Piala Asia U-18 2026,0,0,0,True,True,Correct -> Correct
+"Final Asian Games 2026: Alwi Menang, Indonesia Vs China 1-2",0,0,0,True,True,Correct -> Correct
+Jadwal dan Prediksi Skor Tottenham Vs Newcastle United,0,0,0,True,True,Correct -> Correct
+Daftar 8 Tim Negara Lolos Perempat Final Asian Games: Ada 2 dari ASEAN,1,0,1,False,True,Incorrect -> Correct
+Top Skor Piala AFF 2026: Balapan Nguyen Dinh Bac Vs Mitchell Baker,0,0,0,True,True,Correct -> Correct
+Skor Inter Milan Vs Udinese 5-3: Chivu Punya Kekhawatiran,0,0,0,True,True,Correct -> Correct
+"Kejutan di Semifinal Tenis Asian Games 2026: Alex Eala Gagal ke Final, Mentok di Medali Perunggu",0,0,0,True,True,Correct -> Correct
+"Semifinal Sepak Bola Asian Games: Korea vs China, Uzbekistan vs Jepang",0,0,0,True,True,Correct -> Correct
+"Asian Games 2026: Perunggu Lagi, Indonesia Dijegal China dan Malaysia",0,0,0,True,True,Correct -> Correct
+Asian Games 2026: Bulutangkis Beregu Putra Jadi Asa Indonesia Raih Emas,0,0,0,True,True,Correct -> Correct
+Kata-kata Fajar/Fikri usai Lolos ke Semifinal Asian Games 2026,1,1,0,True,False,Correct -> Incorrect
+"Klasemen Asian Games Sabtu Malam: Thailand Merosot, Indonesia Stagnan",0,0,0,True,True,Correct -> Correct
+"Hasil Asian Games 2026: Duel Panas 1 Jam, Fajar/Fikri ke Semifinal",0,0,0,True,True,Correct -> Correct
+Caroline Bangun Bidik Final Modern Pentathlon Asian Games 2026,0,0,0,True,True,Correct -> Correct
+Hentikan Halusinasi di Sepak Bola Indonesia,0,0,0,True,True,Correct -> Correct
+Prediksi Skor Fulham Vs Manchester United di Liga Inggris,0,0,0,True,True,Correct -> Correct
+Siapa Sebenarnya Pemilik Klub Sepak Bola Indonesia?,1,1,1,True,True,Correct -> Correct
+"Bukan Unggulan, Amri/Nita Sukses Raih Perak Asian Games 2026",0,0,0,True,True,Correct -> Correct
+Klasemen Medali Asian Games 2026 Siang Ini: Indonesia ke-15,0,0,0,True,True,Correct -> Correct
+"Badminton Malaysia Cuma Raih 1 Perunggu di Asian Games, Rexy Mainaky Tak Gentar Didesak Mundur",0,0,0,True,True,Correct -> Correct
+Ini Dia 20 Pebulutangkis Indonesia di Asian Games 2026,1,1,0,True,False,Correct -> Incorrect
+Fariba Hashimi Dedikasikan Perak Asian Games untuk Perempuan Indonesia,0,0,0,True,True,Correct -> Correct
+"Hasil Asian Games: Rachel/Febi Kalah, Indonesia 0-2 China",0,0,0,True,True,Correct -> Correct
+"Rizki Juniansyah Absen di Asian Games 2026, Menpora Kawal Proses Hukum di CAS",0,0,0,True,True,Correct -> Correct
+"Skor Sevilla Vs Barcelona 1-3, Hansi Flick: Raphinha Spektakuler",0,0,0,True,True,Correct -> Correct
+"Hasil Asian Games: Putri KW Menang, Indonesia Unggul 1-0 atas Taiwan",0,0,0,True,True,Correct -> Correct
+"Jadwal Timnas Basket Indonesia di Asian Games 2026, Banjir Nagoya Jadi Ujian Pertama",0,0,0,True,True,Correct -> Correct
+Hasil Asian Games 2026: Amri/Nita Tembus Semifinal,0,0,0,True,True,Correct -> Correct
+"Update Medali Asian Games 2026: Indonesia Raih Emas ke-4 dari Panjat Tebing, Desak Made Back to Back",0,0,0,True,True,Correct -> Correct
+"Usai TC di Spanyol, Tim Padel Indonesia Mantap Menuju Asian Games",0,0,0,True,True,Correct -> Correct
+Kans Teqball Indonesia Ukir Sejarah di Asian Games 2026,0,0,0,True,True,Correct -> Correct
+"Profil Rahmat Erwin Abdullah, Peraih Medali Emas Kedua Indonesia di Asian Games 2026",0,0,0,True,True,Correct -> Correct
+Norwegia Akan Bantu Haaland Jadi Top Skor Piala Dunia 2026,0,0,0,True,True,Correct -> Correct
+Update Klasemen Medali Asian Games 2026: Indonesia ke Posisi 15,0,0,1,True,False,Correct -> Incorrect
+"Misi Ganda Alwi Farhan setelah Asian Games 2026, Bidik Tur Eropa hingga Tiket BWF World Tour Finals",0,0,0,True,True,Correct -> Correct
+"Intip Fasilitas Papua Football Academy, Sepak Bola Bukan Hanya di Lapangan",0,0,0,True,True,Correct -> Correct
+Jadwal Siaran Langsung Indonesia vs Filipina di Asian Games 2026,0,0,0,True,True,Correct -> Correct
+"Jadwal Indonesia di Asian Games 2026 Hari Ini: 3 Potensi Medali Emas, Panjat Tebing Jadi Tumpuan",0,0,0,True,True,Correct -> Correct
+Kata Leo/Daniel usai Libas Unggulan Satu dan ke Final Asian Games,1,1,0,True,False,Correct -> Incorrect
+"Ada Laporan Wasit Asing Dapat Layanan Seks, Federasi Bola Korea Minta Maaf",0,0,0,True,True,Correct -> Correct
+"Kalah Tipis di Final, Takraw Indonesia Raih Perak di Asian Games",0,0,0,True,True,Correct -> Correct
+"Hasil Asian Games: Putri KW Kalah, Indonesia Tertinggal 0-1 dari China",0,0,0,True,True,Correct -> Correct
+Asian Games 2026: CdM Todotua Pastikan Layanan Maksimal untuk Tim Indonesia,0,0,0,True,True,Correct -> Correct
+"Daftar Entri Ketat di Angkat Besi Asian Games 2026, Ricko dan Eko Yuli Siap Bertarung di Grup A",0,0,1,True,False,Correct -> Incorrect
+Klasemen Asian Games Rabu Pagi 30 September: Indonesia 30 Medali,0,0,0,True,True,Correct -> Correct
+"Hasil Asian Games 2026: Kena Comeback Kazakhstan 1-3, Timnas Voli Putra Indonesia Finis di Urutan 12",0,0,0,True,True,Correct -> Correct
+"Tampil Gemilang di Asian Games 2026, Hendro dan Intan Pecahkan Rekornas Jalan Cepat",0,0,0,True,True,Correct -> Correct
+Jadwal Badminton Asian Games: Indonesia Vs Malaysia Tanding Hari Ini,0,0,0,True,True,Correct -> Correct
+Amri/Nita Bersyukur walau Gagal Dapat Emas Asian Games 2026,0,0,0,True,True,Correct -> Correct
+Erick soal Herdman Banjir Kritik di Timnas: Sepak Bola Cukup Kejam,0,0,0,True,True,Correct -> Correct
+"Hasil Asian Games: Korea Selatan Raih Medali Emas, Sikat Jepang 1-0",0,0,0,True,True,Correct -> Correct
+Uji Coba Timnas Padel Indonesia Vs Kazakhstan Jelang Asian Games 2026,0,0,0,True,True,Correct -> Correct
+Asian Games 2026: Tim Menembak Beregu Putra Indonesia Sabet Medali Perunggu,0,0,0,True,True,Correct -> Correct
+"Cara Nonton Opening Ceremony Asian Games 2026, Link Streaming dan Tayang di Mana",0,0,1,True,False,Correct -> Incorrect
+Kata Luluk Diana Usai Persembahkan Perunggu di Debut Asian Games 2026,1,1,0,True,False,Correct -> Incorrect
+Cerita Sayu Bella Raih Medali Perunggu Asian Games 2026,0,0,0,True,True,Correct -> Correct
+"Top Skor Piala Dunia 2026: Messi Memimpin, Ronaldo Mulai Menggebrak",0,0,0,True,True,Correct -> Correct
+Striker Thailand: Sepakbola ASEAN Sudah Jauh Berkembang!,0,0,0,True,True,Correct -> Correct
+Asian Games 2026: Putri KW Pede dengan Komposisi Beregu Putri,0,0,0,True,True,Correct -> Correct
+16 Tim Basket Universitas Akan Bersaing di Campus League 2026 Jakarta,0,0,0,True,True,Correct -> Correct
+Jadwal 5 Wakil Indonesia di Perempat Final Asian Games 2026,0,0,0,True,True,Correct -> Correct
+Asian Games: Susunan Pemain Tim Badminton Putri Indonesia vs Taiwan,0,0,0,True,True,Correct -> Correct
+Prediksi Skor dan Line Up Sevilla Vs Barcelona di Liga Spanyol,0,0,0,True,True,Correct -> Correct
+"Jelang Asian Games 2026, Pelatnas Taekwondo Jalani Tes Fisik",0,0,0,True,True,Correct -> Correct
+Nomor Angkatan yang Buat Rahmat Erwin Sabet Medali Emas Asian Games 2026,0,0,0,True,True,Correct -> Correct
+"Skor Real Madrid Vs Rayo Vallecano 4-1, Mourinho Bicara Hal Fundamental",0,0,0,True,True,Correct -> Correct
+Pelatih Kroasia Akui Inggris Tangguh di Bola Mati,0,0,0,True,True,Correct -> Correct
+Hasil Asian Games 2026: Timnas Voli Indonesia Gilas Filipina 3-1,0,0,0,True,True,Correct -> Correct
+"Raih Perunggu di Asian Games, Feri Yudoyono Berharap Jadi Polisi",0,0,0,True,True,Correct -> Correct
+Klasemen Medali Asian Games 2026: Indonesia Loncat ke-14,0,0,0,True,True,Correct -> Correct
+"Hasil Asian Games: Sofyan-Akbar Kalah, Voli Pantai Putra Raih Perak",0,0,0,True,True,Correct -> Correct
+Hasil Asian Games 2026: Tim Badminton Putri RI ke Semifinal!,0,0,0,True,True,Correct -> Correct
+"Asian Games 2026: Fajar/Fikri Menang, Indonesia Vs Thailand 1-1",0,0,0,True,True,Correct -> Correct
+Momen Prabowo Video Call Tim Bulutangkis usai Rebut Emas Asian Games,0,0,0,True,True,Correct -> Correct
+Pelatih Bangladesh: Skor 2-9 Kekalahan Terbesar dalam Karier Saya,0,0,0,True,True,Correct -> Correct
+"Hasil Asian Games: Alwi Farhan Menang Dramatis, Indonesia Unggul 2-1",0,0,0,True,True,Correct -> Correct
+Update Klasemen Medali Asian Games 2026 Rabu Malam: Indonesia Naik ke Posisi 13 dengan 4 Emas,0,0,0,True,True,Correct -> Correct
+"Rencana FIFA Batal, Real Madrid Sebut UEFA Berhasil Lindungi Sepakbola",0,0,0,True,True,Correct -> Correct
+Ironi 10 Top Skor Liga Inggris: Setengahnya Tidak ke Piala Dunia,0,0,0,True,True,Correct -> Correct
+Jadwal Final Bulutangkis Asian Games Hari Ini: Indonesia Vs China,0,0,0,True,True,Correct -> Correct
+"Hasil Asian Games 2026: Hanya Butuh 22 Menit, Leo/Daniel ke Semifinal",0,0,0,True,True,Correct -> Correct
+"Hasil Asian Games: Fajar/Fikri Menang, Indonesia Samakan Skor 1-1",0,0,0,True,True,Correct -> Correct
+Asian Games 2026: Tim Bulutangkis Mulai Penyesuaian di Arena Laga,0,0,0,True,True,Correct -> Correct
+"Gagal Dapat Medali Individu Asian Games, Putri KW Kecewa",0,0,0,True,True,Correct -> Correct
+Sofyan/Bintang Buru Emas Asian Games demi Cetak Sejarah Voli Pantai,0,0,0,True,True,Correct -> Correct
+"Hasil Asian Games: Leo/Daniel Juara, Sumbang Emas ke-3 Indonesia",0,0,0,True,True,Correct -> Correct
+Timnas Basket Putri Lolos Perempatfinal Asian Games 2026,0,0,0,True,True,Correct -> Correct
+Asian Games 2026: Timnas Basket Indonesia Kalah Telak dari Korsel,0,0,0,True,True,Correct -> Correct
+"Skor Perancis Vs Italia 1-1, Mancini Lihat Momentum Progres Azzurri",0,0,0,True,True,Correct -> Correct
+"Update Klasemen Medali Asian Games 2026: Sepak Takraw Tambah Perunggu, Indonesia Urutan ke-14",0,0,0,True,True,Correct -> Correct
+Klasemen Medali Asian Games 2026: Indonesia Kini Posisi Berapa?,1,1,1,True,True,Correct -> Correct
+Asian Games 2026: Tenaga Alwi Sudah Terkuras,0,0,0,True,True,Correct -> Correct

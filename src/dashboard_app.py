@@ -81,25 +81,40 @@ CUSTOM_CSS = """
 .st-good { color: #09ab3b; }
 .st-bad { color: #ff4b4b; }
 
-/* Custom radio tabs styling to look like segmented button/tab bar */
+/* Custom radio navigation bar: no radio circle, bigger font, noticeble underline on active tab */
 div[data-testid="stRadio"] > div[role="radiogroup"] {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.35rem;
-    background-color: color-mix(in srgb, currentColor 6%, transparent);
-    padding: 0.35rem;
-    border-radius: 0.5rem;
-    margin-bottom: 1.25rem;
+    gap: 0.75rem;
+    border-bottom: 2px solid color-mix(in srgb, currentColor 12%, transparent);
+    padding-bottom: 0.4rem;
+    margin-bottom: 1.5rem;
 }
 div[data-testid="stRadio"] > div[role="radiogroup"] > label {
+    display: flex;
+    align-items: center;
     background-color: transparent;
-    padding: 0.4rem 0.85rem;
-    border-radius: 0.35rem;
+    padding: 0.5rem 0.9rem;
+    border-radius: 0.25rem;
     cursor: pointer;
+    font-size: 1.08rem !important;
     font-weight: 500;
+    transition: color 0.15s ease, border-bottom 0.15s ease;
+    margin: 0;
+}
+/* Hide the default radio circle indicator */
+div[data-testid="stRadio"] > div[role="radiogroup"] > label > div:first-child {
+    display: none !important;
+}
+/* Style active vs inactive tab */
+div[data-testid="stRadio"] > div[role="radiogroup"] > label:has(input:checked) {
+    color: #e11d48 !important; /* Rose / primary accent */
+    font-weight: 700 !important;
+    border-bottom: 3px solid #e11d48 !important;
+    margin-bottom: -0.4rem;
 }
 div[data-testid="stRadio"] > div[role="radiogroup"] > label:hover {
-    background-color: color-mix(in srgb, currentColor 10%, transparent);
+    color: #e11d48;
 }
 
 div[data-testid="stMetric"], div[data-testid="stExpander"] {
@@ -226,15 +241,47 @@ def _torch_available() -> bool:
 # ─────────────────────────────────────────────────────────────────────────────
 
 def render_start(all_results: Dict[str, Dict[str, Any]], statistics: Optional[Dict[str, Any]], model: str):
-    # Insight banner matching mockup
-    st.markdown(
-        """
-        <div class="st-insight">
-          <strong>Yang sedang diuji:</strong> Model dilatih mengenali judul clickbait pada domain berita (topik) tertentu, lalu diuji pada (1) <strong>domain berita yang berbeda</strong> dan (2) <strong>judul yang sebagian katanya diganti sinonim</strong>.
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
+    # 2 info cards matching the requested image
+    col_info_left, col_info_right = st.columns(2)
+    with col_info_left:
+        st.markdown(
+            """
+            <div class="st-box" style="height: 100%;">
+              <div style="font-weight: 700; color: #1c83e1; font-size: 0.9rem; text-transform: uppercase; margin-bottom: 0.6rem;">
+                APA YANG DILAKUKAN DALAM EKSPERIMEN INI?
+              </div>
+              <p style="margin-bottom: 0.75rem; line-height: 1.55;">
+                Tiga varian <strong>IndoBERT</strong> (<em>Lite, Base</em>, dan <em>Large</em>) dilatih menggunakan 5.000 judul berita dari lima domain (topik berita): kesehatan, olahraga, pendidikan, teknologi, dan politik. Untuk mengklasifikasikan judul <em>clickbait</em> dan <em>non-clickbait</em>.
+              </p>
+              <p style="margin-bottom: 0; line-height: 1.55;">
+                Ketahanan model diuji pada topik yang sama maupun berbeda, serta melalui penggantian sinonim pada 10%, 20%, dan 30% kata dalam judul.
+              </p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+    with col_info_right:
+        st.markdown(
+            """
+            <div class="st-box" style="height: 100%;">
+              <div style="font-weight: 700; color: #059669; font-size: 0.9rem; text-transform: uppercase; margin-bottom: 0.6rem;">
+                APA YANG INGIN DIKETAHUI?
+              </div>
+              <ul style="margin: 0; padding-left: 1.2rem; line-height: 1.55;">
+                <li style="margin-bottom: 0.5rem;">
+                  <strong>Mengetahui kemampuan model dalam mempertahankan performa ketika diuji pada topik berita yang berbeda</strong>, melalui perbandingan hasil pengujian pada topik yang sama dan topik berbeda.
+                </li>
+                <li style="margin-bottom: 0.5rem;">
+                  <strong>Mengetahui kualitas model dalam membedakan judul clickbait dan non-clickbait</strong>, berdasarkan metrik Accuracy, Precision, Recall, dan Macro-F1.
+                </li>
+                <li>
+                  <strong>Mengetahui pengaruh perubahan kata dengan sinonim terhadap performa model</strong>, pada tiga tingkat perubahan, yaitu 10%, 20%, dan 30%.
+                </li>
+              </ul>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
     s = dd.summarize_model_results(all_results[model])
     st.markdown(f"##### Angka utama untuk model <span style='color: #1c83e1;'>{model}</span> (bisa diganti di sidebar)", unsafe_allow_html=True)
@@ -290,43 +337,44 @@ def render_start(all_results: Dict[str, Dict[str, Any]], statistics: Optional[Di
             unsafe_allow_html=True,
         )
 
-    # Navigation summary table with clickable buttons to switch tabs
+    # Navigation summary table
     st.markdown(
         """
-        <div class="st-box" style="padding: 0; overflow-x: auto; margin-bottom: 0.5rem;">
+        <div class="st-box" style="padding: 0; overflow-x: auto; margin-bottom: 1rem;">
           <table style="width: 100%; text-align: left; border-collapse: collapse;">
             <thead>
               <tr style="background-color: color-mix(in srgb, currentColor 8%, transparent); border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent);">
-                <th style="padding: 0.65rem 0.85rem; width: 30%;">Tab</th>
-                <th style="padding: 0.65rem 0.85rem; width: 45%;">Apa yang bisa kamu lihat di sini</th>
-                <th style="padding: 0.65rem 0.85rem; width: 25%;">Arahkan ke Tab</th>
+                <th style="padding: 0.65rem 0.85rem; width: 35%;">Tab</th>
+                <th style="padding: 0.65rem 0.85rem; width: 65%;">Apa yang bisa kamu lihat di sini</th>
               </tr>
             </thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid color-mix(in srgb, currentColor 10%, transparent);">
+                <td style="padding: 0.6rem 0.85rem; font-weight: 600;">1. Akurasi keseluruhan</td>
+                <td style="padding: 0.6rem 0.85rem;">Perbandingan skor saat domain sama vs domain baru di ketiga model.</td>
+              </tr>
+              <tr style="border-bottom: 1px solid color-mix(in srgb, currentColor 10%, transparent);">
+                <td style="padding: 0.6rem 0.85rem; font-weight: 600;">2. Domain baru</td>
+                <td style="padding: 0.6rem 0.85rem;">Peta perpindahan domain mana yang paling bikin skor turun.</td>
+              </tr>
+              <tr style="border-bottom: 1px solid color-mix(in srgb, currentColor 10%, transparent);">
+                <td style="padding: 0.6rem 0.85rem; font-weight: 600;">3. Judul dengan kata diganti</td>
+                <td style="padding: 0.6rem 0.85rem;">Efek mengganti 10%, 20%, atau 30% kata dengan sinonim.</td>
+              </tr>
+              <tr style="border-bottom: 1px solid color-mix(in srgb, currentColor 10%, transparent);">
+                <td style="padding: 0.6rem 0.85rem; font-weight: 600;">4. Bukti statistik</td>
+                <td style="padding: 0.6rem 0.85rem;">Cek apakah selisih skor memang nyata atau kebetulan.</td>
+              </tr>
+              <tr>
+                <td style="padding: 0.6rem 0.85rem; font-weight: 600;">5. Coba judul sendiri</td>
+                <td style="padding: 0.6rem 0.85rem;">Ketik judul berita sendiri dan lihat hasil tebakan model.</td>
+              </tr>
+            </tbody>
           </table>
         </div>
         """,
         unsafe_allow_html=True,
     )
-
-    nav_items = [
-        ("1. Akurasi keseluruhan", "Perbandingan skor saat domain sama vs domain baru di ketiga model.", "Buka Tab 1 ➔", 1),
-        ("2. Domain baru", "Peta perpindahan domain mana yang paling bikin skor turun.", "Buka Tab 2 ➔", 2),
-        ("3. Judul dengan kata diganti", "Efek mengganti 10%, 20%, atau 30% kata dengan sinonim.", "Buka Tab 3 ➔", 3),
-        ("4. Bukti statistik", "Cek apakah selisih skor memang nyata atau kebetulan.", "Buka Tab 4 ➔", 4),
-        ("5. Coba judul sendiri", "Ketik judul sendiri, coba sinonim, dan unduh ringkasan temuan.", "Buka Tab 5 ➔", 5),
-    ]
-
-    for title, desc, btn_label, target_idx in nav_items:
-        c_title, c_desc, c_btn = st.columns([3, 4.5, 2.5])
-        with c_title:
-            st.markdown(f"**{title}**")
-        with c_desc:
-            st.markdown(f"<span class='st-muted'>{desc}</span>", unsafe_allow_html=True)
-        with c_btn:
-            if st.button(btn_label, key=f"nav_to_tab_{target_idx}", use_container_width=True):
-                st.session_state["active_tab_index"] = target_idx
-                st.rerun()
-        st.markdown("<hr style='margin: 0.25rem 0 0.5rem 0; opacity: 0.15;'>", unsafe_allow_html=True)
 
     with st.expander("Info data & perbedaan 2 set judul (klik untuk membaca)", expanded=False):
         st.markdown(
@@ -652,24 +700,44 @@ def render_bayesian(statistics: Optional[Dict[str, Any]]):
         for col in ["mean", "95% CI bawah", "95% CI atas"]:
             formatted_c[col] = formatted_c[col].apply(lambda v: f"{v:+.4f}" if pd.notnull(v) else "—")
         formatted_c["P(>0)"] = formatted_c["P(>0)"].apply(lambda v: f"{v:.3f}" if pd.notnull(v) else "—")
-        st.dataframe(
-            formatted_c,
-            hide_index=True,
-            use_container_width=True,
-            column_config={
-                "nilai positif berarti": st.column_config.TextColumn(
-                    "nilai positif berarti",
-                    width="large",
-                ),
-            },
-        )
+        
+        headers = [f"<th style='padding: 0.6rem 0.75rem; text-align: left; background-color: color-mix(in srgb, currentColor 8%, transparent); border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent);'>{col}</th>" for col in formatted_c.columns]
+        rows_html = []
+        for _, row in formatted_c.iterrows():
+            cells = []
+            for col in formatted_c.columns:
+                val = row[col]
+                if col == "nilai positif berarti":
+                    cells.append(f"<td style='padding: 0.55rem 0.75rem; vertical-align: top; white-space: normal; word-break: break-word; min-width: 280px; line-height: 1.45;'>{val}</td>")
+                elif col in ("mean", "95% CI bawah", "95% CI atas", "P(>0)"):
+                    cells.append(f"<td style='padding: 0.55rem 0.75rem; vertical-align: top; font-family: monospace; white-space: nowrap;'>{val}</td>")
+                elif col == "efek jelas":
+                    color_style = "color: #059669; font-weight: 600;" if val == "ya" else "opacity: 0.7;"
+                    cells.append(f"<td style='padding: 0.55rem 0.75rem; vertical-align: top; white-space: nowrap; {color_style}'>{val}</td>")
+                else:
+                    cells.append(f"<td style='padding: 0.55rem 0.75rem; vertical-align: top; font-weight: 500; min-width: 140px;'>{val}</td>")
+            rows_html.append(f"<tr style='border-bottom: 1px solid color-mix(in srgb, currentColor 10%, transparent);'>{''.join(cells)}</tr>")
+        
+        table_html = f"""
+        <div class="st-box" style="padding: 0; overflow-x: auto; margin-bottom: 1.25rem;">
+          <table style="width: 100%; border-collapse: collapse; font-size: 0.92rem;">
+            <thead>
+              <tr>{''.join(headers)}</tr>
+            </thead>
+            <tbody>
+              {''.join(rows_html)}
+            </tbody>
+          </table>
+        </div>
+        """
+        st.markdown(table_html, unsafe_allow_html=True)
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# TAB 5: 5. COBA JUDUL SENDIRI (RQ4) & RINGKASAN
+# TAB 5: 5. COBA JUDUL SENDIRI (RQ4)
 # ─────────────────────────────────────────────────────────────────────────────
 
-def render_live_prediction(all_results: Dict[str, Dict[str, Any]], statistics: Optional[Dict[str, Any]], model: str):
+def render_live_prediction(model: str):
     st.markdown("### 5. Coba judul sendiri")
     st.markdown(f"<p>Memakai model <strong style='color: #1c83e1;'>{model}</strong>. Masukkan judul berita, pilih apakah mau diuji tanpa ganti kata (<strong>Clean</strong>) atau dengan sinonim, lalu jalankan.</p>", unsafe_allow_html=True)
 
@@ -710,7 +778,7 @@ def render_live_prediction(all_results: Dict[str, Dict[str, Any]], statistics: O
 
     col_btn1, col_btn2 = st.columns([1, 4])
     with col_btn1:
-        run_clicked = st.button("Jalankan analisis", type="primary", use_container_width=True)
+        run_clicked = st.button("Jalankan model", type="primary", use_container_width=True)
 
     if run_clicked:
         if len(text.strip().split()) < 3:
@@ -791,54 +859,6 @@ def render_live_prediction(all_results: Dict[str, Dict[str, Any]], statistics: O
                 if zero_reason_note:
                     st.info(f"ℹ️ **Keterangan Perturbasi:** {zero_reason_note}")
 
-    st.divider()
-
-    # Section Ringkasan Temuan & Unduhan (dipindahkan dari Tab 6)
-    st.markdown("#### Ringkasan temuan & unduhan data")
-    st.caption("Poin-poin utama hasil penelitian yang bisa langsung kamu pakai atau unduh.")
-
-    findings = dd.reliability_findings(all_results, statistics)
-    findings_html = "".join([f"<p style='margin-bottom: 0.4rem;'>• {re.sub(r'(\[[^\]]+\])', r'<span style=\"color: #1c83e1; font-family: monospace;\">\1</span>', f)}</p>" for f in findings])
-
-    st.markdown(
-        f"""
-        <div class="st-box" style="line-height: 1.6;">
-          {findings_html}
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
-    st.markdown(
-        """
-        <div class="st-warning-box">
-          <div style="font-weight: 600; margin-bottom: 0.25rem;">Hal yang perlu diingat (keterbatasan):</div>
-          <p style="margin: 0 0 0.25rem 0;">• Tiap spesialis dilatih sekali (satu seed) dengan satu checkpoint.</p>
-          <p style="margin: 0;">• Uji sinonim hanya mencakup 361 dari 750 judul yang lolos di ketiga level, dan label setelah ganti kata belum dicek manual satu per satu.</p>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
-    full, matched = dd.full_test_vs_matched_tables(all_results)
-    c1, c2 = st.columns(2)
-    with c1:
-        st.download_button(
-            "Unduh Temuan (.txt)",
-            "\n".join(findings),
-            "ringkasan_temuan.txt",
-            "text/plain",
-            use_container_width=True,
-        )
-    with c2:
-        st.download_button(
-            "Unduh Perbandingan model (.csv)",
-            full.merge(matched, on="model", suffixes=(" [set uji penuh]", " [subset sepadan]")).to_csv(index=False),
-            "model_comparison.csv",
-            "text/csv",
-            use_container_width=True,
-        )
-
 
 # ─────────────────────────────────────────────────────────────────────────────
 # MAIN APP ENTRY
@@ -868,8 +888,8 @@ def main():
             st.markdown(
                 f"""
                 <div style="font-size: smaller; margin-top: 0.5rem; line-height: 1.5;">
-                  <div>✅ Model yang dimuat: <strong>{loaded_models}</strong></div>
-                  <div>✅ Hasil statistik: <strong>{stat_status}</strong></div>
+                  <div>Model yang dimuat: <strong>{loaded_models}</strong></div>
+                  <div>Hasil statistik: <strong>{stat_status}</strong></div>
                 </div>
                 """,
                 unsafe_allow_html=True,
@@ -882,16 +902,6 @@ def main():
         model = st.selectbox("Model yang ditinjau", model_options, label_visibility="collapsed")
         
         st.caption(gd.MODEL_BLURBS.get(model, f"IndoBERT {model}"))
-
-        st.markdown(
-            f"""
-            <div class="st-info-box">
-              <strong>Macro-F1</strong> = skor ketepatan seimbang (skala 0–1; makin dekat 1 makin baik untuk mendeteksi judul clickbait maupun bukan clickbait).
-              <div style="margin-top: 0.35rem; color: #1c83e1;">Model aktif sekarang: <strong>{model}</strong></div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
 
         st.markdown(
             """
@@ -957,7 +967,7 @@ def main():
     elif selected_tab == tab_titles[4]:
         render_bayesian(statistics)
     elif selected_tab == tab_titles[5]:
-        render_live_prediction(all_results, statistics, model)
+        render_live_prediction(model)
 
 
 if __name__ == "__main__":

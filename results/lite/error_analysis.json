@@ -1,0 +1,2678 @@
+{
+  "model": "lite",
+  "in_domain": {
+    "Education": {
+      "n_total": 150,
+      "n_errors": 10,
+      "error_rate": 0.06666666666666667,
+      "pattern_error_rate": {
+        "sensational_wording": 0.2,
+        "numerical_claim": 0.0,
+        "rhetorical_question": 0.0,
+        "named_entity": 1.0,
+        "domain_jargon": 0.8
+      },
+      "pattern_correct_rate": {
+        "sensational_wording": 0.06428571428571428,
+        "numerical_claim": 0.12857142857142856,
+        "rhetorical_question": 0.06428571428571428,
+        "named_entity": 1.0,
+        "domain_jargon": 0.8071428571428572
+      },
+      "pattern_attribution": {
+        "sensational_wording": 0.13571428571428573,
+        "numerical_claim": -0.12857142857142856,
+        "rhetorical_question": -0.06428571428571428,
+        "named_entity": 0.0,
+        "domain_jargon": -0.0071428571428571175
+      },
+      "examples": {
+        "sensational_wording": [
+          {
+            "text": "Jadwal SNBP 2026 dan Syarat Daftar, Siswa Kelas 12 Wajib Tahu",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          },
+          {
+            "text": "Viral Blue Fire Papandayan, Dosen IPB Ungkap Asal-Usul dan Pengamatan yang Aman",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "numerical_claim": [],
+        "rhetorical_question": [],
+        "named_entity": [
+          {
+            "text": "Rektor PTS dari 3 Daerah Ungkap Penghasilan Dosen di Sidang MK",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Jadwal SNBP 2026 dan Syarat Daftar, Siswa Kelas 12 Wajib Tahu",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          },
+          {
+            "text": "Sertifikasi CAP Bisa Didapat di Sini, Kelas Accurate buat UMKM sampai Business Owner",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "domain_jargon": [
+          {
+            "text": "Rektor PTS dari 3 Daerah Ungkap Penghasilan Dosen di Sidang MK",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Jadwal SNBP 2026 dan Syarat Daftar, Siswa Kelas 12 Wajib Tahu",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          },
+          {
+            "text": "Sertifikasi CAP Bisa Didapat di Sini, Kelas Accurate buat UMKM sampai Business Owner",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ]
+      }
+    },
+    "Health": {
+      "n_total": 150,
+      "n_errors": 18,
+      "error_rate": 0.12,
+      "pattern_error_rate": {
+        "sensational_wording": 0.0,
+        "numerical_claim": 0.0,
+        "rhetorical_question": 0.0,
+        "named_entity": 1.0,
+        "domain_jargon": 0.5555555555555556
+      },
+      "pattern_correct_rate": {
+        "sensational_wording": 0.12121212121212122,
+        "numerical_claim": 0.13636363636363635,
+        "rhetorical_question": 0.10606060606060606,
+        "named_entity": 1.0,
+        "domain_jargon": 0.5075757575757576
+      },
+      "pattern_attribution": {
+        "sensational_wording": -0.12121212121212122,
+        "numerical_claim": -0.13636363636363635,
+        "rhetorical_question": -0.10606060606060606,
+        "named_entity": 0.0,
+        "domain_jargon": 0.04797979797979801
+      },
+      "examples": {
+        "sensational_wording": [],
+        "numerical_claim": [],
+        "rhetorical_question": [],
+        "named_entity": [
+          {
+            "text": "Bahaya Obat Tramadol, Efeknya Dinilai Lebih Besar dari Manfaat",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Siasat BPOM Biar Harga Obat Lebih Terjangkau",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Manfaat Buah Enau atau Kolang-kaling bagi Kesehatan dan Pencernaan",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          }
+        ],
+        "domain_jargon": [
+          {
+            "text": "Bahaya Obat Tramadol, Efeknya Dinilai Lebih Besar dari Manfaat",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Siasat BPOM Biar Harga Obat Lebih Terjangkau",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "9 Manfaat Nanas untuk Kesehatan, Kurangi Risiko Kanker dan Serangan Jantung",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          }
+        ]
+      }
+    },
+    "Politics": {
+      "n_total": 150,
+      "n_errors": 5,
+      "error_rate": 0.03333333333333333,
+      "pattern_error_rate": {
+        "sensational_wording": 0.4,
+        "numerical_claim": 0.0,
+        "rhetorical_question": 0.0,
+        "named_entity": 1.0,
+        "domain_jargon": 1.0
+      },
+      "pattern_correct_rate": {
+        "sensational_wording": 0.06896551724137931,
+        "numerical_claim": 0.10344827586206896,
+        "rhetorical_question": 0.041379310344827586,
+        "named_entity": 0.993103448275862,
+        "domain_jargon": 0.7655172413793103
+      },
+      "pattern_attribution": {
+        "sensational_wording": 0.3310344827586207,
+        "numerical_claim": -0.10344827586206896,
+        "rhetorical_question": -0.041379310344827586,
+        "named_entity": 0.006896551724137945,
+        "domain_jargon": 0.23448275862068968
+      },
+      "examples": {
+        "sensational_wording": [
+          {
+            "text": "Poin-Poin Penting Rekomendasi KPK soal Partai Politik",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Budi Arie Klarifikasi soal Video Viral Percepatan Pemilu",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "numerical_claim": [],
+        "rhetorical_question": [],
+        "named_entity": [
+          {
+            "text": "Alasan KPK Panggil Ketua KPU Lombok Barat di Kasus Bupati Lalu Ahmad",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Profil Ridho Rahmadi, Menantu Amien Rais yang Mundur dari Ketum Partai Ummat",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          },
+          {
+            "text": "Kaesang Bidik Dapil Jateng V pada 2029, Ini 8 Anggota DPR Terpilih pada Pemilu 2024",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "domain_jargon": [
+          {
+            "text": "Alasan KPK Panggil Ketua KPU Lombok Barat di Kasus Bupati Lalu Ahmad",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Profil Ridho Rahmadi, Menantu Amien Rais yang Mundur dari Ketum Partai Ummat",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          },
+          {
+            "text": "Kaesang Bidik Dapil Jateng V pada 2029, Ini 8 Anggota DPR Terpilih pada Pemilu 2024",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ]
+      }
+    },
+    "Sport": {
+      "n_total": 150,
+      "n_errors": 6,
+      "error_rate": 0.04,
+      "pattern_error_rate": {
+        "sensational_wording": 0.16666666666666666,
+        "numerical_claim": 0.0,
+        "rhetorical_question": 0.0,
+        "named_entity": 1.0,
+        "domain_jargon": 0.6666666666666666
+      },
+      "pattern_correct_rate": {
+        "sensational_wording": 0.027777777777777776,
+        "numerical_claim": 0.09722222222222222,
+        "rhetorical_question": 0.020833333333333332,
+        "named_entity": 1.0,
+        "domain_jargon": 0.4444444444444444
+      },
+      "pattern_attribution": {
+        "sensational_wording": 0.1388888888888889,
+        "numerical_claim": -0.09722222222222222,
+        "rhetorical_question": -0.020833333333333332,
+        "named_entity": 0.0,
+        "domain_jargon": 0.2222222222222222
+      },
+      "examples": {
+        "sensational_wording": [
+          {
+            "text": "Serunya Argentina Vs Mesir, Alasan Keane Cintai Sepakbola",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "numerical_claim": [],
+        "rhetorical_question": [],
+        "named_entity": [
+          {
+            "text": "Arema FC di Puncak Super League, Rahasia di Balik 3 Gol Bola Mati",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Komentar Hansi Flick Usai Skor Barcelona Vs Rayo Vallecano 5-2",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Serunya Argentina Vs Mesir, Alasan Keane Cintai Sepakbola",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "domain_jargon": [
+          {
+            "text": "Arema FC di Puncak Super League, Rahasia di Balik 3 Gol Bola Mati",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Komentar Hansi Flick Usai Skor Barcelona Vs Rayo Vallecano 5-2",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Serunya Argentina Vs Mesir, Alasan Keane Cintai Sepakbola",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ]
+      }
+    },
+    "Technology": {
+      "n_total": 150,
+      "n_errors": 8,
+      "error_rate": 0.05333333333333334,
+      "pattern_error_rate": {
+        "sensational_wording": 0.0,
+        "numerical_claim": 0.5,
+        "rhetorical_question": 0.125,
+        "named_entity": 1.0,
+        "domain_jargon": 0.625
+      },
+      "pattern_correct_rate": {
+        "sensational_wording": 0.056338028169014086,
+        "numerical_claim": 0.09859154929577464,
+        "rhetorical_question": 0.056338028169014086,
+        "named_entity": 1.0,
+        "domain_jargon": 0.5140845070422535
+      },
+      "pattern_attribution": {
+        "sensational_wording": -0.056338028169014086,
+        "numerical_claim": 0.4014084507042254,
+        "rhetorical_question": 0.06866197183098591,
+        "named_entity": 0.0,
+        "domain_jargon": 0.1109154929577465
+      },
+      "examples": {
+        "sensational_wording": [],
+        "numerical_claim": [
+          {
+            "text": "15 Cara Mempercepat WiFi di HP dengan Mudah dan Praktis",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          },
+          {
+            "text": "Tembus 6,04 Miliar! 73% Penduduk Bumi Kini Sudah Terhubung Internet",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "2 Cara Cek Orang yang Pakai WiFi Kita lewat HP, Mudah dan Praktis",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          }
+        ],
+        "rhetorical_question": [
+          {
+            "text": "Kuota Internet Masih Bisa Hangus? Komdigi Beri Penjelasan",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          }
+        ],
+        "named_entity": [
+          {
+            "text": "15 Cara Mempercepat WiFi di HP dengan Mudah dan Praktis",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          },
+          {
+            "text": "16 Gadget Tak Akan Lagi Dapat Update Software, Ada iPad hingga Watch",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Tembus 6,04 Miliar! 73% Penduduk Bumi Kini Sudah Terhubung Internet",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "domain_jargon": [
+          {
+            "text": "16 Gadget Tak Akan Lagi Dapat Update Software, Ada iPad hingga Watch",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Pria Ini Tak Sengaja Hack Robot Vacuum Sedunia, DJI Kasih Ganjaran",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "2 Cara Cek Orang yang Pakai WiFi Kita lewat HP, Mudah dan Praktis",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          }
+        ]
+      }
+    }
+  },
+  "cross_domain": {
+    "Education->Education": {
+      "n_total": 150,
+      "n_errors": 10,
+      "error_rate": 0.06666666666666667,
+      "pattern_error_rate": {
+        "sensational_wording": 0.2,
+        "numerical_claim": 0.0,
+        "rhetorical_question": 0.0,
+        "named_entity": 1.0,
+        "domain_jargon": 0.8
+      },
+      "pattern_correct_rate": {
+        "sensational_wording": 0.06428571428571428,
+        "numerical_claim": 0.12857142857142856,
+        "rhetorical_question": 0.06428571428571428,
+        "named_entity": 1.0,
+        "domain_jargon": 0.8071428571428572
+      },
+      "pattern_attribution": {
+        "sensational_wording": 0.13571428571428573,
+        "numerical_claim": -0.12857142857142856,
+        "rhetorical_question": -0.06428571428571428,
+        "named_entity": 0.0,
+        "domain_jargon": -0.0071428571428571175
+      },
+      "examples": {
+        "sensational_wording": [
+          {
+            "text": "Jadwal SNBP 2026 dan Syarat Daftar, Siswa Kelas 12 Wajib Tahu",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          },
+          {
+            "text": "Viral Blue Fire Papandayan, Dosen IPB Ungkap Asal-Usul dan Pengamatan yang Aman",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "numerical_claim": [],
+        "rhetorical_question": [],
+        "named_entity": [
+          {
+            "text": "Rektor PTS dari 3 Daerah Ungkap Penghasilan Dosen di Sidang MK",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Jadwal SNBP 2026 dan Syarat Daftar, Siswa Kelas 12 Wajib Tahu",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          },
+          {
+            "text": "Sertifikasi CAP Bisa Didapat di Sini, Kelas Accurate buat UMKM sampai Business Owner",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "domain_jargon": [
+          {
+            "text": "Rektor PTS dari 3 Daerah Ungkap Penghasilan Dosen di Sidang MK",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Jadwal SNBP 2026 dan Syarat Daftar, Siswa Kelas 12 Wajib Tahu",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          },
+          {
+            "text": "Sertifikasi CAP Bisa Didapat di Sini, Kelas Accurate buat UMKM sampai Business Owner",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ]
+      }
+    },
+    "Education->Health": {
+      "n_total": 150,
+      "n_errors": 25,
+      "error_rate": 0.16666666666666666,
+      "pattern_error_rate": {
+        "sensational_wording": 0.16,
+        "numerical_claim": 0.08,
+        "rhetorical_question": 0.0,
+        "named_entity": 1.0,
+        "domain_jargon": 0.52
+      },
+      "pattern_correct_rate": {
+        "sensational_wording": 0.096,
+        "numerical_claim": 0.128,
+        "rhetorical_question": 0.112,
+        "named_entity": 1.0,
+        "domain_jargon": 0.512
+      },
+      "pattern_attribution": {
+        "sensational_wording": 0.064,
+        "numerical_claim": -0.048,
+        "rhetorical_question": -0.112,
+        "named_entity": 0.0,
+        "domain_jargon": 0.008000000000000007
+      },
+      "examples": {
+        "sensational_wording": [
+          {
+            "text": "Sederet Rumor Kesehatan Donald Trump, Teranyar Viral Dilarikan ke RS",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Makan Sehat Itu Penting, Pilih-pilih Alat Masak Berkualitas Sama Pentingnya",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          },
+          {
+            "text": "BPJS Kesehatan Buka Suara soal Viral Iuran Terbaru Mulai Bulan Mei",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "numerical_claim": [
+          {
+            "text": "7 Cara Mengontrol Tekanan Darah Tinggi Tanpa Bergantung Obat",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Ada Potensi Kenaikan Harga 10-20 Persen, Pengamat Sebut Obat-obat Ini Paling Terimbas",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "rhetorical_question": [],
+        "named_entity": [
+          {
+            "text": "Bahaya Obat Tramadol, Efeknya Dinilai Lebih Besar dari Manfaat",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Sederet Rumor Kesehatan Donald Trump, Teranyar Viral Dilarikan ke RS",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Siasat BPOM Biar Harga Obat Lebih Terjangkau",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "domain_jargon": [
+          {
+            "text": "Bahaya Obat Tramadol, Efeknya Dinilai Lebih Besar dari Manfaat",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Siasat BPOM Biar Harga Obat Lebih Terjangkau",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "9 Manfaat Nanas untuk Kesehatan, Kurangi Risiko Kanker dan Serangan Jantung",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          }
+        ]
+      }
+    },
+    "Education->Politics": {
+      "n_total": 150,
+      "n_errors": 4,
+      "error_rate": 0.02666666666666667,
+      "pattern_error_rate": {
+        "sensational_wording": 0.5,
+        "numerical_claim": 0.0,
+        "rhetorical_question": 0.0,
+        "named_entity": 1.0,
+        "domain_jargon": 1.0
+      },
+      "pattern_correct_rate": {
+        "sensational_wording": 0.0684931506849315,
+        "numerical_claim": 0.10273972602739725,
+        "rhetorical_question": 0.0410958904109589,
+        "named_entity": 0.9931506849315068,
+        "domain_jargon": 0.7671232876712328
+      },
+      "pattern_attribution": {
+        "sensational_wording": 0.4315068493150685,
+        "numerical_claim": -0.10273972602739725,
+        "rhetorical_question": -0.0410958904109589,
+        "named_entity": 0.006849315068493178,
+        "domain_jargon": 0.23287671232876717
+      },
+      "examples": {
+        "sensational_wording": [
+          {
+            "text": "Poin-Poin Penting Rekomendasi KPK soal Partai Politik",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Budi Arie Klarifikasi soal Video Viral Percepatan Pemilu",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "numerical_claim": [],
+        "rhetorical_question": [],
+        "named_entity": [
+          {
+            "text": "Alasan KPK Panggil Ketua KPU Lombok Barat di Kasus Bupati Lalu Ahmad",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Poin-Poin Penting Rekomendasi KPK soal Partai Politik",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Isi Lengkap Surat Megawati Soal Posisi PDIP Partai Penyeimbang",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "domain_jargon": [
+          {
+            "text": "Alasan KPK Panggil Ketua KPU Lombok Barat di Kasus Bupati Lalu Ahmad",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Poin-Poin Penting Rekomendasi KPK soal Partai Politik",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Isi Lengkap Surat Megawati Soal Posisi PDIP Partai Penyeimbang",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ]
+      }
+    },
+    "Education->Sport": {
+      "n_total": 150,
+      "n_errors": 10,
+      "error_rate": 0.06666666666666667,
+      "pattern_error_rate": {
+        "sensational_wording": 0.1,
+        "numerical_claim": 0.0,
+        "rhetorical_question": 0.0,
+        "named_entity": 1.0,
+        "domain_jargon": 0.4
+      },
+      "pattern_correct_rate": {
+        "sensational_wording": 0.02857142857142857,
+        "numerical_claim": 0.1,
+        "rhetorical_question": 0.02142857142857143,
+        "named_entity": 1.0,
+        "domain_jargon": 0.45714285714285713
+      },
+      "pattern_attribution": {
+        "sensational_wording": 0.07142857142857144,
+        "numerical_claim": -0.1,
+        "rhetorical_question": -0.02142857142857143,
+        "named_entity": 0.0,
+        "domain_jargon": -0.057142857142857106
+      },
+      "examples": {
+        "sensational_wording": [
+          {
+            "text": "Serunya Argentina Vs Mesir, Alasan Keane Cintai Sepakbola",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "numerical_claim": [],
+        "rhetorical_question": [],
+        "named_entity": [
+          {
+            "text": "Arema FC di Puncak Super League, Rahasia di Balik 3 Gol Bola Mati",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Komentar Hansi Flick Usai Skor Barcelona Vs Rayo Vallecano 5-2",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Ini Wakil-Wakil RI yang Akan Berebut Emas Bulutangkis Asian Games 2026",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "domain_jargon": [
+          {
+            "text": "Arema FC di Puncak Super League, Rahasia di Balik 3 Gol Bola Mati",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Komentar Hansi Flick Usai Skor Barcelona Vs Rayo Vallecano 5-2",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Serunya Argentina Vs Mesir, Alasan Keane Cintai Sepakbola",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ]
+      }
+    },
+    "Education->Technology": {
+      "n_total": 150,
+      "n_errors": 11,
+      "error_rate": 0.07333333333333333,
+      "pattern_error_rate": {
+        "sensational_wording": 0.09090909090909091,
+        "numerical_claim": 0.36363636363636365,
+        "rhetorical_question": 0.09090909090909091,
+        "named_entity": 1.0,
+        "domain_jargon": 0.7272727272727273
+      },
+      "pattern_correct_rate": {
+        "sensational_wording": 0.050359712230215826,
+        "numerical_claim": 0.10071942446043165,
+        "rhetorical_question": 0.05755395683453238,
+        "named_entity": 1.0,
+        "domain_jargon": 0.5035971223021583
+      },
+      "pattern_attribution": {
+        "sensational_wording": 0.040549378678875085,
+        "numerical_claim": 0.262916939175932,
+        "rhetorical_question": 0.033355134074558535,
+        "named_entity": 0.0,
+        "domain_jargon": 0.22367560497056904
+      },
+      "examples": {
+        "sensational_wording": [
+          {
+            "text": "Kaos Ini Desainnya Biasa, tapi Dalamnya Menyimpan Teknologi Luar Biasa",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "numerical_claim": [
+          {
+            "text": "15 Cara Mempercepat WiFi di HP dengan Mudah dan Praktis",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          },
+          {
+            "text": "Tembus 6,04 Miliar! 73% Penduduk Bumi Kini Sudah Terhubung Internet",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "2 Cara Cek Orang yang Pakai WiFi Kita lewat HP, Mudah dan Praktis",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          }
+        ],
+        "rhetorical_question": [
+          {
+            "text": "Kuota Internet Masih Bisa Hangus? Komdigi Beri Penjelasan",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          }
+        ],
+        "named_entity": [
+          {
+            "text": "15 Cara Mempercepat WiFi di HP dengan Mudah dan Praktis",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          },
+          {
+            "text": "Kaos Ini Desainnya Biasa, tapi Dalamnya Menyimpan Teknologi Luar Biasa",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "16 Gadget Tak Akan Lagi Dapat Update Software, Ada iPad hingga Watch",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "domain_jargon": [
+          {
+            "text": "Kaos Ini Desainnya Biasa, tapi Dalamnya Menyimpan Teknologi Luar Biasa",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "16 Gadget Tak Akan Lagi Dapat Update Software, Ada iPad hingga Watch",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Robot China 'Tampar' Elon Musk? Kemampuan Bela Diri Bikin Terkesima",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ]
+      }
+    },
+    "Health->Education": {
+      "n_total": 150,
+      "n_errors": 14,
+      "error_rate": 0.09333333333333334,
+      "pattern_error_rate": {
+        "sensational_wording": 0.21428571428571427,
+        "numerical_claim": 0.07142857142857142,
+        "rhetorical_question": 0.0,
+        "named_entity": 1.0,
+        "domain_jargon": 0.8571428571428571
+      },
+      "pattern_correct_rate": {
+        "sensational_wording": 0.058823529411764705,
+        "numerical_claim": 0.125,
+        "rhetorical_question": 0.0661764705882353,
+        "named_entity": 1.0,
+        "domain_jargon": 0.8014705882352942
+      },
+      "pattern_attribution": {
+        "sensational_wording": 0.15546218487394958,
+        "numerical_claim": -0.053571428571428575,
+        "rhetorical_question": -0.0661764705882353,
+        "named_entity": 0.0,
+        "domain_jargon": 0.05567226890756294
+      },
+      "examples": {
+        "sensational_wording": [
+          {
+            "text": "Jadwal SNBP 2026 dan Syarat Daftar, Siswa Kelas 12 Wajib Tahu",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          },
+          {
+            "text": "Kumpulan Contoh Pantun Hari Guru, dari Lucu hingga Menyentuh Hati",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          },
+          {
+            "text": "30 Ucapan Hari Guru Nasional yang Menyentuh Hati dan Penuh Makna",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          }
+        ],
+        "numerical_claim": [
+          {
+            "text": "Dosen di Kampus Top Ini Punya Harta Capai Rp 188 Triliun, Gaya Tetap Sederhana",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          }
+        ],
+        "rhetorical_question": [],
+        "named_entity": [
+          {
+            "text": "Rektor PTS dari 3 Daerah Ungkap Penghasilan Dosen di Sidang MK",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Jadwal SNBP 2026 dan Syarat Daftar, Siswa Kelas 12 Wajib Tahu",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          },
+          {
+            "text": "Kunci Jawaban IPAS Kelas 3 SD/ MI Kurikulum Merdeka Hal 58 Edisi Revisi: Ayo, Mengamati",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          }
+        ],
+        "domain_jargon": [
+          {
+            "text": "Rektor PTS dari 3 Daerah Ungkap Penghasilan Dosen di Sidang MK",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Jadwal SNBP 2026 dan Syarat Daftar, Siswa Kelas 12 Wajib Tahu",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          },
+          {
+            "text": "Kunci Jawaban IPAS Kelas 3 SD/ MI Kurikulum Merdeka Hal 58 Edisi Revisi: Ayo, Mengamati",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          }
+        ]
+      }
+    },
+    "Health->Health": {
+      "n_total": 150,
+      "n_errors": 18,
+      "error_rate": 0.12,
+      "pattern_error_rate": {
+        "sensational_wording": 0.0,
+        "numerical_claim": 0.0,
+        "rhetorical_question": 0.0,
+        "named_entity": 1.0,
+        "domain_jargon": 0.5555555555555556
+      },
+      "pattern_correct_rate": {
+        "sensational_wording": 0.12121212121212122,
+        "numerical_claim": 0.13636363636363635,
+        "rhetorical_question": 0.10606060606060606,
+        "named_entity": 1.0,
+        "domain_jargon": 0.5075757575757576
+      },
+      "pattern_attribution": {
+        "sensational_wording": -0.12121212121212122,
+        "numerical_claim": -0.13636363636363635,
+        "rhetorical_question": -0.10606060606060606,
+        "named_entity": 0.0,
+        "domain_jargon": 0.04797979797979801
+      },
+      "examples": {
+        "sensational_wording": [],
+        "numerical_claim": [],
+        "rhetorical_question": [],
+        "named_entity": [
+          {
+            "text": "Bahaya Obat Tramadol, Efeknya Dinilai Lebih Besar dari Manfaat",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Siasat BPOM Biar Harga Obat Lebih Terjangkau",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Manfaat Buah Enau atau Kolang-kaling bagi Kesehatan dan Pencernaan",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          }
+        ],
+        "domain_jargon": [
+          {
+            "text": "Bahaya Obat Tramadol, Efeknya Dinilai Lebih Besar dari Manfaat",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Siasat BPOM Biar Harga Obat Lebih Terjangkau",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "9 Manfaat Nanas untuk Kesehatan, Kurangi Risiko Kanker dan Serangan Jantung",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          }
+        ]
+      }
+    },
+    "Health->Politics": {
+      "n_total": 150,
+      "n_errors": 4,
+      "error_rate": 0.02666666666666667,
+      "pattern_error_rate": {
+        "sensational_wording": 0.5,
+        "numerical_claim": 0.0,
+        "rhetorical_question": 0.0,
+        "named_entity": 1.0,
+        "domain_jargon": 1.0
+      },
+      "pattern_correct_rate": {
+        "sensational_wording": 0.0684931506849315,
+        "numerical_claim": 0.10273972602739725,
+        "rhetorical_question": 0.0410958904109589,
+        "named_entity": 0.9931506849315068,
+        "domain_jargon": 0.7671232876712328
+      },
+      "pattern_attribution": {
+        "sensational_wording": 0.4315068493150685,
+        "numerical_claim": -0.10273972602739725,
+        "rhetorical_question": -0.0410958904109589,
+        "named_entity": 0.006849315068493178,
+        "domain_jargon": 0.23287671232876717
+      },
+      "examples": {
+        "sensational_wording": [
+          {
+            "text": "Poin-Poin Penting Rekomendasi KPK soal Partai Politik",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Budi Arie Klarifikasi soal Video Viral Percepatan Pemilu",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "numerical_claim": [],
+        "rhetorical_question": [],
+        "named_entity": [
+          {
+            "text": "Alasan KPK Panggil Ketua KPU Lombok Barat di Kasus Bupati Lalu Ahmad",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Poin-Poin Penting Rekomendasi KPK soal Partai Politik",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Isi Lengkap Surat Megawati Soal Posisi PDIP Partai Penyeimbang",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "domain_jargon": [
+          {
+            "text": "Alasan KPK Panggil Ketua KPU Lombok Barat di Kasus Bupati Lalu Ahmad",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Poin-Poin Penting Rekomendasi KPK soal Partai Politik",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Isi Lengkap Surat Megawati Soal Posisi PDIP Partai Penyeimbang",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ]
+      }
+    },
+    "Health->Sport": {
+      "n_total": 150,
+      "n_errors": 8,
+      "error_rate": 0.05333333333333334,
+      "pattern_error_rate": {
+        "sensational_wording": 0.0,
+        "numerical_claim": 0.0,
+        "rhetorical_question": 0.0,
+        "named_entity": 1.0,
+        "domain_jargon": 0.375
+      },
+      "pattern_correct_rate": {
+        "sensational_wording": 0.035211267605633804,
+        "numerical_claim": 0.09859154929577464,
+        "rhetorical_question": 0.02112676056338028,
+        "named_entity": 1.0,
+        "domain_jargon": 0.45774647887323944
+      },
+      "pattern_attribution": {
+        "sensational_wording": -0.035211267605633804,
+        "numerical_claim": -0.09859154929577464,
+        "rhetorical_question": -0.02112676056338028,
+        "named_entity": 0.0,
+        "domain_jargon": -0.08274647887323944
+      },
+      "examples": {
+        "sensational_wording": [],
+        "numerical_claim": [],
+        "rhetorical_question": [],
+        "named_entity": [
+          {
+            "text": "Arema FC di Puncak Super League, Rahasia di Balik 3 Gol Bola Mati",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Komentar Hansi Flick Usai Skor Barcelona Vs Rayo Vallecano 5-2",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Kata-kata Fajar/Fikri usai Lolos ke Semifinal Asian Games 2026",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "domain_jargon": [
+          {
+            "text": "Arema FC di Puncak Super League, Rahasia di Balik 3 Gol Bola Mati",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Komentar Hansi Flick Usai Skor Barcelona Vs Rayo Vallecano 5-2",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Intip Fasilitas Papua Football Academy, Sepak Bola Bukan Hanya di Lapangan",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          }
+        ]
+      }
+    },
+    "Health->Technology": {
+      "n_total": 150,
+      "n_errors": 10,
+      "error_rate": 0.06666666666666667,
+      "pattern_error_rate": {
+        "sensational_wording": 0.1,
+        "numerical_claim": 0.4,
+        "rhetorical_question": 0.1,
+        "named_entity": 1.0,
+        "domain_jargon": 0.7
+      },
+      "pattern_correct_rate": {
+        "sensational_wording": 0.05,
+        "numerical_claim": 0.1,
+        "rhetorical_question": 0.05714285714285714,
+        "named_entity": 1.0,
+        "domain_jargon": 0.5071428571428571
+      },
+      "pattern_attribution": {
+        "sensational_wording": 0.05,
+        "numerical_claim": 0.30000000000000004,
+        "rhetorical_question": 0.042857142857142864,
+        "named_entity": 0.0,
+        "domain_jargon": 0.19285714285714284
+      },
+      "examples": {
+        "sensational_wording": [
+          {
+            "text": "Absurd Banget! Robot Humanoid Kejar Babi Hutan Viral di Medsos",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          }
+        ],
+        "numerical_claim": [
+          {
+            "text": "15 Cara Mempercepat WiFi di HP dengan Mudah dan Praktis",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          },
+          {
+            "text": "Tembus 6,04 Miliar! 73% Penduduk Bumi Kini Sudah Terhubung Internet",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "2 Cara Cek Orang yang Pakai WiFi Kita lewat HP, Mudah dan Praktis",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          }
+        ],
+        "rhetorical_question": [
+          {
+            "text": "Kuota Internet Masih Bisa Hangus? Komdigi Beri Penjelasan",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          }
+        ],
+        "named_entity": [
+          {
+            "text": "15 Cara Mempercepat WiFi di HP dengan Mudah dan Praktis",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          },
+          {
+            "text": "Komdigi Buka Suara Usai Data Meutya Hafid Diduga Bocor ke Internet",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          },
+          {
+            "text": "16 Gadget Tak Akan Lagi Dapat Update Software, Ada iPad hingga Watch",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "domain_jargon": [
+          {
+            "text": "Komdigi Buka Suara Usai Data Meutya Hafid Diduga Bocor ke Internet",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          },
+          {
+            "text": "16 Gadget Tak Akan Lagi Dapat Update Software, Ada iPad hingga Watch",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Absurd Banget! Robot Humanoid Kejar Babi Hutan Viral di Medsos",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          }
+        ]
+      }
+    },
+    "Politics->Education": {
+      "n_total": 150,
+      "n_errors": 21,
+      "error_rate": 0.14,
+      "pattern_error_rate": {
+        "sensational_wording": 0.09523809523809523,
+        "numerical_claim": 0.047619047619047616,
+        "rhetorical_question": 0.0,
+        "named_entity": 1.0,
+        "domain_jargon": 0.8095238095238095
+      },
+      "pattern_correct_rate": {
+        "sensational_wording": 0.06976744186046512,
+        "numerical_claim": 0.13178294573643412,
+        "rhetorical_question": 0.06976744186046512,
+        "named_entity": 1.0,
+        "domain_jargon": 0.8062015503875969
+      },
+      "pattern_attribution": {
+        "sensational_wording": 0.025470653377630117,
+        "numerical_claim": -0.0841638981173865,
+        "rhetorical_question": -0.06976744186046512,
+        "named_entity": 0.0,
+        "domain_jargon": 0.0033222591362126463
+      },
+      "examples": {
+        "sensational_wording": [
+          {
+            "text": "30 Ucapan Hari Guru Nasional yang Menyentuh Hati dan Penuh Makna",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          },
+          {
+            "text": "Viral Blue Fire Papandayan, Dosen IPB Ungkap Asal-Usul dan Pengamatan yang Aman",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "numerical_claim": [
+          {
+            "text": "Bingung Arah Kuliah? Online Course Ini Bantu Susun Roadmap 4 Tahun",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "rhetorical_question": [],
+        "named_entity": [
+          {
+            "text": "Pendaftaran PPG bagi Guru Tertentu Tahap 3 2026 Dibuka, Cek Kuota dan Wilayahmu!",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Rektor PTS dari 3 Daerah Ungkap Penghasilan Dosen di Sidang MK",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "CV Kamu Cuma Dilirik 6 Detik, Ikut Kelas Ini Biar Langsung Dipanggil Interview",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "domain_jargon": [
+          {
+            "text": "Pendaftaran PPG bagi Guru Tertentu Tahap 3 2026 Dibuka, Cek Kuota dan Wilayahmu!",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Rektor PTS dari 3 Daerah Ungkap Penghasilan Dosen di Sidang MK",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "CV Kamu Cuma Dilirik 6 Detik, Ikut Kelas Ini Biar Langsung Dipanggil Interview",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ]
+      }
+    },
+    "Politics->Health": {
+      "n_total": 150,
+      "n_errors": 34,
+      "error_rate": 0.22666666666666666,
+      "pattern_error_rate": {
+        "sensational_wording": 0.14705882352941177,
+        "numerical_claim": 0.14705882352941177,
+        "rhetorical_question": 0.0,
+        "named_entity": 1.0,
+        "domain_jargon": 0.5294117647058824
+      },
+      "pattern_correct_rate": {
+        "sensational_wording": 0.09482758620689655,
+        "numerical_claim": 0.11206896551724138,
+        "rhetorical_question": 0.1206896551724138,
+        "named_entity": 1.0,
+        "domain_jargon": 0.5086206896551724
+      },
+      "pattern_attribution": {
+        "sensational_wording": 0.05223123732251522,
+        "numerical_claim": 0.03498985801217039,
+        "rhetorical_question": -0.1206896551724138,
+        "named_entity": 0.0,
+        "domain_jargon": 0.020791075050709984
+      },
+      "examples": {
+        "sensational_wording": [
+          {
+            "text": "Sederet Rumor Kesehatan Donald Trump, Teranyar Viral Dilarikan ke RS",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "BPJS Kesehatan Buka Suara soal Viral Iuran Terbaru Mulai Bulan Mei",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Kulit Cantik Tak Harus Putih, Dokter Ungkap Ciri Kulit Sehat yang Sebenarnya",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "numerical_claim": [
+          {
+            "text": "3 Alasan Kentut Baik untuk Kesehatan, Jangan Malu Duluan",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Pernah Sakit-sakitan, Bos Sido Muncul Ungkap Rahasia Tetap Bugar di Usia 79 Tahun",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "5 Cara Menjaga Kesehatan Sistem Saraf Menurut Dokter, Tak Cuma Istirahat",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "rhetorical_question": [],
+        "named_entity": [
+          {
+            "text": "Ahli Gizi Ungkap Kebiasaan Makan Ini Bisa Berdampak pada Kesehatan Ginjal",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Bahaya Obat Tramadol, Efeknya Dinilai Lebih Besar dari Manfaat",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Pantang Kucek saat Mata Kelilipan! Dokter Jelaskan Pertolongan Pertama Paling Aman",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "domain_jargon": [
+          {
+            "text": "Ahli Gizi Ungkap Kebiasaan Makan Ini Bisa Berdampak pada Kesehatan Ginjal",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Bahaya Obat Tramadol, Efeknya Dinilai Lebih Besar dari Manfaat",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Pantang Kucek saat Mata Kelilipan! Dokter Jelaskan Pertolongan Pertama Paling Aman",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ]
+      }
+    },
+    "Politics->Politics": {
+      "n_total": 150,
+      "n_errors": 5,
+      "error_rate": 0.03333333333333333,
+      "pattern_error_rate": {
+        "sensational_wording": 0.4,
+        "numerical_claim": 0.0,
+        "rhetorical_question": 0.0,
+        "named_entity": 1.0,
+        "domain_jargon": 1.0
+      },
+      "pattern_correct_rate": {
+        "sensational_wording": 0.06896551724137931,
+        "numerical_claim": 0.10344827586206896,
+        "rhetorical_question": 0.041379310344827586,
+        "named_entity": 0.993103448275862,
+        "domain_jargon": 0.7655172413793103
+      },
+      "pattern_attribution": {
+        "sensational_wording": 0.3310344827586207,
+        "numerical_claim": -0.10344827586206896,
+        "rhetorical_question": -0.041379310344827586,
+        "named_entity": 0.006896551724137945,
+        "domain_jargon": 0.23448275862068968
+      },
+      "examples": {
+        "sensational_wording": [
+          {
+            "text": "Poin-Poin Penting Rekomendasi KPK soal Partai Politik",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Budi Arie Klarifikasi soal Video Viral Percepatan Pemilu",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "numerical_claim": [],
+        "rhetorical_question": [],
+        "named_entity": [
+          {
+            "text": "Alasan KPK Panggil Ketua KPU Lombok Barat di Kasus Bupati Lalu Ahmad",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Profil Ridho Rahmadi, Menantu Amien Rais yang Mundur dari Ketum Partai Ummat",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          },
+          {
+            "text": "Kaesang Bidik Dapil Jateng V pada 2029, Ini 8 Anggota DPR Terpilih pada Pemilu 2024",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "domain_jargon": [
+          {
+            "text": "Alasan KPK Panggil Ketua KPU Lombok Barat di Kasus Bupati Lalu Ahmad",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Profil Ridho Rahmadi, Menantu Amien Rais yang Mundur dari Ketum Partai Ummat",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          },
+          {
+            "text": "Kaesang Bidik Dapil Jateng V pada 2029, Ini 8 Anggota DPR Terpilih pada Pemilu 2024",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ]
+      }
+    },
+    "Politics->Sport": {
+      "n_total": 150,
+      "n_errors": 9,
+      "error_rate": 0.06,
+      "pattern_error_rate": {
+        "sensational_wording": 0.0,
+        "numerical_claim": 0.0,
+        "rhetorical_question": 0.0,
+        "named_entity": 1.0,
+        "domain_jargon": 0.2222222222222222
+      },
+      "pattern_correct_rate": {
+        "sensational_wording": 0.03546099290780142,
+        "numerical_claim": 0.09929078014184398,
+        "rhetorical_question": 0.02127659574468085,
+        "named_entity": 1.0,
+        "domain_jargon": 0.46808510638297873
+      },
+      "pattern_attribution": {
+        "sensational_wording": -0.03546099290780142,
+        "numerical_claim": -0.09929078014184398,
+        "rhetorical_question": -0.02127659574468085,
+        "named_entity": 0.0,
+        "domain_jargon": -0.24586288416075652
+      },
+      "examples": {
+        "sensational_wording": [],
+        "numerical_claim": [],
+        "rhetorical_question": [],
+        "named_entity": [
+          {
+            "text": "Arema FC di Puncak Super League, Rahasia di Balik 3 Gol Bola Mati",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Komentar Hansi Flick Usai Skor Barcelona Vs Rayo Vallecano 5-2",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Ini Wakil-Wakil RI yang Akan Berebut Emas Bulutangkis Asian Games 2026",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "domain_jargon": [
+          {
+            "text": "Arema FC di Puncak Super League, Rahasia di Balik 3 Gol Bola Mati",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Komentar Hansi Flick Usai Skor Barcelona Vs Rayo Vallecano 5-2",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ]
+      }
+    },
+    "Politics->Technology": {
+      "n_total": 150,
+      "n_errors": 9,
+      "error_rate": 0.06,
+      "pattern_error_rate": {
+        "sensational_wording": 0.1111111111111111,
+        "numerical_claim": 0.3333333333333333,
+        "rhetorical_question": 0.1111111111111111,
+        "named_entity": 1.0,
+        "domain_jargon": 0.6666666666666666
+      },
+      "pattern_correct_rate": {
+        "sensational_wording": 0.04964539007092199,
+        "numerical_claim": 0.10638297872340426,
+        "rhetorical_question": 0.05673758865248227,
+        "named_entity": 1.0,
+        "domain_jargon": 0.5106382978723404
+      },
+      "pattern_attribution": {
+        "sensational_wording": 0.06146572104018912,
+        "numerical_claim": 0.22695035460992907,
+        "rhetorical_question": 0.05437352245862884,
+        "named_entity": 0.0,
+        "domain_jargon": 0.15602836879432624
+      },
+      "examples": {
+        "sensational_wording": [
+          {
+            "text": "Kaos Ini Desainnya Biasa, tapi Dalamnya Menyimpan Teknologi Luar Biasa",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "numerical_claim": [
+          {
+            "text": "15 Cara Mempercepat WiFi di HP dengan Mudah dan Praktis",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          },
+          {
+            "text": "Tembus 6,04 Miliar! 73% Penduduk Bumi Kini Sudah Terhubung Internet",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Ngeri! AI Diprediksi Picu 370 Ribu PHK di Industri Teknologi Tahun Ini",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "rhetorical_question": [
+          {
+            "text": "Kuota Internet Masih Bisa Hangus? Komdigi Beri Penjelasan",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          }
+        ],
+        "named_entity": [
+          {
+            "text": "15 Cara Mempercepat WiFi di HP dengan Mudah dan Praktis",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          },
+          {
+            "text": "Kaos Ini Desainnya Biasa, tapi Dalamnya Menyimpan Teknologi Luar Biasa",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "16 Gadget Tak Akan Lagi Dapat Update Software, Ada iPad hingga Watch",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "domain_jargon": [
+          {
+            "text": "Kaos Ini Desainnya Biasa, tapi Dalamnya Menyimpan Teknologi Luar Biasa",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "16 Gadget Tak Akan Lagi Dapat Update Software, Ada iPad hingga Watch",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Pria Ini Tak Sengaja Hack Robot Vacuum Sedunia, DJI Kasih Ganjaran",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ]
+      }
+    },
+    "Sport->Education": {
+      "n_total": 150,
+      "n_errors": 19,
+      "error_rate": 0.12666666666666668,
+      "pattern_error_rate": {
+        "sensational_wording": 0.05263157894736842,
+        "numerical_claim": 0.0,
+        "rhetorical_question": 0.0,
+        "named_entity": 1.0,
+        "domain_jargon": 0.7894736842105263
+      },
+      "pattern_correct_rate": {
+        "sensational_wording": 0.07633587786259542,
+        "numerical_claim": 0.13740458015267176,
+        "rhetorical_question": 0.06870229007633588,
+        "named_entity": 1.0,
+        "domain_jargon": 0.8091603053435115
+      },
+      "pattern_attribution": {
+        "sensational_wording": -0.023704298915227004,
+        "numerical_claim": -0.13740458015267176,
+        "rhetorical_question": -0.06870229007633588,
+        "named_entity": 0.0,
+        "domain_jargon": -0.019686621132985138
+      },
+      "examples": {
+        "sensational_wording": [
+          {
+            "text": "Viral Blue Fire Papandayan, Dosen IPB Ungkap Asal-Usul dan Pengamatan yang Aman",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "numerical_claim": [],
+        "rhetorical_question": [],
+        "named_entity": [
+          {
+            "text": "Pendaftaran PPG bagi Guru Tertentu Tahap 3 2026 Dibuka, Cek Kuota dan Wilayahmu!",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Rektor PTS dari 3 Daerah Ungkap Penghasilan Dosen di Sidang MK",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "CV Kamu Cuma Dilirik 6 Detik, Ikut Kelas Ini Biar Langsung Dipanggil Interview",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "domain_jargon": [
+          {
+            "text": "Pendaftaran PPG bagi Guru Tertentu Tahap 3 2026 Dibuka, Cek Kuota dan Wilayahmu!",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Rektor PTS dari 3 Daerah Ungkap Penghasilan Dosen di Sidang MK",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "CV Kamu Cuma Dilirik 6 Detik, Ikut Kelas Ini Biar Langsung Dipanggil Interview",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ]
+      }
+    },
+    "Sport->Health": {
+      "n_total": 150,
+      "n_errors": 25,
+      "error_rate": 0.16666666666666666,
+      "pattern_error_rate": {
+        "sensational_wording": 0.2,
+        "numerical_claim": 0.12,
+        "rhetorical_question": 0.0,
+        "named_entity": 1.0,
+        "domain_jargon": 0.56
+      },
+      "pattern_correct_rate": {
+        "sensational_wording": 0.088,
+        "numerical_claim": 0.12,
+        "rhetorical_question": 0.112,
+        "named_entity": 1.0,
+        "domain_jargon": 0.504
+      },
+      "pattern_attribution": {
+        "sensational_wording": 0.11200000000000002,
+        "numerical_claim": 0.0,
+        "rhetorical_question": -0.112,
+        "named_entity": 0.0,
+        "domain_jargon": 0.05600000000000005
+      },
+      "examples": {
+        "sensational_wording": [
+          {
+            "text": "Sederet Rumor Kesehatan Donald Trump, Teranyar Viral Dilarikan ke RS",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "BPJS Kesehatan Buka Suara soal Viral Iuran Terbaru Mulai Bulan Mei",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Kulit Cantik Tak Harus Putih, Dokter Ungkap Ciri Kulit Sehat yang Sebenarnya",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "numerical_claim": [
+          {
+            "text": "Pernah Sakit-sakitan, Bos Sido Muncul Ungkap Rahasia Tetap Bugar di Usia 79 Tahun",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "7 Cara Mengontrol Tekanan Darah Tinggi Tanpa Bergantung Obat",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Ada Potensi Kenaikan Harga 10-20 Persen, Pengamat Sebut Obat-obat Ini Paling Terimbas",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "rhetorical_question": [],
+        "named_entity": [
+          {
+            "text": "Bahaya Obat Tramadol, Efeknya Dinilai Lebih Besar dari Manfaat",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Pantang Kucek saat Mata Kelilipan! Dokter Jelaskan Pertolongan Pertama Paling Aman",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Sederet Rumor Kesehatan Donald Trump, Teranyar Viral Dilarikan ke RS",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "domain_jargon": [
+          {
+            "text": "Bahaya Obat Tramadol, Efeknya Dinilai Lebih Besar dari Manfaat",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Pantang Kucek saat Mata Kelilipan! Dokter Jelaskan Pertolongan Pertama Paling Aman",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Siasat BPOM Biar Harga Obat Lebih Terjangkau",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ]
+      }
+    },
+    "Sport->Politics": {
+      "n_total": 150,
+      "n_errors": 4,
+      "error_rate": 0.02666666666666667,
+      "pattern_error_rate": {
+        "sensational_wording": 0.25,
+        "numerical_claim": 0.0,
+        "rhetorical_question": 0.0,
+        "named_entity": 1.0,
+        "domain_jargon": 1.0
+      },
+      "pattern_correct_rate": {
+        "sensational_wording": 0.07534246575342465,
+        "numerical_claim": 0.10273972602739725,
+        "rhetorical_question": 0.0410958904109589,
+        "named_entity": 0.9931506849315068,
+        "domain_jargon": 0.7671232876712328
+      },
+      "pattern_attribution": {
+        "sensational_wording": 0.17465753424657535,
+        "numerical_claim": -0.10273972602739725,
+        "rhetorical_question": -0.0410958904109589,
+        "named_entity": 0.006849315068493178,
+        "domain_jargon": 0.23287671232876717
+      },
+      "examples": {
+        "sensational_wording": [
+          {
+            "text": "Budi Arie Klarifikasi soal Video Viral Percepatan Pemilu",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "numerical_claim": [],
+        "rhetorical_question": [],
+        "named_entity": [
+          {
+            "text": "Alasan KPK Panggil Ketua KPU Lombok Barat di Kasus Bupati Lalu Ahmad",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Kaesang Bidik Dapil Jateng V pada 2029, Ini 8 Anggota DPR Terpilih pada Pemilu 2024",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Isi Lengkap Surat Megawati Soal Posisi PDIP Partai Penyeimbang",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "domain_jargon": [
+          {
+            "text": "Alasan KPK Panggil Ketua KPU Lombok Barat di Kasus Bupati Lalu Ahmad",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Kaesang Bidik Dapil Jateng V pada 2029, Ini 8 Anggota DPR Terpilih pada Pemilu 2024",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Isi Lengkap Surat Megawati Soal Posisi PDIP Partai Penyeimbang",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ]
+      }
+    },
+    "Sport->Sport": {
+      "n_total": 150,
+      "n_errors": 6,
+      "error_rate": 0.04,
+      "pattern_error_rate": {
+        "sensational_wording": 0.16666666666666666,
+        "numerical_claim": 0.0,
+        "rhetorical_question": 0.0,
+        "named_entity": 1.0,
+        "domain_jargon": 0.6666666666666666
+      },
+      "pattern_correct_rate": {
+        "sensational_wording": 0.027777777777777776,
+        "numerical_claim": 0.09722222222222222,
+        "rhetorical_question": 0.020833333333333332,
+        "named_entity": 1.0,
+        "domain_jargon": 0.4444444444444444
+      },
+      "pattern_attribution": {
+        "sensational_wording": 0.1388888888888889,
+        "numerical_claim": -0.09722222222222222,
+        "rhetorical_question": -0.020833333333333332,
+        "named_entity": 0.0,
+        "domain_jargon": 0.2222222222222222
+      },
+      "examples": {
+        "sensational_wording": [
+          {
+            "text": "Serunya Argentina Vs Mesir, Alasan Keane Cintai Sepakbola",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "numerical_claim": [],
+        "rhetorical_question": [],
+        "named_entity": [
+          {
+            "text": "Arema FC di Puncak Super League, Rahasia di Balik 3 Gol Bola Mati",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Komentar Hansi Flick Usai Skor Barcelona Vs Rayo Vallecano 5-2",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Serunya Argentina Vs Mesir, Alasan Keane Cintai Sepakbola",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "domain_jargon": [
+          {
+            "text": "Arema FC di Puncak Super League, Rahasia di Balik 3 Gol Bola Mati",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Komentar Hansi Flick Usai Skor Barcelona Vs Rayo Vallecano 5-2",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Serunya Argentina Vs Mesir, Alasan Keane Cintai Sepakbola",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ]
+      }
+    },
+    "Sport->Technology": {
+      "n_total": 150,
+      "n_errors": 10,
+      "error_rate": 0.06666666666666667,
+      "pattern_error_rate": {
+        "sensational_wording": 0.1,
+        "numerical_claim": 0.4,
+        "rhetorical_question": 0.1,
+        "named_entity": 1.0,
+        "domain_jargon": 0.7
+      },
+      "pattern_correct_rate": {
+        "sensational_wording": 0.05,
+        "numerical_claim": 0.1,
+        "rhetorical_question": 0.05714285714285714,
+        "named_entity": 1.0,
+        "domain_jargon": 0.5071428571428571
+      },
+      "pattern_attribution": {
+        "sensational_wording": 0.05,
+        "numerical_claim": 0.30000000000000004,
+        "rhetorical_question": 0.042857142857142864,
+        "named_entity": 0.0,
+        "domain_jargon": 0.19285714285714284
+      },
+      "examples": {
+        "sensational_wording": [
+          {
+            "text": "Kaos Ini Desainnya Biasa, tapi Dalamnya Menyimpan Teknologi Luar Biasa",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "numerical_claim": [
+          {
+            "text": "15 Cara Mempercepat WiFi di HP dengan Mudah dan Praktis",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          },
+          {
+            "text": "Tembus 6,04 Miliar! 73% Penduduk Bumi Kini Sudah Terhubung Internet",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "2 Cara Cek Orang yang Pakai WiFi Kita lewat HP, Mudah dan Praktis",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          }
+        ],
+        "rhetorical_question": [
+          {
+            "text": "Kuota Internet Masih Bisa Hangus? Komdigi Beri Penjelasan",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          }
+        ],
+        "named_entity": [
+          {
+            "text": "15 Cara Mempercepat WiFi di HP dengan Mudah dan Praktis",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          },
+          {
+            "text": "Kaos Ini Desainnya Biasa, tapi Dalamnya Menyimpan Teknologi Luar Biasa",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "16 Gadget Tak Akan Lagi Dapat Update Software, Ada iPad hingga Watch",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "domain_jargon": [
+          {
+            "text": "Kaos Ini Desainnya Biasa, tapi Dalamnya Menyimpan Teknologi Luar Biasa",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "16 Gadget Tak Akan Lagi Dapat Update Software, Ada iPad hingga Watch",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Pria Ini Tak Sengaja Hack Robot Vacuum Sedunia, DJI Kasih Ganjaran",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ]
+      }
+    },
+    "Technology->Education": {
+      "n_total": 150,
+      "n_errors": 14,
+      "error_rate": 0.09333333333333334,
+      "pattern_error_rate": {
+        "sensational_wording": 0.07142857142857142,
+        "numerical_claim": 0.07142857142857142,
+        "rhetorical_question": 0.0,
+        "named_entity": 1.0,
+        "domain_jargon": 0.8571428571428571
+      },
+      "pattern_correct_rate": {
+        "sensational_wording": 0.07352941176470588,
+        "numerical_claim": 0.125,
+        "rhetorical_question": 0.0661764705882353,
+        "named_entity": 1.0,
+        "domain_jargon": 0.8014705882352942
+      },
+      "pattern_attribution": {
+        "sensational_wording": -0.00210084033613446,
+        "numerical_claim": -0.053571428571428575,
+        "rhetorical_question": -0.0661764705882353,
+        "named_entity": 0.0,
+        "domain_jargon": 0.05567226890756294
+      },
+      "examples": {
+        "sensational_wording": [
+          {
+            "text": "Viral Blue Fire Papandayan, Dosen IPB Ungkap Asal-Usul dan Pengamatan yang Aman",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "numerical_claim": [
+          {
+            "text": "Dosen di Kampus Top Ini Punya Harta Capai Rp 188 Triliun, Gaya Tetap Sederhana",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          }
+        ],
+        "rhetorical_question": [],
+        "named_entity": [
+          {
+            "text": "Pendaftaran PPG bagi Guru Tertentu Tahap 3 2026 Dibuka, Cek Kuota dan Wilayahmu!",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Rektor PTS dari 3 Daerah Ungkap Penghasilan Dosen di Sidang MK",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Rekrutmen Dibuka, Segini Gaji PPPK Guru-Tendik Sekolah Rakyat 2026",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "domain_jargon": [
+          {
+            "text": "Pendaftaran PPG bagi Guru Tertentu Tahap 3 2026 Dibuka, Cek Kuota dan Wilayahmu!",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Rektor PTS dari 3 Daerah Ungkap Penghasilan Dosen di Sidang MK",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Rekrutmen Dibuka, Segini Gaji PPPK Guru-Tendik Sekolah Rakyat 2026",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ]
+      }
+    },
+    "Technology->Health": {
+      "n_total": 150,
+      "n_errors": 27,
+      "error_rate": 0.18,
+      "pattern_error_rate": {
+        "sensational_wording": 0.1111111111111111,
+        "numerical_claim": 0.14814814814814814,
+        "rhetorical_question": 0.0,
+        "named_entity": 1.0,
+        "domain_jargon": 0.5555555555555556
+      },
+      "pattern_correct_rate": {
+        "sensational_wording": 0.10569105691056911,
+        "numerical_claim": 0.11382113821138211,
+        "rhetorical_question": 0.11382113821138211,
+        "named_entity": 1.0,
+        "domain_jargon": 0.5040650406504065
+      },
+      "pattern_attribution": {
+        "sensational_wording": 0.005420054200541993,
+        "numerical_claim": 0.03432700993676603,
+        "rhetorical_question": -0.11382113821138211,
+        "named_entity": 0.0,
+        "domain_jargon": 0.05149051490514911
+      },
+      "examples": {
+        "sensational_wording": [
+          {
+            "text": "Sederet Rumor Kesehatan Donald Trump, Teranyar Viral Dilarikan ke RS",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "BPJS Kesehatan Buka Suara soal Viral Iuran Terbaru Mulai Bulan Mei",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Kulit Cantik Tak Harus Putih, Dokter Ungkap Ciri Kulit Sehat yang Sebenarnya",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "numerical_claim": [
+          {
+            "text": "Pernah Sakit-sakitan, Bos Sido Muncul Ungkap Rahasia Tetap Bugar di Usia 79 Tahun",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "5 Tips Menjaga Kesehatan di Tengah Cuaca Ekstrem, Pelajaran dari Kasus John Herdman",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "5 Cara Menjaga Kesehatan Sistem Saraf Menurut Dokter, Tak Cuma Istirahat",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "rhetorical_question": [],
+        "named_entity": [
+          {
+            "text": "Bahaya Obat Tramadol, Efeknya Dinilai Lebih Besar dari Manfaat",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Pantang Kucek saat Mata Kelilipan! Dokter Jelaskan Pertolongan Pertama Paling Aman",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Sederet Rumor Kesehatan Donald Trump, Teranyar Viral Dilarikan ke RS",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "domain_jargon": [
+          {
+            "text": "Bahaya Obat Tramadol, Efeknya Dinilai Lebih Besar dari Manfaat",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Pantang Kucek saat Mata Kelilipan! Dokter Jelaskan Pertolongan Pertama Paling Aman",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Siasat BPOM Biar Harga Obat Lebih Terjangkau",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ]
+      }
+    },
+    "Technology->Politics": {
+      "n_total": 150,
+      "n_errors": 4,
+      "error_rate": 0.02666666666666667,
+      "pattern_error_rate": {
+        "sensational_wording": 0.5,
+        "numerical_claim": 0.0,
+        "rhetorical_question": 0.0,
+        "named_entity": 1.0,
+        "domain_jargon": 1.0
+      },
+      "pattern_correct_rate": {
+        "sensational_wording": 0.0684931506849315,
+        "numerical_claim": 0.10273972602739725,
+        "rhetorical_question": 0.0410958904109589,
+        "named_entity": 0.9931506849315068,
+        "domain_jargon": 0.7671232876712328
+      },
+      "pattern_attribution": {
+        "sensational_wording": 0.4315068493150685,
+        "numerical_claim": -0.10273972602739725,
+        "rhetorical_question": -0.0410958904109589,
+        "named_entity": 0.006849315068493178,
+        "domain_jargon": 0.23287671232876717
+      },
+      "examples": {
+        "sensational_wording": [
+          {
+            "text": "Poin-Poin Penting Rekomendasi KPK soal Partai Politik",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Budi Arie Klarifikasi soal Video Viral Percepatan Pemilu",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "numerical_claim": [],
+        "rhetorical_question": [],
+        "named_entity": [
+          {
+            "text": "Alasan KPK Panggil Ketua KPU Lombok Barat di Kasus Bupati Lalu Ahmad",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Poin-Poin Penting Rekomendasi KPK soal Partai Politik",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Isi Lengkap Surat Megawati Soal Posisi PDIP Partai Penyeimbang",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "domain_jargon": [
+          {
+            "text": "Alasan KPK Panggil Ketua KPU Lombok Barat di Kasus Bupati Lalu Ahmad",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Poin-Poin Penting Rekomendasi KPK soal Partai Politik",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Isi Lengkap Surat Megawati Soal Posisi PDIP Partai Penyeimbang",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ]
+      }
+    },
+    "Technology->Sport": {
+      "n_total": 150,
+      "n_errors": 7,
+      "error_rate": 0.04666666666666667,
+      "pattern_error_rate": {
+        "sensational_wording": 0.14285714285714285,
+        "numerical_claim": 0.0,
+        "rhetorical_question": 0.0,
+        "named_entity": 1.0,
+        "domain_jargon": 0.42857142857142855
+      },
+      "pattern_correct_rate": {
+        "sensational_wording": 0.027972027972027972,
+        "numerical_claim": 0.0979020979020979,
+        "rhetorical_question": 0.02097902097902098,
+        "named_entity": 1.0,
+        "domain_jargon": 0.45454545454545453
+      },
+      "pattern_attribution": {
+        "sensational_wording": 0.11488511488511488,
+        "numerical_claim": -0.0979020979020979,
+        "rhetorical_question": -0.02097902097902098,
+        "named_entity": 0.0,
+        "domain_jargon": -0.025974025974025983
+      },
+      "examples": {
+        "sensational_wording": [
+          {
+            "text": "Serunya Argentina Vs Mesir, Alasan Keane Cintai Sepakbola",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "numerical_claim": [],
+        "rhetorical_question": [],
+        "named_entity": [
+          {
+            "text": "Arema FC di Puncak Super League, Rahasia di Balik 3 Gol Bola Mati",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Komentar Hansi Flick Usai Skor Barcelona Vs Rayo Vallecano 5-2",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Serunya Argentina Vs Mesir, Alasan Keane Cintai Sepakbola",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "domain_jargon": [
+          {
+            "text": "Arema FC di Puncak Super League, Rahasia di Balik 3 Gol Bola Mati",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Komentar Hansi Flick Usai Skor Barcelona Vs Rayo Vallecano 5-2",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Serunya Argentina Vs Mesir, Alasan Keane Cintai Sepakbola",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ]
+      }
+    },
+    "Technology->Technology": {
+      "n_total": 150,
+      "n_errors": 8,
+      "error_rate": 0.05333333333333334,
+      "pattern_error_rate": {
+        "sensational_wording": 0.0,
+        "numerical_claim": 0.5,
+        "rhetorical_question": 0.125,
+        "named_entity": 1.0,
+        "domain_jargon": 0.625
+      },
+      "pattern_correct_rate": {
+        "sensational_wording": 0.056338028169014086,
+        "numerical_claim": 0.09859154929577464,
+        "rhetorical_question": 0.056338028169014086,
+        "named_entity": 1.0,
+        "domain_jargon": 0.5140845070422535
+      },
+      "pattern_attribution": {
+        "sensational_wording": -0.056338028169014086,
+        "numerical_claim": 0.4014084507042254,
+        "rhetorical_question": 0.06866197183098591,
+        "named_entity": 0.0,
+        "domain_jargon": 0.1109154929577465
+      },
+      "examples": {
+        "sensational_wording": [],
+        "numerical_claim": [
+          {
+            "text": "15 Cara Mempercepat WiFi di HP dengan Mudah dan Praktis",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          },
+          {
+            "text": "Tembus 6,04 Miliar! 73% Penduduk Bumi Kini Sudah Terhubung Internet",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "2 Cara Cek Orang yang Pakai WiFi Kita lewat HP, Mudah dan Praktis",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          }
+        ],
+        "rhetorical_question": [
+          {
+            "text": "Kuota Internet Masih Bisa Hangus? Komdigi Beri Penjelasan",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          }
+        ],
+        "named_entity": [
+          {
+            "text": "15 Cara Mempercepat WiFi di HP dengan Mudah dan Praktis",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          },
+          {
+            "text": "16 Gadget Tak Akan Lagi Dapat Update Software, Ada iPad hingga Watch",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Tembus 6,04 Miliar! 73% Penduduk Bumi Kini Sudah Terhubung Internet",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          }
+        ],
+        "domain_jargon": [
+          {
+            "text": "16 Gadget Tak Akan Lagi Dapat Update Software, Ada iPad hingga Watch",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "Pria Ini Tak Sengaja Hack Robot Vacuum Sedunia, DJI Kasih Ganjaran",
+            "true_label": 1,
+            "pred_label": 0,
+            "error_type": "false_negative"
+          },
+          {
+            "text": "2 Cara Cek Orang yang Pakai WiFi Kita lewat HP, Mudah dan Praktis",
+            "true_label": 0,
+            "pred_label": 1,
+            "error_type": "false_positive"
+          }
+        ]
+      }
+    }
+  },
+  "perturbation": {
+    "Education": {},
+    "Health": {},
+    "Politics": {},
+    "Sport": {},
+    "Technology": {}
+  },
+  "summary": {
+    "mean_pattern_attribution": {
+      "sensational_wording": 0.10105962047318971,
+      "numerical_claim": -0.005088824325256162,
+      "rhetorical_question": -0.03776263396653581,
+      "named_entity": 0.0013730121240749535,
+      "domain_jargon": 0.09111251525642605
+    },
+    "ranked_error_drivers": [
+      "sensational_wording",
+      "domain_jargon",
+      "named_entity",
+      "numerical_claim",
+      "rhetorical_question"
+    ],
+    "top_driver": "sensational_wording"
+  }
+}

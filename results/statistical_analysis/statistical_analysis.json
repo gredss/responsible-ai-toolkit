@@ -10,8 +10,8 @@
     "n_boundary_one": 2,
     "f1_min": 0.5930851063829787,
     "f1_max": 1.0,
-    "f1_mean": 0.8721594067604413,
-    "f1_std": 0.06674200330081695,
+    "f1_mean": 0.8721594067604415,
+    "f1_std": 0.06674200330081702,
     "n_unexpected_categories": 0,
     "expected_max": 300,
     "n_models_found": 3,
@@ -22,10 +22,10 @@
     ]
   },
   "convergence": {
-    "rhat_max": 1.0019591683917604,
+    "rhat_max": 1.0022523343337424,
     "rhat_problematic": {},
-    "ess_bulk_min": 3208.038921485589,
-    "ess_tail_min": 4239.587890934118,
+    "ess_bulk_min": 2155.889484515423,
+    "ess_tail_min": 3211.367742307771,
     "ess_problematic": {},
     "ess_tail_problematic": {},
     "n_divergences": 0,
@@ -42,42 +42,42 @@
       "q90": 0.9340322580645163
     },
     "predicted": {
-      "mean": 0.8709916435825679,
-      "std": 0.06786475679609867,
-      "min": 0.623240496545199,
-      "max": 0.9849165503710576,
-      "q10": 0.7778290577955436,
-      "q90": 0.9459434961073462
+      "mean": 0.8709727260330874,
+      "std": 0.06753803610119814,
+      "min": 0.6173050896294899,
+      "max": 0.9913662536086815,
+      "q10": 0.7872885111947936,
+      "q90": 0.9423330463283385
     },
     "bayesian_p_values": {
-      "mean": 0.517,
-      "std": 0.693,
-      "min": 0.8465,
-      "max": 0.001125,
-      "q10": 0.38,
-      "q90": 0.999375
+      "mean": 0.519375,
+      "std": 0.729,
+      "min": 0.888125,
+      "max": 0.008,
+      "q10": 0.851125,
+      "q90": 0.998375
     },
     "p_rep_le_obs": {
-      "mean": 0.483,
-      "std": 0.307,
-      "min": 0.1535,
-      "max": 0.998875,
-      "q10": 0.62,
-      "q90": 0.000625
+      "mean": 0.480625,
+      "std": 0.271,
+      "min": 0.111875,
+      "max": 0.992,
+      "q10": 0.148875,
+      "q90": 0.001625
     },
     "ppc_extremeness": {
-      "mean": 0.966,
-      "std": 0.614,
-      "min": 0.307,
-      "max": 0.00225,
-      "q10": 0.76,
-      "q90": 0.00125
+      "mean": 0.96125,
+      "std": 0.542,
+      "min": 0.22375,
+      "max": 0.016,
+      "q10": 0.29775,
+      "q90": 0.00325
     },
     "extreme_statistics": [
       "max",
       "q90"
     ],
-    "n_outside_95": 8,
+    "n_outside_95": 7,
     "n_outside_95_expected": 15.0,
     "outside_95_rows": [
       {
@@ -86,8 +86,8 @@
         "target_domain": "Politics",
         "perturbation_condition": "clean",
         "observed": 0.9983,
-        "lo95": 0.9216,
-        "hi95": 0.9918
+        "lo95": 0.9671,
+        "hi95": 0.9963
       },
       {
         "model": "large",
@@ -95,53 +95,44 @@
         "target_domain": "Politics",
         "perturbation_condition": "low",
         "observed": 0.9983,
-        "lo95": 0.9237,
-        "hi95": 0.9923
+        "lo95": 0.9676,
+        "hi95": 0.9963
       },
       {
         "model": "large",
-        "source_domain": "Politics",
-        "target_domain": "Sport",
+        "source_domain": "Sport",
+        "target_domain": "Politics",
         "perturbation_condition": "medium",
-        "observed": 0.8665,
-        "lo95": 0.6886,
-        "hi95": 0.8598
+        "observed": 0.8939,
+        "lo95": 0.8994,
+        "hi95": 0.9621
       },
       {
         "model": "large",
-        "source_domain": "Politics",
-        "target_domain": "Technology",
+        "source_domain": "Sport",
+        "target_domain": "Politics",
         "perturbation_condition": "low",
-        "observed": 0.8236,
-        "lo95": 0.8248,
-        "hi95": 0.9475
+        "observed": 0.9687,
+        "lo95": 0.9014,
+        "hi95": 0.9623
       },
       {
-        "model": "large",
-        "source_domain": "Politics",
-        "target_domain": "Technology",
-        "perturbation_condition": "high",
-        "observed": 0.7924,
-        "lo95": 0.8127,
-        "hi95": 0.9408
-      },
-      {
-        "model": "lite",
+        "model": "base",
         "source_domain": "Health",
         "target_domain": "Sport",
         "perturbation_condition": "medium",
-        "observed": 0.9158,
-        "lo95": 0.7563,
-        "hi95": 0.9052
+        "observed": 0.8506,
+        "lo95": 0.7334,
+        "hi95": 0.8393
       },
       {
-        "model": "lite",
+        "model": "base",
         "source_domain": "Health",
-        "target_domain": "Sport",
-        "perturbation_condition": "high",
-        "observed": 0.9158,
-        "lo95": 0.7566,
-        "hi95": 0.9054
+        "target_domain": "Politics",
+        "perturbation_condition": "medium",
+        "observed": 0.9004,
+        "lo95": 0.9121,
+        "hi95": 0.9696
       },
       {
         "model": "lite",
@@ -149,167 +140,167 @@
         "target_domain": "Sport",
         "perturbation_condition": "medium",
         "observed": 0.5928,
-        "lo95": 0.6305,
-        "hi95": 0.8126
+        "lo95": 0.6002,
+        "hi95": 0.7249
       }
     ],
     "grouped_mean_by_condition": {
       "clean": {
-        "obs_mean": 0.8750944581217118,
-        "pred_mean": 0.8757166074842464,
-        "bayesian_p": 0.555875,
+        "obs_mean": 0.8750944581217119,
+        "pred_mean": 0.8753877982042877,
+        "bayesian_p": 0.543,
         "n_obs": 75
       },
       "low": {
-        "obs_mean": 0.8727460062599884,
-        "pred_mean": 0.8729958044574403,
-        "bayesian_p": 0.526375,
+        "obs_mean": 0.8727460062599882,
+        "pred_mean": 0.8726500190924793,
+        "bayesian_p": 0.48475,
         "n_obs": 75
       },
       "medium": {
         "obs_mean": 0.8699134290245448,
-        "pred_mean": 0.8696553469641298,
-        "bayesian_p": 0.48925,
+        "pred_mean": 0.8700172887004985,
+        "bayesian_p": 0.515625,
         "n_obs": 75
       },
       "high": {
         "obs_mean": 0.8659216082120488,
-        "pred_mean": 0.8655988154244549,
-        "bayesian_p": 0.475625,
+        "pred_mean": 0.8658357981350839,
+        "bayesian_p": 0.4975,
         "n_obs": 75
       }
     },
     "grouped_mean_by_scenario": {
       "in_domain": {
-        "obs_mean": 0.9273130595851778,
-        "pred_mean": 0.9285269895322561,
-        "bayesian_p": 0.615875,
+        "obs_mean": 0.9273130595851777,
+        "pred_mean": 0.9273593370113918,
+        "bayesian_p": 0.514125,
         "n_obs": 60
       },
       "cross_domain": {
         "obs_mean": 0.8568203293594223,
-        "pred_mean": 0.8566078070951457,
-        "bayesian_p": 0.47625,
+        "pred_mean": 0.8568760732885112,
+        "bayesian_p": 0.51425,
         "n_obs": 240
       }
     },
     "grouped_mean_by_factor": {
       "model": {
         "base": {
-          "obs_mean": 0.8623141558703987,
-          "pred_mean": 0.8615751238084651,
-          "bayesian_p": 0.43675,
-          "extremeness": 0.8735,
+          "obs_mean": 0.8623141558703986,
+          "pred_mean": 0.8621154728058353,
+          "bayesian_p": 0.474125,
+          "extremeness": 0.94825,
           "n_obs": 100,
-          "n_outside_95": 0
+          "n_outside_95": 2
         },
         "large": {
           "obs_mean": 0.8843312405693325,
-          "pred_mean": 0.88626454328256,
-          "bayesian_p": 0.668,
-          "extremeness": 0.664,
+          "pred_mean": 0.8848973568666579,
+          "bayesian_p": 0.586125,
+          "extremeness": 0.82775,
           "n_obs": 100,
-          "n_outside_95": 5
+          "n_outside_95": 4
         },
         "lite": {
-          "obs_mean": 0.8661112297739894,
-          "pred_mean": 0.8651352636566785,
-          "bayesian_p": 0.423125,
-          "extremeness": 0.84625,
+          "obs_mean": 0.8661112297739895,
+          "pred_mean": 0.8659053484267688,
+          "bayesian_p": 0.471,
+          "extremeness": 0.942,
           "n_obs": 100,
-          "n_outside_95": 3
+          "n_outside_95": 1
         }
       },
       "source_domain": {
         "Education": {
           "obs_mean": 0.8722067393930815,
-          "pred_mean": 0.8716125384729483,
-          "bayesian_p": 0.462,
-          "extremeness": 0.924,
+          "pred_mean": 0.8719837164020668,
+          "bayesian_p": 0.479375,
+          "extremeness": 0.95875,
           "n_obs": 60,
           "n_outside_95": 0
         },
         "Health": {
-          "obs_mean": 0.8895558310920009,
-          "pred_mean": 0.8893295565110519,
-          "bayesian_p": 0.493,
-          "extremeness": 0.986,
+          "obs_mean": 0.889555831092001,
+          "pred_mean": 0.8900304072088515,
+          "bayesian_p": 0.56125,
+          "extremeness": 0.8775,
           "n_obs": 60,
           "n_outside_95": 2
         },
         "Politics": {
-          "obs_mean": 0.8212859848545049,
-          "pred_mean": 0.8247660564606163,
-          "bayesian_p": 0.7055,
-          "extremeness": 0.589,
+          "obs_mean": 0.8212859848545048,
+          "pred_mean": 0.8219623986266205,
+          "bayesian_p": 0.56575,
+          "extremeness": 0.8685,
           "n_obs": 60,
-          "n_outside_95": 6
+          "n_outside_95": 3
         },
         "Sport": {
           "obs_mean": 0.8885621408875982,
-          "pred_mean": 0.8887816855607205,
-          "bayesian_p": 0.521125,
-          "extremeness": 0.95775,
+          "pred_mean": 0.8884601647649867,
+          "bayesian_p": 0.490875,
+          "extremeness": 0.98175,
           "n_obs": 60,
-          "n_outside_95": 0
+          "n_outside_95": 2
         },
         "Technology": {
-          "obs_mean": 0.8829836807956813,
-          "pred_mean": 0.8804683809075025,
-          "bayesian_p": 0.330625,
-          "extremeness": 0.66125,
+          "obs_mean": 0.8829836807956816,
+          "pred_mean": 0.8824269431629111,
+          "bayesian_p": 0.441375,
+          "extremeness": 0.88275,
           "n_obs": 60,
           "n_outside_95": 0
         }
       },
       "target_domain": {
         "Education": {
-          "obs_mean": 0.8641505644045886,
-          "pred_mean": 0.8633377685490086,
-          "bayesian_p": 0.44625,
-          "extremeness": 0.8925,
+          "obs_mean": 0.8641505644045888,
+          "pred_mean": 0.8637008301987799,
+          "bayesian_p": 0.45,
+          "extremeness": 0.9,
           "n_obs": 60,
           "n_outside_95": 0
         },
         "Health": {
           "obs_mean": 0.8524286888454439,
-          "pred_mean": 0.8514764566821705,
-          "bayesian_p": 0.44475,
-          "extremeness": 0.8895,
+          "pred_mean": 0.8521325590186142,
+          "bayesian_p": 0.475625,
+          "extremeness": 0.95125,
           "n_obs": 60,
           "n_outside_95": 0
         },
         "Politics": {
-          "obs_mean": 0.9194967966801342,
-          "pred_mean": 0.9206961799544852,
-          "bayesian_p": 0.6035,
-          "extremeness": 0.793,
+          "obs_mean": 0.9194967966801343,
+          "pred_mean": 0.9206207453511095,
+          "bayesian_p": 0.6535,
+          "extremeness": 0.693,
           "n_obs": 60,
-          "n_outside_95": 2
+          "n_outside_95": 5
         },
         "Sport": {
-          "obs_mean": 0.8164446007103424,
-          "pred_mean": 0.8182995828829607,
-          "bayesian_p": 0.613375,
-          "extremeness": 0.77325,
+          "obs_mean": 0.8164446007103426,
+          "pred_mean": 0.816569822046397,
+          "bayesian_p": 0.515,
+          "extremeness": 0.97,
           "n_obs": 60,
-          "n_outside_95": 4
+          "n_outside_95": 2
         },
         "Technology": {
           "obs_mean": 0.9020737263823576,
-          "pred_mean": 0.9011482298442143,
-          "bayesian_p": 0.43125,
-          "extremeness": 0.8625,
+          "pred_mean": 0.9018396735505362,
+          "bayesian_p": 0.472375,
+          "extremeness": 0.94475,
           "n_obs": 60,
-          "n_outside_95": 2
+          "n_outside_95": 0
         }
       }
     },
     "source_target_structure": {
-      "statistic": "SD over source-target pairs of mean residual",
-      "obs_mean": 0.0092846053065725,
-      "rep_mean": 0.009092094119164926,
-      "p_rep_ge_obs": 0.46775
+      "statistic": "SD over model-source-target groups of mean residual",
+      "obs_mean": 0.009460946675069845,
+      "rep_mean": 0.009531331665694974,
+      "p_rep_ge_obs": 0.52525
     },
     "note": "All statistics use boundary-corrected F1 values. bayesian_p_values are ONE-SIDED P(rep >= obs): for 'min'/'q10' a value near 1 is the misfit direction. Use ppc_extremeness (two-sided) to judge fit; < 0.05 flags a misfit. No automatic pass/fail threshold is applied to the grouped means."
   },
@@ -319,246 +310,246 @@
   },
   "contrasts": {
     "model_base_vs_large": {
-      "mean": -0.024605951745739617,
-      "median": -0.02462149753092724,
-      "ci_95_lower": -0.0333750767688486,
-      "ci_95_upper": -0.015920658597503527,
+      "mean": -0.0227783123211419,
+      "median": -0.0227826401169684,
+      "ci_95_lower": -0.028009038700906923,
+      "ci_95_upper": -0.017570567020092184,
       "prob_positive": 0.0,
       "prob_negative": 1.0,
       "direction_note": "Positive = base has higher F1 than large (common cells only)"
     },
     "model_base_vs_lite": {
-      "mean": -0.0034323698059957265,
-      "median": -0.0034299543372031116,
-      "ci_95_lower": -0.012285329894002727,
-      "ci_95_upper": 0.005347376664675963,
-      "prob_positive": 0.222,
-      "prob_negative": 0.778,
+      "mean": -0.0037940733560072842,
+      "median": -0.003785499628160771,
+      "ci_95_lower": -0.008992724078724732,
+      "ci_95_upper": 0.001567431225494664,
+      "prob_positive": 0.08175,
+      "prob_negative": 0.91825,
       "direction_note": "Positive = base has higher F1 than lite (common cells only)"
     },
     "model_large_vs_lite": {
-      "mean": 0.02117358193974389,
-      "median": 0.021174558855201087,
-      "ci_95_lower": 0.012697315745334522,
-      "ci_95_upper": 0.030020873325419698,
+      "mean": 0.018984238965134615,
+      "median": 0.01896021254256236,
+      "ci_95_lower": 0.013736874358126608,
+      "ci_95_upper": 0.02415325121603063,
       "prob_positive": 1.0,
       "prob_negative": 0.0,
       "direction_note": "Positive = large has higher F1 than lite (common cells only)"
     },
     "in_domain_vs_cross_domain": {
-      "mean": 0.0718824363199334,
-      "median": 0.0718465169481004,
-      "ci_95_lower": 0.06434479372693208,
-      "ci_95_upper": 0.07936456746912747,
+      "mean": 0.07049005499698988,
+      "median": 0.07051415474115708,
+      "ci_95_lower": 0.06605574226463452,
+      "ci_95_upper": 0.07506146774988517,
       "prob_positive": 1.0,
       "prob_negative": 0.0,
       "direction_note": "Positive = in-domain has higher F1 than cross-domain (expected). In-domain uses diagonal cells; cross-domain uses off-diagonal cells."
     },
     "model_base_in_vs_cross": {
-      "mean": 0.07799074247009698,
-      "median": 0.0780053487703331,
-      "ci_95_lower": 0.06966512457118533,
-      "ci_95_upper": 0.08622667955009684,
+      "mean": 0.0894962983990734,
+      "median": 0.08952236514838391,
+      "ci_95_lower": 0.08198025069607236,
+      "ci_95_upper": 0.0967630062938573,
       "prob_positive": 1.0,
       "prob_negative": 0.0,
       "direction_note": "Positive = base has higher F1 in-domain than cross-domain (domain-shift gap). Smaller gap = more robust to domain shift."
     },
     "model_large_in_vs_cross": {
-      "mean": 0.062925458292557,
-      "median": 0.06290050401023223,
-      "ci_95_lower": 0.055593260119741875,
-      "ci_95_upper": 0.07041259753605753,
+      "mean": 0.05189945472527953,
+      "median": 0.051943149719519965,
+      "ci_95_lower": 0.04418337212740837,
+      "ci_95_upper": 0.05955810990523966,
       "prob_positive": 1.0,
       "prob_negative": 0.0,
       "direction_note": "Positive = large has higher F1 in-domain than cross-domain (domain-shift gap). Smaller gap = more robust to domain shift."
     },
     "model_lite_in_vs_cross": {
-      "mean": 0.07473110819714625,
-      "median": 0.07475093864269888,
-      "ci_95_lower": 0.06637085962575277,
-      "ci_95_upper": 0.08305252182316195,
+      "mean": 0.07007441186661666,
+      "median": 0.07009198416421358,
+      "ci_95_lower": 0.06213022912486763,
+      "ci_95_upper": 0.0778933010466774,
       "prob_positive": 1.0,
       "prob_negative": 0.0,
       "direction_note": "Positive = lite has higher F1 in-domain than cross-domain (domain-shift gap). Smaller gap = more robust to domain shift."
     },
     "interaction_domainshift_base_vs_large": {
-      "mean": 0.015065284177539981,
-      "median": 0.015037030729657341,
-      "ci_95_lower": 0.010173005044730215,
-      "ci_95_upper": 0.020173860658957255,
+      "mean": 0.037596843673793866,
+      "median": 0.03761705976355223,
+      "ci_95_lower": 0.02700627791371571,
+      "ci_95_upper": 0.047993041588737455,
       "prob_positive": 1.0,
       "prob_negative": 0.0,
       "direction_note": "Positive = base has LARGER domain-shift gap than large (i.e. {m1} less robust to domain shift)."
     },
     "interaction_domainshift_base_vs_lite": {
-      "mean": 0.0032596342729507323,
-      "median": 0.003265999843203582,
-      "ci_95_lower": -0.0014918285567912719,
-      "ci_95_upper": 0.008099071904053933,
-      "prob_positive": 0.911875,
-      "prob_negative": 0.088125,
+      "mean": 0.019421886532456724,
+      "median": 0.01946779423292122,
+      "ci_95_lower": 0.008460705981754019,
+      "ci_95_upper": 0.029985615913230252,
+      "prob_positive": 0.999625,
+      "prob_negative": 0.000375,
       "direction_note": "Positive = base has LARGER domain-shift gap than lite (i.e. {m1} less robust to domain shift)."
     },
     "interaction_domainshift_large_vs_lite": {
-      "mean": -0.011805649904589249,
-      "median": -0.011790683833032445,
-      "ci_95_lower": -0.01671223400405012,
-      "ci_95_upper": -0.006991782412281792,
-      "prob_positive": 0.0,
-      "prob_negative": 1.0,
+      "mean": -0.018174957141337135,
+      "median": -0.018152797992226966,
+      "ci_95_lower": -0.029342304641026464,
+      "ci_95_upper": -0.007066040345755231,
+      "prob_positive": 0.000875,
+      "prob_negative": 0.999125,
       "direction_note": "Positive = large has LARGER domain-shift gap than lite (i.e. {m1} less robust to domain shift)."
     },
     "clean_vs_low": {
-      "mean": 0.002838782705982309,
-      "median": 0.002827270714590102,
-      "ci_95_lower": -0.0070888626620335335,
-      "ci_95_upper": 0.012843680186883484,
-      "prob_positive": 0.713375,
-      "prob_negative": 0.286625,
+      "mean": 0.002675383813854146,
+      "median": 0.0026471565548526477,
+      "ci_95_lower": -0.0032909114759722634,
+      "ci_95_upper": 0.008409113198570642,
+      "prob_positive": 0.8155,
+      "prob_negative": 0.1845,
       "direction_note": "Positive = F1 drops from clean to low (degradation). Common cells only."
     },
     "clean_vs_medium": {
-      "mean": 0.0061452171337696045,
-      "median": 0.00615233861088349,
-      "ci_95_lower": -0.004007187952182433,
-      "ci_95_upper": 0.016230485027227973,
-      "prob_positive": 0.887125,
-      "prob_negative": 0.112875,
+      "mean": 0.005348047197830048,
+      "median": 0.0053269982387118,
+      "ci_95_lower": -0.0006060113159542687,
+      "ci_95_upper": 0.011325604529659843,
+      "prob_positive": 0.961375,
+      "prob_negative": 0.038625,
       "direction_note": "Positive = F1 drops from clean to medium (degradation). Common cells only."
     },
     "clean_vs_high": {
-      "mean": 0.010176636621088798,
-      "median": 0.010150886316075247,
-      "ci_95_lower": 0.00014528401378964594,
-      "ci_95_upper": 0.020213229927894705,
-      "prob_positive": 0.976375,
-      "prob_negative": 0.023625,
+      "mean": 0.009494288787531006,
+      "median": 0.009463019855710852,
+      "ci_95_lower": 0.003360640028433853,
+      "ci_95_upper": 0.015682077398319227,
+      "prob_positive": 0.998375,
+      "prob_negative": 0.001625,
       "direction_note": "Positive = F1 drops from clean to high (degradation). Common cells only."
     },
     "low_vs_medium": {
-      "mean": 0.003306434427787296,
-      "median": 0.0032230927122480213,
-      "ci_95_lower": -0.006846121949034644,
-      "ci_95_upper": 0.013613473188649023,
-      "prob_positive": 0.739875,
-      "prob_negative": 0.260125,
+      "mean": 0.0026726633839759028,
+      "median": 0.002704785876447846,
+      "ci_95_lower": -0.0033980353957440033,
+      "ci_95_upper": 0.008754411411592456,
+      "prob_positive": 0.80725,
+      "prob_negative": 0.19275,
       "direction_note": "Positive = F1 drops from low to medium perturbation."
     },
     "medium_vs_high": {
-      "mean": 0.004031419487319193,
-      "median": 0.003992505355359444,
-      "ci_95_lower": -0.006195529965733168,
-      "ci_95_upper": 0.014207078325100589,
-      "prob_positive": 0.783,
-      "prob_negative": 0.217,
+      "mean": 0.0041462415897009575,
+      "median": 0.004165441654081503,
+      "ci_95_lower": -0.001903229302453946,
+      "ci_95_upper": 0.01034795265376353,
+      "prob_positive": 0.90475,
+      "prob_negative": 0.09525,
       "direction_note": "Positive = F1 drops from medium to high perturbation."
     },
     "interaction_degradation_base_vs_large_at_low": {
-      "mean": 0.0005765332734299186,
-      "median": 0.000512896239592775,
-      "ci_95_lower": -0.02318034827029117,
-      "ci_95_upper": 0.024047630265234005,
-      "prob_positive": 0.517,
-      "prob_negative": 0.483,
+      "mean": -0.001060000811046067,
+      "median": -0.0010409265557552727,
+      "ci_95_lower": -0.015738920089881092,
+      "ci_95_upper": 0.013486340586344056,
+      "prob_positive": 0.43975,
+      "prob_negative": 0.56025,
       "direction_note": "Positive = base degrades MORE than large at low."
     },
     "interaction_degradation_base_vs_large_at_medium": {
-      "mean": -0.006712547034641851,
-      "median": -0.006653728392372549,
-      "ci_95_lower": -0.031225480514528208,
-      "ci_95_upper": 0.017316772818765376,
-      "prob_positive": 0.291875,
-      "prob_negative": 0.708125,
+      "mean": -0.0052943554379458035,
+      "median": -0.005304799751729372,
+      "ci_95_lower": -0.01997065421016795,
+      "ci_95_upper": 0.009045778200810829,
+      "prob_positive": 0.238875,
+      "prob_negative": 0.761125,
       "direction_note": "Positive = base degrades MORE than large at medium."
     },
     "interaction_degradation_base_vs_large_at_high": {
-      "mean": -0.0068826674466212255,
-      "median": -0.0069039906854694855,
-      "ci_95_lower": -0.030844491658643516,
-      "ci_95_upper": 0.0173047273813552,
-      "prob_positive": 0.286375,
-      "prob_negative": 0.713625,
+      "mean": -0.004618708489338128,
+      "median": -0.004727005452313027,
+      "ci_95_lower": -0.01948438092761882,
+      "ci_95_upper": 0.0100989466336209,
+      "prob_positive": 0.264,
+      "prob_negative": 0.736,
       "direction_note": "Positive = base degrades MORE than large at high."
     },
     "interaction_degradation_base_vs_lite_at_low": {
-      "mean": 0.004496525061466649,
-      "median": 0.004417100727570011,
-      "ci_95_lower": -0.019787149518060244,
-      "ci_95_upper": 0.029166180040393973,
-      "prob_positive": 0.637,
-      "prob_negative": 0.363,
+      "mean": 0.004874086440112526,
+      "median": 0.0049673077632466645,
+      "ci_95_lower": -0.010093555320793571,
+      "ci_95_upper": 0.019737958878990134,
+      "prob_positive": 0.743875,
+      "prob_negative": 0.256125,
       "direction_note": "Positive = base degrades MORE than lite at low."
     },
     "interaction_degradation_base_vs_lite_at_medium": {
-      "mean": -0.0019397552954150696,
-      "median": -0.0019133418624196485,
-      "ci_95_lower": -0.027285087849554454,
-      "ci_95_upper": 0.02288926632419415,
-      "prob_positive": 0.44125,
-      "prob_negative": 0.55875,
+      "mean": -0.0046039750014135695,
+      "median": -0.004690312138096175,
+      "ci_95_lower": -0.019935886055188694,
+      "ci_95_upper": 0.010533160748896916,
+      "prob_positive": 0.273875,
+      "prob_negative": 0.726125,
       "direction_note": "Positive = base degrades MORE than lite at medium."
     },
     "interaction_degradation_base_vs_lite_at_high": {
-      "mean": 0.006281738769038354,
-      "median": 0.006438433458670401,
-      "ci_95_lower": -0.018770144556761865,
-      "ci_95_upper": 0.03117894144096171,
-      "prob_positive": 0.69125,
-      "prob_negative": 0.30875,
+      "mean": 0.006419549460738349,
+      "median": 0.0064089538128300205,
+      "ci_95_lower": -0.008563507019272382,
+      "ci_95_upper": 0.021581639908840683,
+      "prob_positive": 0.8015,
+      "prob_negative": 0.1985,
       "direction_note": "Positive = base degrades MORE than lite at high."
     },
     "interaction_degradation_large_vs_lite_at_low": {
-      "mean": 0.00391999178803673,
-      "median": 0.0037959845947998505,
-      "ci_95_lower": -0.01902252601438565,
-      "ci_95_upper": 0.027178325959330236,
-      "prob_positive": 0.628375,
-      "prob_negative": 0.371625,
+      "mean": 0.005934087251158593,
+      "median": 0.005861816846741419,
+      "ci_95_lower": -0.008571538540029879,
+      "ci_95_upper": 0.02057559768895288,
+      "prob_positive": 0.789,
+      "prob_negative": 0.211,
       "direction_note": "Positive = large degrades MORE than lite at low."
     },
     "interaction_degradation_large_vs_lite_at_medium": {
-      "mean": 0.0047727917392267815,
-      "median": 0.004697341986621861,
-      "ci_95_lower": -0.018855464236203327,
-      "ci_95_upper": 0.02833642782613659,
-      "prob_positive": 0.6485,
-      "prob_negative": 0.3515,
+      "mean": 0.000690380436532235,
+      "median": 0.0007049994165830853,
+      "ci_95_lower": -0.014217155825373612,
+      "ci_95_upper": 0.015371205124934915,
+      "prob_positive": 0.535125,
+      "prob_negative": 0.464875,
       "direction_note": "Positive = large degrades MORE than lite at medium."
     },
     "interaction_degradation_large_vs_lite_at_high": {
-      "mean": 0.013164406215659579,
-      "median": 0.013169770225921307,
-      "ci_95_lower": -0.010784160455162286,
-      "ci_95_upper": 0.03708492638464582,
-      "prob_positive": 0.86275,
-      "prob_negative": 0.13725,
+      "mean": 0.011038257950076475,
+      "median": 0.011039917166554059,
+      "ci_95_lower": -0.003263687143043506,
+      "ci_95_upper": 0.025946941524402693,
+      "prob_positive": 0.9365,
+      "prob_negative": 0.0635,
       "direction_note": "Positive = large degrades MORE than lite at high."
     },
     "interaction_scenario_degradation_at_low": {
-      "mean": -0.006629814978815418,
-      "median": -0.006652655487406844,
-      "ci_95_lower": -0.02653296955488087,
-      "ci_95_upper": 0.013979082964349616,
-      "prob_positive": 0.25275,
-      "prob_negative": 0.74725,
+      "mean": -0.007519611527403682,
+      "median": -0.007508781673181808,
+      "ci_95_lower": -0.019992885385551152,
+      "ci_95_upper": 0.004882873789717681,
+      "prob_positive": 0.118875,
+      "prob_negative": 0.881125,
       "direction_note": "Positive = in-domain degrades MORE than cross-domain at low. Negative = cross-domain degrades more (expected direction)."
     },
     "interaction_scenario_degradation_at_medium": {
-      "mean": -0.0012707425843559985,
-      "median": -0.00122349531663013,
-      "ci_95_lower": -0.021343228963332395,
-      "ci_95_upper": 0.019146799200294808,
-      "prob_positive": 0.454,
-      "prob_negative": 0.546,
+      "mean": -0.0054776240332628685,
+      "median": -0.005455507904014001,
+      "ci_95_lower": -0.018161264597733057,
+      "ci_95_upper": 0.006983223877442261,
+      "prob_positive": 0.19325,
+      "prob_negative": 0.80675,
       "direction_note": "Positive = in-domain degrades MORE than cross-domain at medium. Negative = cross-domain degrades more (expected direction)."
     },
     "interaction_scenario_degradation_at_high": {
-      "mean": -0.001637768654274103,
-      "median": -0.0016205519082892472,
-      "ci_95_lower": -0.022893873079221222,
-      "ci_95_upper": 0.019198674369233882,
-      "prob_positive": 0.435375,
-      "prob_negative": 0.564625,
+      "mean": -0.005653118103358165,
+      "median": -0.005633853698032099,
+      "ci_95_lower": -0.01867769096539059,
+      "ci_95_upper": 0.006979719706085743,
+      "prob_positive": 0.188625,
+      "prob_negative": 0.811375,
       "direction_note": "Positive = in-domain degrades MORE than cross-domain at high. Negative = cross-domain degrades more (expected direction)."
     }
   },
@@ -574,7 +565,7 @@
       "max",
       "q90"
     ],
-    "n_outside_95": 8,
+    "n_outside_95": 7,
     "n_outside_95_expected": 15.0
   },
   "status_detail": {

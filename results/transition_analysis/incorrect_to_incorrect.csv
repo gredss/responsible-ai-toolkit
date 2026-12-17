@@ -1,0 +1,359 @@
+﻿Model,Source,Target,Headline,True_Label,InDomain_Prediction,CrossDomain_Prediction,InDomain_Correct,CrossDomain_Correct,Transition,CrossDomain_Error
+Lite,Education,Health,"Bahaya Obat Tramadol, Efeknya Dinilai Lebih Besar dari Manfaat",1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Education,Health,Siasat BPOM Biar Harga Obat Lebih Terjangkau,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Education,Health,"6 Manfaat Donor Darah bagi Kesehatan, Bisa Bantu Kurangi Stres",0,1,1,False,False,Incorrect -> Incorrect,FP
+Lite,Education,Health,"9 Manfaat Nanas untuk Kesehatan, Kurangi Risiko Kanker dan Serangan Jantung",0,1,1,False,False,Incorrect -> Incorrect,FP
+Lite,Education,Health,"Konsumsi Protein Berlebihan Justru Bisa Membahayakan Kesehatan, Kata Ahli Gizi",0,1,1,False,False,Incorrect -> Incorrect,FP
+Lite,Education,Health,"Ini 7 Manfaat Minum Teh Hangat untuk Kesehatan, Bisa Kurangi Stres",0,1,1,False,False,Incorrect -> Incorrect,FP
+Lite,Education,Health,Kebiasaan Pagi Miliarder Dunia yang Terbukti Secara Ilmiah Bagus untuk Kesehatan Otak,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Education,Health,Ingin Perawatan Lebih Praktis? Kombinasi Kolagen-Vitamin C Bisa Jadi Opsi,0,1,1,False,False,Incorrect -> Incorrect,FP
+Lite,Education,Health,"Terlalu Lama Main Gim, Studi Ungkap Risiko Kenaikan Indeks Massa Tubuh dan Gangguan Kesehatan",0,1,1,False,False,Incorrect -> Incorrect,FP
+Lite,Education,Health,Alasan Medis Orang yang Tampak Sehat Bisa Kena Jantung dan Stroke,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Education,Health,"Dokter Ungkap Makanan Terbaik untuk Kesehatan Jantung, Kandungannya Kaya Serat",1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Education,Health,"Tak Perlu Mahal, Dokter Gizi Ungkap Menu Sehat dan Murah Buat Pasien Tipes",0,1,1,False,False,Incorrect -> Incorrect,FP
+Lite,Education,Health,Kata Bos BPJS Kesehatan soal Pasien Jantung Dipasang Ring Padahal Belum Butuh,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Education,Health,"10 Obat Ilegal di Marketplace, Termasuk Inhaler Thailand dan Patch Jepang yang Banyak Dipakai",0,1,1,False,False,Incorrect -> Incorrect,FP
+Lite,Education,Politics,Alasan KPK Panggil Ketua KPU Lombok Barat di Kasus Bupati Lalu Ahmad,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Education,Politics,Poin-Poin Penting Rekomendasi KPK soal Partai Politik,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Education,Politics,Budi Arie Klarifikasi soal Video Viral Percepatan Pemilu,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Education,Sport,"Arema FC di Puncak Super League, Rahasia di Balik 3 Gol Bola Mati",1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Education,Sport,Komentar Hansi Flick Usai Skor Barcelona Vs Rayo Vallecano 5-2,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Education,Sport,"Serunya Argentina Vs Mesir, Alasan Keane Cintai Sepakbola",1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Education,Sport,Daftar 8 Tim Negara Lolos Perempat Final Asian Games: Ada 2 dari ASEAN,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Education,Sport,"Intip Fasilitas Papua Football Academy, Sepak Bola Bukan Hanya di Lapangan",0,1,1,False,False,Incorrect -> Incorrect,FP
+Lite,Education,Sport,Kata Luluk Diana Usai Persembahkan Perunggu di Debut Asian Games 2026,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Education,Technology,15 Cara Mempercepat WiFi di HP dengan Mudah dan Praktis,0,1,1,False,False,Incorrect -> Incorrect,FP
+Lite,Education,Technology,"16 Gadget Tak Akan Lagi Dapat Update Software, Ada iPad hingga Watch",1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Education,Technology,"Tembus 6,04 Miliar! 73% Penduduk Bumi Kini Sudah Terhubung Internet",1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Education,Technology,Kuota Internet Masih Bisa Hangus? Komdigi Beri Penjelasan,0,1,1,False,False,Incorrect -> Incorrect,FP
+Lite,Education,Technology,"Pria Ini Tak Sengaja Hack Robot Vacuum Sedunia, DJI Kasih Ganjaran",1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Education,Technology,"2 Cara Cek Orang yang Pakai WiFi Kita lewat HP, Mudah dan Praktis",0,1,1,False,False,Incorrect -> Incorrect,FP
+Lite,Education,Technology,Ngeri! AI Diprediksi Picu 370 Ribu PHK di Industri Teknologi Tahun Ini,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Education,Technology,"Ini Dia Lume, Robot Lampu yang Bisa Lipat Pakaian dan Rapikan Kasur",0,1,1,False,False,Incorrect -> Incorrect,FP
+Lite,Health,Education,Rektor PTS dari 3 Daerah Ungkap Penghasilan Dosen di Sidang MK,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Health,Education,"Jadwal SNBP 2026 dan Syarat Daftar, Siswa Kelas 12 Wajib Tahu",0,1,1,False,False,Incorrect -> Incorrect,FP
+Lite,Health,Education,"Sertifikasi CAP Bisa Didapat di Sini, Kelas Accurate buat UMKM sampai Business Owner",1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Health,Education,Jawaban Mendikdasmen Saat Ditanya soal Anggaran Pendidikan Gratis TK-SMA Negeri,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Health,Education,Kesalahan Kuliah yang Baru Disadari Mahasiswa Saat Sudah Semester Akhir,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Health,Education,"Jadi Atlet Sepak Bola Sambil Kuliah Kedokteran, Ini Kisah Nabil Loverino Pemain Persebaya",0,1,1,False,False,Incorrect -> Incorrect,FP
+Lite,Health,Education,"SKK Migas Buka Rekrutmen Pegawai, Pendidikan Minimal S1-Cek Formasinya di Sini!",0,1,1,False,False,Incorrect -> Incorrect,FP
+Lite,Health,Politics,Alasan KPK Panggil Ketua KPU Lombok Barat di Kasus Bupati Lalu Ahmad,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Health,Politics,Poin-Poin Penting Rekomendasi KPK soal Partai Politik,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Health,Politics,Budi Arie Klarifikasi soal Video Viral Percepatan Pemilu,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Health,Sport,"Arema FC di Puncak Super League, Rahasia di Balik 3 Gol Bola Mati",1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Health,Sport,Komentar Hansi Flick Usai Skor Barcelona Vs Rayo Vallecano 5-2,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Health,Sport,"Intip Fasilitas Papua Football Academy, Sepak Bola Bukan Hanya di Lapangan",0,1,1,False,False,Incorrect -> Incorrect,FP
+Lite,Health,Sport,Kata Luluk Diana Usai Persembahkan Perunggu di Debut Asian Games 2026,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Health,Technology,15 Cara Mempercepat WiFi di HP dengan Mudah dan Praktis,0,1,1,False,False,Incorrect -> Incorrect,FP
+Lite,Health,Technology,"16 Gadget Tak Akan Lagi Dapat Update Software, Ada iPad hingga Watch",1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Health,Technology,"Tembus 6,04 Miliar! 73% Penduduk Bumi Kini Sudah Terhubung Internet",1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Health,Technology,Kuota Internet Masih Bisa Hangus? Komdigi Beri Penjelasan,0,1,1,False,False,Incorrect -> Incorrect,FP
+Lite,Health,Technology,"2 Cara Cek Orang yang Pakai WiFi Kita lewat HP, Mudah dan Praktis",0,1,1,False,False,Incorrect -> Incorrect,FP
+Lite,Health,Technology,Ngeri! AI Diprediksi Picu 370 Ribu PHK di Industri Teknologi Tahun Ini,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Health,Technology,"Ini Dia Lume, Robot Lampu yang Bisa Lipat Pakaian dan Rapikan Kasur",0,1,1,False,False,Incorrect -> Incorrect,FP
+Lite,Politics,Education,Rektor PTS dari 3 Daerah Ungkap Penghasilan Dosen di Sidang MK,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Politics,Education,"Sertifikasi CAP Bisa Didapat di Sini, Kelas Accurate buat UMKM sampai Business Owner",1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Politics,Education,Jawaban Mendikdasmen Saat Ditanya soal Anggaran Pendidikan Gratis TK-SMA Negeri,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Politics,Education,Dosen UNS Bagi Tips Cara Memilih dan Menyimpan Telur Ayam yang Baik,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Politics,Education,Kesalahan Kuliah yang Baru Disadari Mahasiswa Saat Sudah Semester Akhir,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Politics,Education,"Jadi Atlet Sepak Bola Sambil Kuliah Kedokteran, Ini Kisah Nabil Loverino Pemain Persebaya",0,1,1,False,False,Incorrect -> Incorrect,FP
+Lite,Politics,Education,"Viral Blue Fire Papandayan, Dosen IPB Ungkap Asal-Usul dan Pengamatan yang Aman",1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Politics,Health,"Bahaya Obat Tramadol, Efeknya Dinilai Lebih Besar dari Manfaat",1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Politics,Health,Siasat BPOM Biar Harga Obat Lebih Terjangkau,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Politics,Health,"9 Manfaat Nanas untuk Kesehatan, Kurangi Risiko Kanker dan Serangan Jantung",0,1,1,False,False,Incorrect -> Incorrect,FP
+Lite,Politics,Health,"Ini 7 Manfaat Minum Teh Hangat untuk Kesehatan, Bisa Kurangi Stres",0,1,1,False,False,Incorrect -> Incorrect,FP
+Lite,Politics,Health,Kebiasaan Pagi Miliarder Dunia yang Terbukti Secara Ilmiah Bagus untuk Kesehatan Otak,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Politics,Health,Ingin Perawatan Lebih Praktis? Kombinasi Kolagen-Vitamin C Bisa Jadi Opsi,0,1,1,False,False,Incorrect -> Incorrect,FP
+Lite,Politics,Health,Alasan Medis Orang yang Tampak Sehat Bisa Kena Jantung dan Stroke,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Politics,Health,"Dokter Ungkap Makanan Terbaik untuk Kesehatan Jantung, Kandungannya Kaya Serat",1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Politics,Health,Kata Bos BPJS Kesehatan soal Pasien Jantung Dipasang Ring Padahal Belum Butuh,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Politics,Health,Pakar Umur Panjang Sarankan Jenis Jalan Kaki yang Tepat buat Kesehatan,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Politics,Health,"10 Obat Ilegal di Marketplace, Termasuk Inhaler Thailand dan Patch Jepang yang Banyak Dipakai",0,1,1,False,False,Incorrect -> Incorrect,FP
+Lite,Politics,Sport,"Arema FC di Puncak Super League, Rahasia di Balik 3 Gol Bola Mati",1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Politics,Sport,Komentar Hansi Flick Usai Skor Barcelona Vs Rayo Vallecano 5-2,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Politics,Sport,Daftar 8 Tim Negara Lolos Perempat Final Asian Games: Ada 2 dari ASEAN,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Politics,Sport,Kata Luluk Diana Usai Persembahkan Perunggu di Debut Asian Games 2026,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Politics,Technology,15 Cara Mempercepat WiFi di HP dengan Mudah dan Praktis,0,1,1,False,False,Incorrect -> Incorrect,FP
+Lite,Politics,Technology,"16 Gadget Tak Akan Lagi Dapat Update Software, Ada iPad hingga Watch",1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Politics,Technology,"Tembus 6,04 Miliar! 73% Penduduk Bumi Kini Sudah Terhubung Internet",1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Politics,Technology,Kuota Internet Masih Bisa Hangus? Komdigi Beri Penjelasan,0,1,1,False,False,Incorrect -> Incorrect,FP
+Lite,Politics,Technology,"Pria Ini Tak Sengaja Hack Robot Vacuum Sedunia, DJI Kasih Ganjaran",1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Politics,Technology,Ngeri! AI Diprediksi Picu 370 Ribu PHK di Industri Teknologi Tahun Ini,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Politics,Technology,"Ini Dia Lume, Robot Lampu yang Bisa Lipat Pakaian dan Rapikan Kasur",0,1,1,False,False,Incorrect -> Incorrect,FP
+Lite,Sport,Education,Rektor PTS dari 3 Daerah Ungkap Penghasilan Dosen di Sidang MK,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Sport,Education,"Sertifikasi CAP Bisa Didapat di Sini, Kelas Accurate buat UMKM sampai Business Owner",1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Sport,Education,Jawaban Mendikdasmen Saat Ditanya soal Anggaran Pendidikan Gratis TK-SMA Negeri,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Sport,Education,Dosen UNS Bagi Tips Cara Memilih dan Menyimpan Telur Ayam yang Baik,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Sport,Education,Kesalahan Kuliah yang Baru Disadari Mahasiswa Saat Sudah Semester Akhir,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Sport,Education,"Jadi Atlet Sepak Bola Sambil Kuliah Kedokteran, Ini Kisah Nabil Loverino Pemain Persebaya",0,1,1,False,False,Incorrect -> Incorrect,FP
+Lite,Sport,Education,"SKK Migas Buka Rekrutmen Pegawai, Pendidikan Minimal S1-Cek Formasinya di Sini!",0,1,1,False,False,Incorrect -> Incorrect,FP
+Lite,Sport,Education,"Viral Blue Fire Papandayan, Dosen IPB Ungkap Asal-Usul dan Pengamatan yang Aman",1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Sport,Health,"Bahaya Obat Tramadol, Efeknya Dinilai Lebih Besar dari Manfaat",1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Sport,Health,Siasat BPOM Biar Harga Obat Lebih Terjangkau,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Sport,Health,"6 Manfaat Donor Darah bagi Kesehatan, Bisa Bantu Kurangi Stres",0,1,1,False,False,Incorrect -> Incorrect,FP
+Lite,Sport,Health,"9 Manfaat Nanas untuk Kesehatan, Kurangi Risiko Kanker dan Serangan Jantung",0,1,1,False,False,Incorrect -> Incorrect,FP
+Lite,Sport,Health,"Ini 7 Manfaat Minum Teh Hangat untuk Kesehatan, Bisa Kurangi Stres",0,1,1,False,False,Incorrect -> Incorrect,FP
+Lite,Sport,Health,Kebiasaan Pagi Miliarder Dunia yang Terbukti Secara Ilmiah Bagus untuk Kesehatan Otak,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Sport,Health,Ingin Perawatan Lebih Praktis? Kombinasi Kolagen-Vitamin C Bisa Jadi Opsi,0,1,1,False,False,Incorrect -> Incorrect,FP
+Lite,Sport,Health,"Dokter Ungkap Makanan Terbaik untuk Kesehatan Jantung, Kandungannya Kaya Serat",1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Sport,Health,Kata Bos BPJS Kesehatan soal Pasien Jantung Dipasang Ring Padahal Belum Butuh,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Sport,Health,Pakar Umur Panjang Sarankan Jenis Jalan Kaki yang Tepat buat Kesehatan,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Sport,Health,"10 Obat Ilegal di Marketplace, Termasuk Inhaler Thailand dan Patch Jepang yang Banyak Dipakai",0,1,1,False,False,Incorrect -> Incorrect,FP
+Lite,Sport,Politics,Alasan KPK Panggil Ketua KPU Lombok Barat di Kasus Bupati Lalu Ahmad,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Sport,Politics,"Kaesang Bidik Dapil Jateng V pada 2029, Ini 8 Anggota DPR Terpilih pada Pemilu 2024",1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Sport,Politics,Budi Arie Klarifikasi soal Video Viral Percepatan Pemilu,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Sport,Technology,15 Cara Mempercepat WiFi di HP dengan Mudah dan Praktis,0,1,1,False,False,Incorrect -> Incorrect,FP
+Lite,Sport,Technology,"16 Gadget Tak Akan Lagi Dapat Update Software, Ada iPad hingga Watch",1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Sport,Technology,"Tembus 6,04 Miliar! 73% Penduduk Bumi Kini Sudah Terhubung Internet",1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Sport,Technology,Kuota Internet Masih Bisa Hangus? Komdigi Beri Penjelasan,0,1,1,False,False,Incorrect -> Incorrect,FP
+Lite,Sport,Technology,"Pria Ini Tak Sengaja Hack Robot Vacuum Sedunia, DJI Kasih Ganjaran",1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Sport,Technology,"2 Cara Cek Orang yang Pakai WiFi Kita lewat HP, Mudah dan Praktis",0,1,1,False,False,Incorrect -> Incorrect,FP
+Lite,Sport,Technology,Ngeri! AI Diprediksi Picu 370 Ribu PHK di Industri Teknologi Tahun Ini,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Sport,Technology,"Ini Dia Lume, Robot Lampu yang Bisa Lipat Pakaian dan Rapikan Kasur",0,1,1,False,False,Incorrect -> Incorrect,FP
+Lite,Technology,Education,Rektor PTS dari 3 Daerah Ungkap Penghasilan Dosen di Sidang MK,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Technology,Education,Jawaban Mendikdasmen Saat Ditanya soal Anggaran Pendidikan Gratis TK-SMA Negeri,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Technology,Education,Dosen UNS Bagi Tips Cara Memilih dan Menyimpan Telur Ayam yang Baik,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Technology,Education,Kesalahan Kuliah yang Baru Disadari Mahasiswa Saat Sudah Semester Akhir,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Technology,Education,"Jadi Atlet Sepak Bola Sambil Kuliah Kedokteran, Ini Kisah Nabil Loverino Pemain Persebaya",0,1,1,False,False,Incorrect -> Incorrect,FP
+Lite,Technology,Education,"SKK Migas Buka Rekrutmen Pegawai, Pendidikan Minimal S1-Cek Formasinya di Sini!",0,1,1,False,False,Incorrect -> Incorrect,FP
+Lite,Technology,Education,"Viral Blue Fire Papandayan, Dosen IPB Ungkap Asal-Usul dan Pengamatan yang Aman",1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Technology,Health,"Bahaya Obat Tramadol, Efeknya Dinilai Lebih Besar dari Manfaat",1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Technology,Health,Siasat BPOM Biar Harga Obat Lebih Terjangkau,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Technology,Health,"6 Manfaat Donor Darah bagi Kesehatan, Bisa Bantu Kurangi Stres",0,1,1,False,False,Incorrect -> Incorrect,FP
+Lite,Technology,Health,"9 Manfaat Nanas untuk Kesehatan, Kurangi Risiko Kanker dan Serangan Jantung",0,1,1,False,False,Incorrect -> Incorrect,FP
+Lite,Technology,Health,"Ini 7 Manfaat Minum Teh Hangat untuk Kesehatan, Bisa Kurangi Stres",0,1,1,False,False,Incorrect -> Incorrect,FP
+Lite,Technology,Health,Kebiasaan Pagi Miliarder Dunia yang Terbukti Secara Ilmiah Bagus untuk Kesehatan Otak,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Technology,Health,Ingin Perawatan Lebih Praktis? Kombinasi Kolagen-Vitamin C Bisa Jadi Opsi,0,1,1,False,False,Incorrect -> Incorrect,FP
+Lite,Technology,Health,Alasan Medis Orang yang Tampak Sehat Bisa Kena Jantung dan Stroke,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Technology,Health,"Dokter Ungkap Makanan Terbaik untuk Kesehatan Jantung, Kandungannya Kaya Serat",1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Technology,Health,Kata Bos BPJS Kesehatan soal Pasien Jantung Dipasang Ring Padahal Belum Butuh,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Technology,Health,Pakar Umur Panjang Sarankan Jenis Jalan Kaki yang Tepat buat Kesehatan,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Technology,Health,"10 Obat Ilegal di Marketplace, Termasuk Inhaler Thailand dan Patch Jepang yang Banyak Dipakai",0,1,1,False,False,Incorrect -> Incorrect,FP
+Lite,Technology,Politics,Alasan KPK Panggil Ketua KPU Lombok Barat di Kasus Bupati Lalu Ahmad,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Technology,Politics,Poin-Poin Penting Rekomendasi KPK soal Partai Politik,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Technology,Politics,Budi Arie Klarifikasi soal Video Viral Percepatan Pemilu,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Technology,Sport,"Arema FC di Puncak Super League, Rahasia di Balik 3 Gol Bola Mati",1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Technology,Sport,Komentar Hansi Flick Usai Skor Barcelona Vs Rayo Vallecano 5-2,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Technology,Sport,"Serunya Argentina Vs Mesir, Alasan Keane Cintai Sepakbola",1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Technology,Sport,Daftar 8 Tim Negara Lolos Perempat Final Asian Games: Ada 2 dari ASEAN,1,0,0,False,False,Incorrect -> Incorrect,FN
+Lite,Technology,Sport,Kata Luluk Diana Usai Persembahkan Perunggu di Debut Asian Games 2026,1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Education,Health,"Sederet Rumor Kesehatan Donald Trump, Teranyar Viral Dilarikan ke RS",1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Education,Health,Siasat BPOM Biar Harga Obat Lebih Terjangkau,1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Education,Health,"Konsumsi Protein Berlebihan Justru Bisa Membahayakan Kesehatan, Kata Ahli Gizi",0,1,1,False,False,Incorrect -> Incorrect,FP
+Base,Education,Health,"Ini 7 Manfaat Minum Teh Hangat untuk Kesehatan, Bisa Kurangi Stres",0,1,1,False,False,Incorrect -> Incorrect,FP
+Base,Education,Health,Kebiasaan Pagi Miliarder Dunia yang Terbukti Secara Ilmiah Bagus untuk Kesehatan Otak,1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Education,Health,Ingin Perawatan Lebih Praktis? Kombinasi Kolagen-Vitamin C Bisa Jadi Opsi,0,1,1,False,False,Incorrect -> Incorrect,FP
+Base,Education,Health,"Tanda-tanda Tubuh Kekurangan Vitamin C, Termasuk Gampang 'Cranky'",0,1,1,False,False,Incorrect -> Incorrect,FP
+Base,Education,Health,Kata Bos BPJS Kesehatan soal Pasien Jantung Dipasang Ring Padahal Belum Butuh,1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Education,Health,"10 Obat Ilegal di Marketplace, Termasuk Inhaler Thailand dan Patch Jepang yang Banyak Dipakai",0,1,1,False,False,Incorrect -> Incorrect,FP
+Base,Education,Politics,Alasan KPK Panggil Ketua KPU Lombok Barat di Kasus Bupati Lalu Ahmad,1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Education,Politics,Poin-Poin Penting Rekomendasi KPK soal Partai Politik,1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Education,Politics,Budi Arie Klarifikasi soal Video Viral Percepatan Pemilu,1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Education,Sport,"Arema FC di Puncak Super League, Rahasia di Balik 3 Gol Bola Mati",1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Education,Sport,"Serunya Argentina Vs Mesir, Alasan Keane Cintai Sepakbola",1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Education,Sport,Daftar 8 Tim Negara Lolos Perempat Final Asian Games: Ada 2 dari ASEAN,1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Education,Technology,"Tembus 6,04 Miliar! 73% Penduduk Bumi Kini Sudah Terhubung Internet",1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Education,Technology,Robot China 'Tampar' Elon Musk? Kemampuan Bela Diri Bikin Terkesima,1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Education,Technology,Kuota Internet Masih Bisa Hangus? Komdigi Beri Penjelasan,0,1,1,False,False,Incorrect -> Incorrect,FP
+Base,Education,Technology,Ngeri! AI Diprediksi Picu 370 Ribu PHK di Industri Teknologi Tahun Ini,1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Education,Technology,"Ini Dia Lume, Robot Lampu yang Bisa Lipat Pakaian dan Rapikan Kasur",0,1,1,False,False,Incorrect -> Incorrect,FP
+Base,Health,Education,Rektor PTS dari 3 Daerah Ungkap Penghasilan Dosen di Sidang MK,1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Health,Education,"Sertifikasi CAP Bisa Didapat di Sini, Kelas Accurate buat UMKM sampai Business Owner",1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Health,Education,Jawaban Mendikdasmen Saat Ditanya soal Anggaran Pendidikan Gratis TK-SMA Negeri,1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Health,Education,"10 Jurusan Kuliah Berprospek Gaji Tinggi, Nomor 1 Keperawatan",0,1,1,False,False,Incorrect -> Incorrect,FP
+Base,Health,Education,Kesalahan Kuliah yang Baru Disadari Mahasiswa Saat Sudah Semester Akhir,1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Health,Education,"SKK Migas Buka Rekrutmen Pegawai, Pendidikan Minimal S1-Cek Formasinya di Sini!",0,1,1,False,False,Incorrect -> Incorrect,FP
+Base,Health,Politics,Alasan KPK Panggil Ketua KPU Lombok Barat di Kasus Bupati Lalu Ahmad,1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Health,Sport,Fakta Unik Stadion Azteca: Lokasi 'Penahbisan' 2 GOAT Sepakbola,0,1,1,False,False,Incorrect -> Incorrect,FP
+Base,Health,Technology,15 Cara Mempercepat WiFi di HP dengan Mudah dan Praktis,0,1,1,False,False,Incorrect -> Incorrect,FP
+Base,Health,Technology,"16 Gadget Tak Akan Lagi Dapat Update Software, Ada iPad hingga Watch",1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Health,Technology,"Tembus 6,04 Miliar! 73% Penduduk Bumi Kini Sudah Terhubung Internet",1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Health,Technology,Kuota Internet Masih Bisa Hangus? Komdigi Beri Penjelasan,0,1,1,False,False,Incorrect -> Incorrect,FP
+Base,Health,Technology,"2 Cara Cek Orang yang Pakai WiFi Kita lewat HP, Mudah dan Praktis",0,1,1,False,False,Incorrect -> Incorrect,FP
+Base,Health,Technology,Ngeri! AI Diprediksi Picu 370 Ribu PHK di Industri Teknologi Tahun Ini,1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Health,Technology,"Ini Dia Lume, Robot Lampu yang Bisa Lipat Pakaian dan Rapikan Kasur",0,1,1,False,False,Incorrect -> Incorrect,FP
+Base,Politics,Education,Rektor PTS dari 3 Daerah Ungkap Penghasilan Dosen di Sidang MK,1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Politics,Education,"Sertifikasi CAP Bisa Didapat di Sini, Kelas Accurate buat UMKM sampai Business Owner",1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Politics,Education,Jawaban Mendikdasmen Saat Ditanya soal Anggaran Pendidikan Gratis TK-SMA Negeri,1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Politics,Education,Dosen UNS Bagi Tips Cara Memilih dan Menyimpan Telur Ayam yang Baik,1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Politics,Education,Kesalahan Kuliah yang Baru Disadari Mahasiswa Saat Sudah Semester Akhir,1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Politics,Education,"Viral Blue Fire Papandayan, Dosen IPB Ungkap Asal-Usul dan Pengamatan yang Aman",1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Politics,Health,"Bahaya Obat Tramadol, Efeknya Dinilai Lebih Besar dari Manfaat",1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Politics,Health,"Sederet Rumor Kesehatan Donald Trump, Teranyar Viral Dilarikan ke RS",1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Politics,Health,Siasat BPOM Biar Harga Obat Lebih Terjangkau,1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Politics,Health,"Penyebab Telapak Tangan Dingin, dari Anemia hingga Ciri Masalah Kesehatan Serius",1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Politics,Health,"Ini 7 Manfaat Minum Teh Hangat untuk Kesehatan, Bisa Kurangi Stres",0,1,1,False,False,Incorrect -> Incorrect,FP
+Base,Politics,Health,Kebiasaan Pagi Miliarder Dunia yang Terbukti Secara Ilmiah Bagus untuk Kesehatan Otak,1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Politics,Health,Ingin Perawatan Lebih Praktis? Kombinasi Kolagen-Vitamin C Bisa Jadi Opsi,0,1,1,False,False,Incorrect -> Incorrect,FP
+Base,Politics,Health,Alasan Medis Orang yang Tampak Sehat Bisa Kena Jantung dan Stroke,1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Politics,Health,Kata Bos BPJS Kesehatan soal Pasien Jantung Dipasang Ring Padahal Belum Butuh,1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Politics,Health,Pakar Umur Panjang Sarankan Jenis Jalan Kaki yang Tepat buat Kesehatan,1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Politics,Sport,"Arema FC di Puncak Super League, Rahasia di Balik 3 Gol Bola Mati",1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Politics,Sport,"Serunya Argentina Vs Mesir, Alasan Keane Cintai Sepakbola",1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Politics,Technology,"16 Gadget Tak Akan Lagi Dapat Update Software, Ada iPad hingga Watch",1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Politics,Technology,"Tembus 6,04 Miliar! 73% Penduduk Bumi Kini Sudah Terhubung Internet",1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Politics,Technology,Kuota Internet Masih Bisa Hangus? Komdigi Beri Penjelasan,0,1,1,False,False,Incorrect -> Incorrect,FP
+Base,Politics,Technology,Ngeri! AI Diprediksi Picu 370 Ribu PHK di Industri Teknologi Tahun Ini,1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Sport,Education,Rektor PTS dari 3 Daerah Ungkap Penghasilan Dosen di Sidang MK,1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Sport,Education,"Sertifikasi CAP Bisa Didapat di Sini, Kelas Accurate buat UMKM sampai Business Owner",1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Sport,Education,Jawaban Mendikdasmen Saat Ditanya soal Anggaran Pendidikan Gratis TK-SMA Negeri,1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Sport,Education,"10 Jurusan Kuliah Berprospek Gaji Tinggi, Nomor 1 Keperawatan",0,1,1,False,False,Incorrect -> Incorrect,FP
+Base,Sport,Education,Dosen UNS Bagi Tips Cara Memilih dan Menyimpan Telur Ayam yang Baik,1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Sport,Education,Kesalahan Kuliah yang Baru Disadari Mahasiswa Saat Sudah Semester Akhir,1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Sport,Education,"Viral Blue Fire Papandayan, Dosen IPB Ungkap Asal-Usul dan Pengamatan yang Aman",1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Sport,Health,"Bahaya Obat Tramadol, Efeknya Dinilai Lebih Besar dari Manfaat",1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Sport,Health,Siasat BPOM Biar Harga Obat Lebih Terjangkau,1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Sport,Health,"Penyebab Telapak Tangan Dingin, dari Anemia hingga Ciri Masalah Kesehatan Serius",1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Sport,Health,"Konsumsi Protein Berlebihan Justru Bisa Membahayakan Kesehatan, Kata Ahli Gizi",0,1,1,False,False,Incorrect -> Incorrect,FP
+Base,Sport,Health,"Ini 7 Manfaat Minum Teh Hangat untuk Kesehatan, Bisa Kurangi Stres",0,1,1,False,False,Incorrect -> Incorrect,FP
+Base,Sport,Health,Kebiasaan Pagi Miliarder Dunia yang Terbukti Secara Ilmiah Bagus untuk Kesehatan Otak,1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Sport,Health,Ingin Perawatan Lebih Praktis? Kombinasi Kolagen-Vitamin C Bisa Jadi Opsi,0,1,1,False,False,Incorrect -> Incorrect,FP
+Base,Sport,Health,"Tanda-tanda Tubuh Kekurangan Vitamin C, Termasuk Gampang 'Cranky'",0,1,1,False,False,Incorrect -> Incorrect,FP
+Base,Sport,Health,Pakar Umur Panjang Sarankan Jenis Jalan Kaki yang Tepat buat Kesehatan,1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Sport,Health,"10 Obat Ilegal di Marketplace, Termasuk Inhaler Thailand dan Patch Jepang yang Banyak Dipakai",0,1,1,False,False,Incorrect -> Incorrect,FP
+Base,Sport,Politics,Alasan KPK Panggil Ketua KPU Lombok Barat di Kasus Bupati Lalu Ahmad,1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Sport,Politics,"Kaesang Bidik Dapil Jateng V pada 2029, Ini 8 Anggota DPR Terpilih pada Pemilu 2024",1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Sport,Politics,Poin-Poin Penting Rekomendasi KPK soal Partai Politik,1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Sport,Politics,Budi Arie Klarifikasi soal Video Viral Percepatan Pemilu,1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Sport,Technology,15 Cara Mempercepat WiFi di HP dengan Mudah dan Praktis,0,1,1,False,False,Incorrect -> Incorrect,FP
+Base,Sport,Technology,"Tembus 6,04 Miliar! 73% Penduduk Bumi Kini Sudah Terhubung Internet",1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Sport,Technology,Kuota Internet Masih Bisa Hangus? Komdigi Beri Penjelasan,0,1,1,False,False,Incorrect -> Incorrect,FP
+Base,Sport,Technology,"2 Cara Cek Orang yang Pakai WiFi Kita lewat HP, Mudah dan Praktis",0,1,1,False,False,Incorrect -> Incorrect,FP
+Base,Sport,Technology,Ngeri! AI Diprediksi Picu 370 Ribu PHK di Industri Teknologi Tahun Ini,1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Sport,Technology,"Ini Dia Lume, Robot Lampu yang Bisa Lipat Pakaian dan Rapikan Kasur",0,1,1,False,False,Incorrect -> Incorrect,FP
+Base,Technology,Education,Rektor PTS dari 3 Daerah Ungkap Penghasilan Dosen di Sidang MK,1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Technology,Education,"Sertifikasi CAP Bisa Didapat di Sini, Kelas Accurate buat UMKM sampai Business Owner",1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Technology,Education,Jawaban Mendikdasmen Saat Ditanya soal Anggaran Pendidikan Gratis TK-SMA Negeri,1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Technology,Education,Dosen UNS Bagi Tips Cara Memilih dan Menyimpan Telur Ayam yang Baik,1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Technology,Education,Kesalahan Kuliah yang Baru Disadari Mahasiswa Saat Sudah Semester Akhir,1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Technology,Education,"SKK Migas Buka Rekrutmen Pegawai, Pendidikan Minimal S1-Cek Formasinya di Sini!",0,1,1,False,False,Incorrect -> Incorrect,FP
+Base,Technology,Education,"Viral Blue Fire Papandayan, Dosen IPB Ungkap Asal-Usul dan Pengamatan yang Aman",1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Technology,Health,"Bahaya Obat Tramadol, Efeknya Dinilai Lebih Besar dari Manfaat",1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Technology,Health,"Sederet Rumor Kesehatan Donald Trump, Teranyar Viral Dilarikan ke RS",1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Technology,Health,Siasat BPOM Biar Harga Obat Lebih Terjangkau,1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Technology,Health,"Penyebab Telapak Tangan Dingin, dari Anemia hingga Ciri Masalah Kesehatan Serius",1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Technology,Health,"Konsumsi Protein Berlebihan Justru Bisa Membahayakan Kesehatan, Kata Ahli Gizi",0,1,1,False,False,Incorrect -> Incorrect,FP
+Base,Technology,Health,"Ini 7 Manfaat Minum Teh Hangat untuk Kesehatan, Bisa Kurangi Stres",0,1,1,False,False,Incorrect -> Incorrect,FP
+Base,Technology,Health,Kebiasaan Pagi Miliarder Dunia yang Terbukti Secara Ilmiah Bagus untuk Kesehatan Otak,1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Technology,Health,Ingin Perawatan Lebih Praktis? Kombinasi Kolagen-Vitamin C Bisa Jadi Opsi,0,1,1,False,False,Incorrect -> Incorrect,FP
+Base,Technology,Health,Alasan Medis Orang yang Tampak Sehat Bisa Kena Jantung dan Stroke,1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Technology,Health,Kata Bos BPJS Kesehatan soal Pasien Jantung Dipasang Ring Padahal Belum Butuh,1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Technology,Health,Pakar Umur Panjang Sarankan Jenis Jalan Kaki yang Tepat buat Kesehatan,1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Technology,Politics,Alasan KPK Panggil Ketua KPU Lombok Barat di Kasus Bupati Lalu Ahmad,1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Technology,Politics,Poin-Poin Penting Rekomendasi KPK soal Partai Politik,1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Technology,Politics,Budi Arie Klarifikasi soal Video Viral Percepatan Pemilu,1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Technology,Sport,"Arema FC di Puncak Super League, Rahasia di Balik 3 Gol Bola Mati",1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Technology,Sport,"Serunya Argentina Vs Mesir, Alasan Keane Cintai Sepakbola",1,0,0,False,False,Incorrect -> Incorrect,FN
+Base,Technology,Sport,Daftar 8 Tim Negara Lolos Perempat Final Asian Games: Ada 2 dari ASEAN,1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Education,Health,"Sederet Rumor Kesehatan Donald Trump, Teranyar Viral Dilarikan ke RS",1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Education,Health,Siasat BPOM Biar Harga Obat Lebih Terjangkau,1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Education,Health,"6 Manfaat Donor Darah bagi Kesehatan, Bisa Bantu Kurangi Stres",0,1,1,False,False,Incorrect -> Incorrect,FP
+Large,Education,Health,"9 Manfaat Nanas untuk Kesehatan, Kurangi Risiko Kanker dan Serangan Jantung",0,1,1,False,False,Incorrect -> Incorrect,FP
+Large,Education,Health,"Konsumsi Protein Berlebihan Justru Bisa Membahayakan Kesehatan, Kata Ahli Gizi",0,1,1,False,False,Incorrect -> Incorrect,FP
+Large,Education,Health,"Ini 7 Manfaat Minum Teh Hangat untuk Kesehatan, Bisa Kurangi Stres",0,1,1,False,False,Incorrect -> Incorrect,FP
+Large,Education,Health,"Iuran BPJS Kesehatan Dipastikan Tidak Naik Tahun Ini, Pemerintah dan DPR Buka Suara",0,1,1,False,False,Incorrect -> Incorrect,FP
+Large,Education,Health,"Cara agar Otak Menua dengan Sehat Menurut Ahli Neurologi, Bukan Diet",0,1,1,False,False,Incorrect -> Incorrect,FP
+Large,Education,Health,Ingin Perawatan Lebih Praktis? Kombinasi Kolagen-Vitamin C Bisa Jadi Opsi,0,1,1,False,False,Incorrect -> Incorrect,FP
+Large,Education,Health,Kata Bos BPJS Kesehatan soal Pasien Jantung Dipasang Ring Padahal Belum Butuh,1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Education,Health,"10 Obat Ilegal di Marketplace, Termasuk Inhaler Thailand dan Patch Jepang yang Banyak Dipakai",0,1,1,False,False,Incorrect -> Incorrect,FP
+Large,Education,Politics,Budi Arie Klarifikasi soal Video Viral Percepatan Pemilu,1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Education,Sport,Komentar Hansi Flick Usai Skor Barcelona Vs Rayo Vallecano 5-2,1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Education,Sport,"Serunya Argentina Vs Mesir, Alasan Keane Cintai Sepakbola",1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Education,Sport,Daftar 8 Tim Negara Lolos Perempat Final Asian Games: Ada 2 dari ASEAN,1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Education,Technology,"16 Gadget Tak Akan Lagi Dapat Update Software, Ada iPad hingga Watch",1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Education,Technology,"Tembus 6,04 Miliar! 73% Penduduk Bumi Kini Sudah Terhubung Internet",1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Education,Technology,Kuota Internet Masih Bisa Hangus? Komdigi Beri Penjelasan,0,1,1,False,False,Incorrect -> Incorrect,FP
+Large,Education,Technology,"2 Cara Cek Orang yang Pakai WiFi Kita lewat HP, Mudah dan Praktis",0,1,1,False,False,Incorrect -> Incorrect,FP
+Large,Education,Technology,Ngeri! AI Diprediksi Picu 370 Ribu PHK di Industri Teknologi Tahun Ini,1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Education,Technology,"Ini Dia Lume, Robot Lampu yang Bisa Lipat Pakaian dan Rapikan Kasur",0,1,1,False,False,Incorrect -> Incorrect,FP
+Large,Health,Education,Rektor PTS dari 3 Daerah Ungkap Penghasilan Dosen di Sidang MK,1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Health,Education,Jawaban Mendikdasmen Saat Ditanya soal Anggaran Pendidikan Gratis TK-SMA Negeri,1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Health,Education,"10 Jurusan Kuliah Berprospek Gaji Tinggi, Nomor 1 Keperawatan",0,1,1,False,False,Incorrect -> Incorrect,FP
+Large,Health,Education,"Dosen di Kampus Top Ini Punya Harta Capai Rp 188 Triliun, Gaya Tetap Sederhana",0,1,1,False,False,Incorrect -> Incorrect,FP
+Large,Health,Education,"Jadi Atlet Sepak Bola Sambil Kuliah Kedokteran, Ini Kisah Nabil Loverino Pemain Persebaya",0,1,1,False,False,Incorrect -> Incorrect,FP
+Large,Health,Education,"SKK Migas Buka Rekrutmen Pegawai, Pendidikan Minimal S1-Cek Formasinya di Sini!",0,1,1,False,False,Incorrect -> Incorrect,FP
+Large,Health,Education,"Viral Blue Fire Papandayan, Dosen IPB Ungkap Asal-Usul dan Pengamatan yang Aman",1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Health,Politics,Budi Arie Klarifikasi soal Video Viral Percepatan Pemilu,1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Health,Technology,15 Cara Mempercepat WiFi di HP dengan Mudah dan Praktis,0,1,1,False,False,Incorrect -> Incorrect,FP
+Large,Health,Technology,"16 Gadget Tak Akan Lagi Dapat Update Software, Ada iPad hingga Watch",1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Health,Technology,"Tembus 6,04 Miliar! 73% Penduduk Bumi Kini Sudah Terhubung Internet",1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Health,Technology,Kuota Internet Masih Bisa Hangus? Komdigi Beri Penjelasan,0,1,1,False,False,Incorrect -> Incorrect,FP
+Large,Health,Technology,"2 Cara Cek Orang yang Pakai WiFi Kita lewat HP, Mudah dan Praktis",0,1,1,False,False,Incorrect -> Incorrect,FP
+Large,Health,Technology,Ngeri! AI Diprediksi Picu 370 Ribu PHK di Industri Teknologi Tahun Ini,1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Health,Technology,"Ini Dia Lume, Robot Lampu yang Bisa Lipat Pakaian dan Rapikan Kasur",0,1,1,False,False,Incorrect -> Incorrect,FP
+Large,Politics,Education,Rektor PTS dari 3 Daerah Ungkap Penghasilan Dosen di Sidang MK,1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Politics,Education,Jawaban Mendikdasmen Saat Ditanya soal Anggaran Pendidikan Gratis TK-SMA Negeri,1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Politics,Education,"Jadi Atlet Sepak Bola Sambil Kuliah Kedokteran, Ini Kisah Nabil Loverino Pemain Persebaya",0,1,1,False,False,Incorrect -> Incorrect,FP
+Large,Politics,Education,"Viral Blue Fire Papandayan, Dosen IPB Ungkap Asal-Usul dan Pengamatan yang Aman",1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Politics,Health,"Bahaya Obat Tramadol, Efeknya Dinilai Lebih Besar dari Manfaat",1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Politics,Health,"Sederet Rumor Kesehatan Donald Trump, Teranyar Viral Dilarikan ke RS",1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Politics,Health,Siasat BPOM Biar Harga Obat Lebih Terjangkau,1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Politics,Health,"Bukan Terjadi Mendadak, Studi Ungkap Pola Kesehatan di Balik Serangan Jantung dan Stroke",1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Politics,Health,"Konsumsi Protein Berlebihan Justru Bisa Membahayakan Kesehatan, Kata Ahli Gizi",0,1,1,False,False,Incorrect -> Incorrect,FP
+Large,Politics,Health,"Ini 7 Manfaat Minum Teh Hangat untuk Kesehatan, Bisa Kurangi Stres",0,1,1,False,False,Incorrect -> Incorrect,FP
+Large,Politics,Health,Ingin Perawatan Lebih Praktis? Kombinasi Kolagen-Vitamin C Bisa Jadi Opsi,0,1,1,False,False,Incorrect -> Incorrect,FP
+Large,Politics,Health,Alasan Medis Orang yang Tampak Sehat Bisa Kena Jantung dan Stroke,1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Politics,Health,"Ada Potensi Kenaikan Harga 10-20 Persen, Pengamat Sebut Obat-obat Ini Paling Terimbas",1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Politics,Health,Kata Bos BPJS Kesehatan soal Pasien Jantung Dipasang Ring Padahal Belum Butuh,1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Politics,Health,Pakar Umur Panjang Sarankan Jenis Jalan Kaki yang Tepat buat Kesehatan,1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Politics,Sport,"Serunya Argentina Vs Mesir, Alasan Keane Cintai Sepakbola",1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Politics,Sport,Daftar 8 Tim Negara Lolos Perempat Final Asian Games: Ada 2 dari ASEAN,1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Politics,Technology,"16 Gadget Tak Akan Lagi Dapat Update Software, Ada iPad hingga Watch",1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Politics,Technology,"Tembus 6,04 Miliar! 73% Penduduk Bumi Kini Sudah Terhubung Internet",1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Politics,Technology,Robot China 'Tampar' Elon Musk? Kemampuan Bela Diri Bikin Terkesima,1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Politics,Technology,Kuota Internet Masih Bisa Hangus? Komdigi Beri Penjelasan,0,1,1,False,False,Incorrect -> Incorrect,FP
+Large,Politics,Technology,"2 Cara Cek Orang yang Pakai WiFi Kita lewat HP, Mudah dan Praktis",0,1,1,False,False,Incorrect -> Incorrect,FP
+Large,Politics,Technology,Ngeri! AI Diprediksi Picu 370 Ribu PHK di Industri Teknologi Tahun Ini,1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Sport,Education,Rektor PTS dari 3 Daerah Ungkap Penghasilan Dosen di Sidang MK,1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Sport,Education,Hari Ini! Batas Pendaftaran Penghargaan Penggerak Literasi-Pendidikan Daerah,0,1,1,False,False,Incorrect -> Incorrect,FP
+Large,Sport,Education,"Dosen di Kampus Top Ini Punya Harta Capai Rp 188 Triliun, Gaya Tetap Sederhana",0,1,1,False,False,Incorrect -> Incorrect,FP
+Large,Sport,Education,"Jadi Atlet Sepak Bola Sambil Kuliah Kedokteran, Ini Kisah Nabil Loverino Pemain Persebaya",0,1,1,False,False,Incorrect -> Incorrect,FP
+Large,Sport,Education,"SKK Migas Buka Rekrutmen Pegawai, Pendidikan Minimal S1-Cek Formasinya di Sini!",0,1,1,False,False,Incorrect -> Incorrect,FP
+Large,Sport,Education,"Viral Blue Fire Papandayan, Dosen IPB Ungkap Asal-Usul dan Pengamatan yang Aman",1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Sport,Health,"Bahaya Obat Tramadol, Efeknya Dinilai Lebih Besar dari Manfaat",1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Sport,Health,"Sederet Rumor Kesehatan Donald Trump, Teranyar Viral Dilarikan ke RS",1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Sport,Health,"Bukan Terjadi Mendadak, Studi Ungkap Pola Kesehatan di Balik Serangan Jantung dan Stroke",1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Sport,Health,"6 Manfaat Donor Darah bagi Kesehatan, Bisa Bantu Kurangi Stres",0,1,1,False,False,Incorrect -> Incorrect,FP
+Large,Sport,Health,"9 Manfaat Nanas untuk Kesehatan, Kurangi Risiko Kanker dan Serangan Jantung",0,1,1,False,False,Incorrect -> Incorrect,FP
+Large,Sport,Health,"Konsumsi Protein Berlebihan Justru Bisa Membahayakan Kesehatan, Kata Ahli Gizi",0,1,1,False,False,Incorrect -> Incorrect,FP
+Large,Sport,Health,"Ini 7 Manfaat Minum Teh Hangat untuk Kesehatan, Bisa Kurangi Stres",0,1,1,False,False,Incorrect -> Incorrect,FP
+Large,Sport,Health,"Iuran BPJS Kesehatan Dipastikan Tidak Naik Tahun Ini, Pemerintah dan DPR Buka Suara",0,1,1,False,False,Incorrect -> Incorrect,FP
+Large,Sport,Health,"Cara agar Otak Menua dengan Sehat Menurut Ahli Neurologi, Bukan Diet",0,1,1,False,False,Incorrect -> Incorrect,FP
+Large,Sport,Health,Ingin Perawatan Lebih Praktis? Kombinasi Kolagen-Vitamin C Bisa Jadi Opsi,0,1,1,False,False,Incorrect -> Incorrect,FP
+Large,Sport,Health,Pakar Umur Panjang Sarankan Jenis Jalan Kaki yang Tepat buat Kesehatan,1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Sport,Health,"10 Obat Ilegal di Marketplace, Termasuk Inhaler Thailand dan Patch Jepang yang Banyak Dipakai",0,1,1,False,False,Incorrect -> Incorrect,FP
+Large,Sport,Politics,Alasan PDI-P Surati BGN: Untuk Tegakkan Disiplin Partai,0,1,1,False,False,Incorrect -> Incorrect,FP
+Large,Sport,Politics,Budi Arie Klarifikasi soal Video Viral Percepatan Pemilu,1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Sport,Technology,15 Cara Mempercepat WiFi di HP dengan Mudah dan Praktis,0,1,1,False,False,Incorrect -> Incorrect,FP
+Large,Sport,Technology,"16 Gadget Tak Akan Lagi Dapat Update Software, Ada iPad hingga Watch",1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Sport,Technology,"Tembus 6,04 Miliar! 73% Penduduk Bumi Kini Sudah Terhubung Internet",1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Sport,Technology,Robot China 'Tampar' Elon Musk? Kemampuan Bela Diri Bikin Terkesima,1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Sport,Technology,Kuota Internet Masih Bisa Hangus? Komdigi Beri Penjelasan,0,1,1,False,False,Incorrect -> Incorrect,FP
+Large,Sport,Technology,"2 Cara Cek Orang yang Pakai WiFi Kita lewat HP, Mudah dan Praktis",0,1,1,False,False,Incorrect -> Incorrect,FP
+Large,Sport,Technology,Ngeri! AI Diprediksi Picu 370 Ribu PHK di Industri Teknologi Tahun Ini,1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Sport,Technology,"Ini Dia Lume, Robot Lampu yang Bisa Lipat Pakaian dan Rapikan Kasur",0,1,1,False,False,Incorrect -> Incorrect,FP
+Large,Technology,Education,Rektor PTS dari 3 Daerah Ungkap Penghasilan Dosen di Sidang MK,1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Technology,Education,Jawaban Mendikdasmen Saat Ditanya soal Anggaran Pendidikan Gratis TK-SMA Negeri,1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Technology,Education,"10 Jurusan Kuliah Berprospek Gaji Tinggi, Nomor 1 Keperawatan",0,1,1,False,False,Incorrect -> Incorrect,FP
+Large,Technology,Education,"Dosen di Kampus Top Ini Punya Harta Capai Rp 188 Triliun, Gaya Tetap Sederhana",0,1,1,False,False,Incorrect -> Incorrect,FP
+Large,Technology,Education,"Jadi Atlet Sepak Bola Sambil Kuliah Kedokteran, Ini Kisah Nabil Loverino Pemain Persebaya",0,1,1,False,False,Incorrect -> Incorrect,FP
+Large,Technology,Education,"SKK Migas Buka Rekrutmen Pegawai, Pendidikan Minimal S1-Cek Formasinya di Sini!",0,1,1,False,False,Incorrect -> Incorrect,FP
+Large,Technology,Education,"Viral Blue Fire Papandayan, Dosen IPB Ungkap Asal-Usul dan Pengamatan yang Aman",1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Technology,Health,"Bahaya Obat Tramadol, Efeknya Dinilai Lebih Besar dari Manfaat",1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Technology,Health,"Sederet Rumor Kesehatan Donald Trump, Teranyar Viral Dilarikan ke RS",1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Technology,Health,Siasat BPOM Biar Harga Obat Lebih Terjangkau,1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Technology,Health,"Bukan Terjadi Mendadak, Studi Ungkap Pola Kesehatan di Balik Serangan Jantung dan Stroke",1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Technology,Health,"6 Manfaat Donor Darah bagi Kesehatan, Bisa Bantu Kurangi Stres",0,1,1,False,False,Incorrect -> Incorrect,FP
+Large,Technology,Health,"9 Manfaat Nanas untuk Kesehatan, Kurangi Risiko Kanker dan Serangan Jantung",0,1,1,False,False,Incorrect -> Incorrect,FP
+Large,Technology,Health,"Konsumsi Protein Berlebihan Justru Bisa Membahayakan Kesehatan, Kata Ahli Gizi",0,1,1,False,False,Incorrect -> Incorrect,FP
+Large,Technology,Health,"Ini 7 Manfaat Minum Teh Hangat untuk Kesehatan, Bisa Kurangi Stres",0,1,1,False,False,Incorrect -> Incorrect,FP
+Large,Technology,Health,Ingin Perawatan Lebih Praktis? Kombinasi Kolagen-Vitamin C Bisa Jadi Opsi,0,1,1,False,False,Incorrect -> Incorrect,FP
+Large,Technology,Health,Alasan Medis Orang yang Tampak Sehat Bisa Kena Jantung dan Stroke,1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Technology,Health,Kata Bos BPJS Kesehatan soal Pasien Jantung Dipasang Ring Padahal Belum Butuh,1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Technology,Health,Pakar Umur Panjang Sarankan Jenis Jalan Kaki yang Tepat buat Kesehatan,1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Technology,Health,"10 Obat Ilegal di Marketplace, Termasuk Inhaler Thailand dan Patch Jepang yang Banyak Dipakai",0,1,1,False,False,Incorrect -> Incorrect,FP
+Large,Technology,Politics,Budi Arie Klarifikasi soal Video Viral Percepatan Pemilu,1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Technology,Sport,"Arema FC di Puncak Super League, Rahasia di Balik 3 Gol Bola Mati",1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Technology,Sport,Komentar Hansi Flick Usai Skor Barcelona Vs Rayo Vallecano 5-2,1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Technology,Sport,"Serunya Argentina Vs Mesir, Alasan Keane Cintai Sepakbola",1,0,0,False,False,Incorrect -> Incorrect,FN
+Large,Technology,Sport,Daftar 8 Tim Negara Lolos Perempat Final Asian Games: Ada 2 dari ASEAN,1,0,0,False,False,Incorrect -> Incorrect,FN

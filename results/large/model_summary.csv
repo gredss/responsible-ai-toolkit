@@ -1,0 +1,2 @@
+model,avg_in_domain_f1,avg_cross_domain_f1,avg_f1_low,avg_f1_medium,avg_f1_high
+large,0.910908,0.859584,0.929996,0.922326,0.918876

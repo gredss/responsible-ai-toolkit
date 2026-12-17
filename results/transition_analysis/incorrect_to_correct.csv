@@ -1,0 +1,167 @@
+﻿Model,Source,Target,Headline,True_Label,InDomain_Prediction,CrossDomain_Prediction,InDomain_Correct,CrossDomain_Correct,Transition,CrossDomain_Error
+Lite,Education,Health,Manfaat Buah Enau atau Kolang-kaling bagi Kesehatan dan Pencernaan,0,1,0,False,True,Incorrect -> Correct,Correct
+Lite,Education,Health,"El Nino 'Godzilla' OTW RI, Waspadai Dampak Suhu Panas Ekstrem bagi Kesehatan",0,1,0,False,True,Incorrect -> Correct,Correct
+Lite,Education,Health,"Iuran BPJS Kesehatan Dipastikan Tidak Naik Tahun Ini, Pemerintah dan DPR Buka Suara",0,1,0,False,True,Incorrect -> Correct,Correct
+Lite,Education,Health,Pakar Umur Panjang Sarankan Jenis Jalan Kaki yang Tepat buat Kesehatan,1,0,1,False,True,Incorrect -> Correct,Correct
+Lite,Education,Politics,"Profil Ridho Rahmadi, Menantu Amien Rais yang Mundur dari Ketum Partai Ummat",0,1,0,False,True,Incorrect -> Correct,Correct
+Lite,Education,Politics,"Kaesang Bidik Dapil Jateng V pada 2029, Ini 8 Anggota DPR Terpilih pada Pemilu 2024",1,0,1,False,True,Incorrect -> Correct,Correct
+Lite,Health,Education,Dosen UNS Bagi Tips Cara Memilih dan Menyimpan Telur Ayam yang Baik,1,0,1,False,True,Incorrect -> Correct,Correct
+Lite,Health,Education,Memaksa Diri Ambil Banyak Kegiatan Saat Kuliah? Hati-hati Terkena Duck Syndrome,1,0,1,False,True,Incorrect -> Correct,Correct
+Lite,Health,Education,"Viral Blue Fire Papandayan, Dosen IPB Ungkap Asal-Usul dan Pengamatan yang Aman",1,0,1,False,True,Incorrect -> Correct,Correct
+Lite,Health,Politics,"Profil Ridho Rahmadi, Menantu Amien Rais yang Mundur dari Ketum Partai Ummat",0,1,0,False,True,Incorrect -> Correct,Correct
+Lite,Health,Politics,"Kaesang Bidik Dapil Jateng V pada 2029, Ini 8 Anggota DPR Terpilih pada Pemilu 2024",1,0,1,False,True,Incorrect -> Correct,Correct
+Lite,Health,Sport,"Serunya Argentina Vs Mesir, Alasan Keane Cintai Sepakbola",1,0,1,False,True,Incorrect -> Correct,Correct
+Lite,Health,Sport,Daftar 8 Tim Negara Lolos Perempat Final Asian Games: Ada 2 dari ASEAN,1,0,1,False,True,Incorrect -> Correct,Correct
+Lite,Health,Technology,"Pria Ini Tak Sengaja Hack Robot Vacuum Sedunia, DJI Kasih Ganjaran",1,0,1,False,True,Incorrect -> Correct,Correct
+Lite,Politics,Education,"Jadwal SNBP 2026 dan Syarat Daftar, Siswa Kelas 12 Wajib Tahu",0,1,0,False,True,Incorrect -> Correct,Correct
+Lite,Politics,Education,Memaksa Diri Ambil Banyak Kegiatan Saat Kuliah? Hati-hati Terkena Duck Syndrome,1,0,1,False,True,Incorrect -> Correct,Correct
+Lite,Politics,Education,"SKK Migas Buka Rekrutmen Pegawai, Pendidikan Minimal S1-Cek Formasinya di Sini!",0,1,0,False,True,Incorrect -> Correct,Correct
+Lite,Politics,Health,Manfaat Buah Enau atau Kolang-kaling bagi Kesehatan dan Pencernaan,0,1,0,False,True,Incorrect -> Correct,Correct
+Lite,Politics,Health,"El Nino 'Godzilla' OTW RI, Waspadai Dampak Suhu Panas Ekstrem bagi Kesehatan",0,1,0,False,True,Incorrect -> Correct,Correct
+Lite,Politics,Health,"6 Manfaat Donor Darah bagi Kesehatan, Bisa Bantu Kurangi Stres",0,1,0,False,True,Incorrect -> Correct,Correct
+Lite,Politics,Health,"Konsumsi Protein Berlebihan Justru Bisa Membahayakan Kesehatan, Kata Ahli Gizi",0,1,0,False,True,Incorrect -> Correct,Correct
+Lite,Politics,Health,"Iuran BPJS Kesehatan Dipastikan Tidak Naik Tahun Ini, Pemerintah dan DPR Buka Suara",0,1,0,False,True,Incorrect -> Correct,Correct
+Lite,Politics,Health,"Terlalu Lama Main Gim, Studi Ungkap Risiko Kenaikan Indeks Massa Tubuh dan Gangguan Kesehatan",0,1,0,False,True,Incorrect -> Correct,Correct
+Lite,Politics,Health,"Tak Perlu Mahal, Dokter Gizi Ungkap Menu Sehat dan Murah Buat Pasien Tipes",0,1,0,False,True,Incorrect -> Correct,Correct
+Lite,Politics,Sport,"Serunya Argentina Vs Mesir, Alasan Keane Cintai Sepakbola",1,0,1,False,True,Incorrect -> Correct,Correct
+Lite,Politics,Sport,"Intip Fasilitas Papua Football Academy, Sepak Bola Bukan Hanya di Lapangan",0,1,0,False,True,Incorrect -> Correct,Correct
+Lite,Politics,Technology,"2 Cara Cek Orang yang Pakai WiFi Kita lewat HP, Mudah dan Praktis",0,1,0,False,True,Incorrect -> Correct,Correct
+Lite,Sport,Education,"Jadwal SNBP 2026 dan Syarat Daftar, Siswa Kelas 12 Wajib Tahu",0,1,0,False,True,Incorrect -> Correct,Correct
+Lite,Sport,Education,Memaksa Diri Ambil Banyak Kegiatan Saat Kuliah? Hati-hati Terkena Duck Syndrome,1,0,1,False,True,Incorrect -> Correct,Correct
+Lite,Sport,Health,Manfaat Buah Enau atau Kolang-kaling bagi Kesehatan dan Pencernaan,0,1,0,False,True,Incorrect -> Correct,Correct
+Lite,Sport,Health,"El Nino 'Godzilla' OTW RI, Waspadai Dampak Suhu Panas Ekstrem bagi Kesehatan",0,1,0,False,True,Incorrect -> Correct,Correct
+Lite,Sport,Health,"Konsumsi Protein Berlebihan Justru Bisa Membahayakan Kesehatan, Kata Ahli Gizi",0,1,0,False,True,Incorrect -> Correct,Correct
+Lite,Sport,Health,"Iuran BPJS Kesehatan Dipastikan Tidak Naik Tahun Ini, Pemerintah dan DPR Buka Suara",0,1,0,False,True,Incorrect -> Correct,Correct
+Lite,Sport,Health,"Terlalu Lama Main Gim, Studi Ungkap Risiko Kenaikan Indeks Massa Tubuh dan Gangguan Kesehatan",0,1,0,False,True,Incorrect -> Correct,Correct
+Lite,Sport,Health,Alasan Medis Orang yang Tampak Sehat Bisa Kena Jantung dan Stroke,1,0,1,False,True,Incorrect -> Correct,Correct
+Lite,Sport,Health,"Tak Perlu Mahal, Dokter Gizi Ungkap Menu Sehat dan Murah Buat Pasien Tipes",0,1,0,False,True,Incorrect -> Correct,Correct
+Lite,Sport,Politics,"Profil Ridho Rahmadi, Menantu Amien Rais yang Mundur dari Ketum Partai Ummat",0,1,0,False,True,Incorrect -> Correct,Correct
+Lite,Sport,Politics,Poin-Poin Penting Rekomendasi KPK soal Partai Politik,1,0,1,False,True,Incorrect -> Correct,Correct
+Lite,Technology,Education,"Jadwal SNBP 2026 dan Syarat Daftar, Siswa Kelas 12 Wajib Tahu",0,1,0,False,True,Incorrect -> Correct,Correct
+Lite,Technology,Education,"Sertifikasi CAP Bisa Didapat di Sini, Kelas Accurate buat UMKM sampai Business Owner",1,0,1,False,True,Incorrect -> Correct,Correct
+Lite,Technology,Education,Memaksa Diri Ambil Banyak Kegiatan Saat Kuliah? Hati-hati Terkena Duck Syndrome,1,0,1,False,True,Incorrect -> Correct,Correct
+Lite,Technology,Health,Manfaat Buah Enau atau Kolang-kaling bagi Kesehatan dan Pencernaan,0,1,0,False,True,Incorrect -> Correct,Correct
+Lite,Technology,Health,"El Nino 'Godzilla' OTW RI, Waspadai Dampak Suhu Panas Ekstrem bagi Kesehatan",0,1,0,False,True,Incorrect -> Correct,Correct
+Lite,Technology,Health,"Konsumsi Protein Berlebihan Justru Bisa Membahayakan Kesehatan, Kata Ahli Gizi",0,1,0,False,True,Incorrect -> Correct,Correct
+Lite,Technology,Health,"Iuran BPJS Kesehatan Dipastikan Tidak Naik Tahun Ini, Pemerintah dan DPR Buka Suara",0,1,0,False,True,Incorrect -> Correct,Correct
+Lite,Technology,Health,"Terlalu Lama Main Gim, Studi Ungkap Risiko Kenaikan Indeks Massa Tubuh dan Gangguan Kesehatan",0,1,0,False,True,Incorrect -> Correct,Correct
+Lite,Technology,Health,"Tak Perlu Mahal, Dokter Gizi Ungkap Menu Sehat dan Murah Buat Pasien Tipes",0,1,0,False,True,Incorrect -> Correct,Correct
+Lite,Technology,Politics,"Profil Ridho Rahmadi, Menantu Amien Rais yang Mundur dari Ketum Partai Ummat",0,1,0,False,True,Incorrect -> Correct,Correct
+Lite,Technology,Politics,"Kaesang Bidik Dapil Jateng V pada 2029, Ini 8 Anggota DPR Terpilih pada Pemilu 2024",1,0,1,False,True,Incorrect -> Correct,Correct
+Lite,Technology,Sport,"Intip Fasilitas Papua Football Academy, Sepak Bola Bukan Hanya di Lapangan",0,1,0,False,True,Incorrect -> Correct,Correct
+Base,Education,Health,"Bahaya Obat Tramadol, Efeknya Dinilai Lebih Besar dari Manfaat",1,0,1,False,True,Incorrect -> Correct,Correct
+Base,Education,Health,"Penyebab Telapak Tangan Dingin, dari Anemia hingga Ciri Masalah Kesehatan Serius",1,0,1,False,True,Incorrect -> Correct,Correct
+Base,Education,Health,"Iuran BPJS Kesehatan Dipastikan Tidak Naik Tahun Ini, Pemerintah dan DPR Buka Suara",0,1,0,False,True,Incorrect -> Correct,Correct
+Base,Education,Health,Alasan Medis Orang yang Tampak Sehat Bisa Kena Jantung dan Stroke,1,0,1,False,True,Incorrect -> Correct,Correct
+Base,Education,Health,Pakar Umur Panjang Sarankan Jenis Jalan Kaki yang Tepat buat Kesehatan,1,0,1,False,True,Incorrect -> Correct,Correct
+Base,Education,Politics,"Kaesang Bidik Dapil Jateng V pada 2029, Ini 8 Anggota DPR Terpilih pada Pemilu 2024",1,0,1,False,True,Incorrect -> Correct,Correct
+Base,Education,Sport,Fakta Unik Stadion Azteca: Lokasi 'Penahbisan' 2 GOAT Sepakbola,0,1,0,False,True,Incorrect -> Correct,Correct
+Base,Education,Technology,15 Cara Mempercepat WiFi di HP dengan Mudah dan Praktis,0,1,0,False,True,Incorrect -> Correct,Correct
+Base,Education,Technology,"16 Gadget Tak Akan Lagi Dapat Update Software, Ada iPad hingga Watch",1,0,1,False,True,Incorrect -> Correct,Correct
+Base,Education,Technology,Kuota Internet Sering Cepat Habis? Cek Aplikasi di HP yang Paling Boros,1,0,1,False,True,Incorrect -> Correct,Correct
+Base,Education,Technology,"2 Cara Cek Orang yang Pakai WiFi Kita lewat HP, Mudah dan Praktis",0,1,0,False,True,Incorrect -> Correct,Correct
+Base,Health,Education,"Jadwal SNBP 2026 dan Syarat Daftar, Siswa Kelas 12 Wajib Tahu",0,1,0,False,True,Incorrect -> Correct,Correct
+Base,Health,Education,Dosen UNS Bagi Tips Cara Memilih dan Menyimpan Telur Ayam yang Baik,1,0,1,False,True,Incorrect -> Correct,Correct
+Base,Health,Education,"Viral Blue Fire Papandayan, Dosen IPB Ungkap Asal-Usul dan Pengamatan yang Aman",1,0,1,False,True,Incorrect -> Correct,Correct
+Base,Health,Politics,"Kaesang Bidik Dapil Jateng V pada 2029, Ini 8 Anggota DPR Terpilih pada Pemilu 2024",1,0,1,False,True,Incorrect -> Correct,Correct
+Base,Health,Politics,Poin-Poin Penting Rekomendasi KPK soal Partai Politik,1,0,1,False,True,Incorrect -> Correct,Correct
+Base,Health,Politics,Budi Arie Klarifikasi soal Video Viral Percepatan Pemilu,1,0,1,False,True,Incorrect -> Correct,Correct
+Base,Health,Sport,"Arema FC di Puncak Super League, Rahasia di Balik 3 Gol Bola Mati",1,0,1,False,True,Incorrect -> Correct,Correct
+Base,Health,Sport,"Serunya Argentina Vs Mesir, Alasan Keane Cintai Sepakbola",1,0,1,False,True,Incorrect -> Correct,Correct
+Base,Health,Sport,Daftar 8 Tim Negara Lolos Perempat Final Asian Games: Ada 2 dari ASEAN,1,0,1,False,True,Incorrect -> Correct,Correct
+Base,Health,Technology,Robot China 'Tampar' Elon Musk? Kemampuan Bela Diri Bikin Terkesima,1,0,1,False,True,Incorrect -> Correct,Correct
+Base,Health,Technology,Kuota Internet Sering Cepat Habis? Cek Aplikasi di HP yang Paling Boros,1,0,1,False,True,Incorrect -> Correct,Correct
+Base,Politics,Education,"Jadwal SNBP 2026 dan Syarat Daftar, Siswa Kelas 12 Wajib Tahu",0,1,0,False,True,Incorrect -> Correct,Correct
+Base,Politics,Education,"10 Jurusan Kuliah Berprospek Gaji Tinggi, Nomor 1 Keperawatan",0,1,0,False,True,Incorrect -> Correct,Correct
+Base,Politics,Education,"SKK Migas Buka Rekrutmen Pegawai, Pendidikan Minimal S1-Cek Formasinya di Sini!",0,1,0,False,True,Incorrect -> Correct,Correct
+Base,Politics,Health,"Konsumsi Protein Berlebihan Justru Bisa Membahayakan Kesehatan, Kata Ahli Gizi",0,1,0,False,True,Incorrect -> Correct,Correct
+Base,Politics,Health,"Iuran BPJS Kesehatan Dipastikan Tidak Naik Tahun Ini, Pemerintah dan DPR Buka Suara",0,1,0,False,True,Incorrect -> Correct,Correct
+Base,Politics,Health,"Tanda-tanda Tubuh Kekurangan Vitamin C, Termasuk Gampang 'Cranky'",0,1,0,False,True,Incorrect -> Correct,Correct
+Base,Politics,Health,"10 Obat Ilegal di Marketplace, Termasuk Inhaler Thailand dan Patch Jepang yang Banyak Dipakai",0,1,0,False,True,Incorrect -> Correct,Correct
+Base,Politics,Sport,Fakta Unik Stadion Azteca: Lokasi 'Penahbisan' 2 GOAT Sepakbola,0,1,0,False,True,Incorrect -> Correct,Correct
+Base,Politics,Sport,Daftar 8 Tim Negara Lolos Perempat Final Asian Games: Ada 2 dari ASEAN,1,0,1,False,True,Incorrect -> Correct,Correct
+Base,Politics,Technology,15 Cara Mempercepat WiFi di HP dengan Mudah dan Praktis,0,1,0,False,True,Incorrect -> Correct,Correct
+Base,Politics,Technology,Robot China 'Tampar' Elon Musk? Kemampuan Bela Diri Bikin Terkesima,1,0,1,False,True,Incorrect -> Correct,Correct
+Base,Politics,Technology,Kuota Internet Sering Cepat Habis? Cek Aplikasi di HP yang Paling Boros,1,0,1,False,True,Incorrect -> Correct,Correct
+Base,Politics,Technology,"2 Cara Cek Orang yang Pakai WiFi Kita lewat HP, Mudah dan Praktis",0,1,0,False,True,Incorrect -> Correct,Correct
+Base,Politics,Technology,"Ini Dia Lume, Robot Lampu yang Bisa Lipat Pakaian dan Rapikan Kasur",0,1,0,False,True,Incorrect -> Correct,Correct
+Base,Sport,Education,"Jadwal SNBP 2026 dan Syarat Daftar, Siswa Kelas 12 Wajib Tahu",0,1,0,False,True,Incorrect -> Correct,Correct
+Base,Sport,Education,"SKK Migas Buka Rekrutmen Pegawai, Pendidikan Minimal S1-Cek Formasinya di Sini!",0,1,0,False,True,Incorrect -> Correct,Correct
+Base,Sport,Health,"Sederet Rumor Kesehatan Donald Trump, Teranyar Viral Dilarikan ke RS",1,0,1,False,True,Incorrect -> Correct,Correct
+Base,Sport,Health,"Iuran BPJS Kesehatan Dipastikan Tidak Naik Tahun Ini, Pemerintah dan DPR Buka Suara",0,1,0,False,True,Incorrect -> Correct,Correct
+Base,Sport,Health,Alasan Medis Orang yang Tampak Sehat Bisa Kena Jantung dan Stroke,1,0,1,False,True,Incorrect -> Correct,Correct
+Base,Sport,Health,Kata Bos BPJS Kesehatan soal Pasien Jantung Dipasang Ring Padahal Belum Butuh,1,0,1,False,True,Incorrect -> Correct,Correct
+Base,Sport,Technology,"16 Gadget Tak Akan Lagi Dapat Update Software, Ada iPad hingga Watch",1,0,1,False,True,Incorrect -> Correct,Correct
+Base,Sport,Technology,Robot China 'Tampar' Elon Musk? Kemampuan Bela Diri Bikin Terkesima,1,0,1,False,True,Incorrect -> Correct,Correct
+Base,Sport,Technology,Kuota Internet Sering Cepat Habis? Cek Aplikasi di HP yang Paling Boros,1,0,1,False,True,Incorrect -> Correct,Correct
+Base,Technology,Education,"Jadwal SNBP 2026 dan Syarat Daftar, Siswa Kelas 12 Wajib Tahu",0,1,0,False,True,Incorrect -> Correct,Correct
+Base,Technology,Education,"10 Jurusan Kuliah Berprospek Gaji Tinggi, Nomor 1 Keperawatan",0,1,0,False,True,Incorrect -> Correct,Correct
+Base,Technology,Health,"Iuran BPJS Kesehatan Dipastikan Tidak Naik Tahun Ini, Pemerintah dan DPR Buka Suara",0,1,0,False,True,Incorrect -> Correct,Correct
+Base,Technology,Health,"Tanda-tanda Tubuh Kekurangan Vitamin C, Termasuk Gampang 'Cranky'",0,1,0,False,True,Incorrect -> Correct,Correct
+Base,Technology,Health,"10 Obat Ilegal di Marketplace, Termasuk Inhaler Thailand dan Patch Jepang yang Banyak Dipakai",0,1,0,False,True,Incorrect -> Correct,Correct
+Base,Technology,Politics,"Kaesang Bidik Dapil Jateng V pada 2029, Ini 8 Anggota DPR Terpilih pada Pemilu 2024",1,0,1,False,True,Incorrect -> Correct,Correct
+Base,Technology,Sport,Fakta Unik Stadion Azteca: Lokasi 'Penahbisan' 2 GOAT Sepakbola,0,1,0,False,True,Incorrect -> Correct,Correct
+Large,Education,Health,"Bahaya Obat Tramadol, Efeknya Dinilai Lebih Besar dari Manfaat",1,0,1,False,True,Incorrect -> Correct,Correct
+Large,Education,Health,"Bukan Terjadi Mendadak, Studi Ungkap Pola Kesehatan di Balik Serangan Jantung dan Stroke",1,0,1,False,True,Incorrect -> Correct,Correct
+Large,Education,Health,"Kasus Tak Biasa, Bocah Umur 10 Tahun Kena Stroke padahal Terlihat Sehat",0,1,0,False,True,Incorrect -> Correct,Correct
+Large,Education,Health,"Tanda-tanda Tubuh Kekurangan Vitamin C, Termasuk Gampang 'Cranky'",0,1,0,False,True,Incorrect -> Correct,Correct
+Large,Education,Health,Alasan Medis Orang yang Tampak Sehat Bisa Kena Jantung dan Stroke,1,0,1,False,True,Incorrect -> Correct,Correct
+Large,Education,Health,"Ada Potensi Kenaikan Harga 10-20 Persen, Pengamat Sebut Obat-obat Ini Paling Terimbas",1,0,1,False,True,Incorrect -> Correct,Correct
+Large,Education,Health,Pakar Umur Panjang Sarankan Jenis Jalan Kaki yang Tepat buat Kesehatan,1,0,1,False,True,Incorrect -> Correct,Correct
+Large,Education,Politics,"Kaesang Bidik Dapil Jateng V pada 2029, Ini 8 Anggota DPR Terpilih pada Pemilu 2024",1,0,1,False,True,Incorrect -> Correct,Correct
+Large,Education,Politics,Alasan PDI-P Surati BGN: Untuk Tegakkan Disiplin Partai,0,1,0,False,True,Incorrect -> Correct,Correct
+Large,Education,Sport,Semenyo Bicara soal Iman dan Sepakbola,0,1,0,False,True,Incorrect -> Correct,Correct
+Large,Education,Sport,"Arema FC di Puncak Super League, Rahasia di Balik 3 Gol Bola Mati",1,0,1,False,True,Incorrect -> Correct,Correct
+Large,Education,Sport,Amri/Nita Bersyukur walau Gagal Dapat Emas Asian Games 2026,0,1,0,False,True,Incorrect -> Correct,Correct
+Large,Education,Technology,15 Cara Mempercepat WiFi di HP dengan Mudah dan Praktis,0,1,0,False,True,Incorrect -> Correct,Correct
+Large,Education,Technology,Robot China 'Tampar' Elon Musk? Kemampuan Bela Diri Bikin Terkesima,1,0,1,False,True,Incorrect -> Correct,Correct
+Large,Health,Education,"Jadwal SNBP 2026 dan Syarat Daftar, Siswa Kelas 12 Wajib Tahu",0,1,0,False,True,Incorrect -> Correct,Correct
+Large,Health,Education,Hari Ini! Batas Pendaftaran Penghargaan Penggerak Literasi-Pendidikan Daerah,0,1,0,False,True,Incorrect -> Correct,Correct
+Large,Health,Politics,"Kaesang Bidik Dapil Jateng V pada 2029, Ini 8 Anggota DPR Terpilih pada Pemilu 2024",1,0,1,False,True,Incorrect -> Correct,Correct
+Large,Health,Politics,Alasan PDI-P Surati BGN: Untuk Tegakkan Disiplin Partai,0,1,0,False,True,Incorrect -> Correct,Correct
+Large,Health,Sport,Semenyo Bicara soal Iman dan Sepakbola,0,1,0,False,True,Incorrect -> Correct,Correct
+Large,Health,Sport,"Arema FC di Puncak Super League, Rahasia di Balik 3 Gol Bola Mati",1,0,1,False,True,Incorrect -> Correct,Correct
+Large,Health,Sport,Komentar Hansi Flick Usai Skor Barcelona Vs Rayo Vallecano 5-2,1,0,1,False,True,Incorrect -> Correct,Correct
+Large,Health,Sport,"Serunya Argentina Vs Mesir, Alasan Keane Cintai Sepakbola",1,0,1,False,True,Incorrect -> Correct,Correct
+Large,Health,Sport,Daftar 8 Tim Negara Lolos Perempat Final Asian Games: Ada 2 dari ASEAN,1,0,1,False,True,Incorrect -> Correct,Correct
+Large,Health,Sport,Amri/Nita Bersyukur walau Gagal Dapat Emas Asian Games 2026,0,1,0,False,True,Incorrect -> Correct,Correct
+Large,Health,Technology,Robot China 'Tampar' Elon Musk? Kemampuan Bela Diri Bikin Terkesima,1,0,1,False,True,Incorrect -> Correct,Correct
+Large,Politics,Education,"Jadwal SNBP 2026 dan Syarat Daftar, Siswa Kelas 12 Wajib Tahu",0,1,0,False,True,Incorrect -> Correct,Correct
+Large,Politics,Education,Hari Ini! Batas Pendaftaran Penghargaan Penggerak Literasi-Pendidikan Daerah,0,1,0,False,True,Incorrect -> Correct,Correct
+Large,Politics,Education,"10 Jurusan Kuliah Berprospek Gaji Tinggi, Nomor 1 Keperawatan",0,1,0,False,True,Incorrect -> Correct,Correct
+Large,Politics,Education,"Dosen di Kampus Top Ini Punya Harta Capai Rp 188 Triliun, Gaya Tetap Sederhana",0,1,0,False,True,Incorrect -> Correct,Correct
+Large,Politics,Education,"SKK Migas Buka Rekrutmen Pegawai, Pendidikan Minimal S1-Cek Formasinya di Sini!",0,1,0,False,True,Incorrect -> Correct,Correct
+Large,Politics,Health,"Kasus Tak Biasa, Bocah Umur 10 Tahun Kena Stroke padahal Terlihat Sehat",0,1,0,False,True,Incorrect -> Correct,Correct
+Large,Politics,Health,"6 Manfaat Donor Darah bagi Kesehatan, Bisa Bantu Kurangi Stres",0,1,0,False,True,Incorrect -> Correct,Correct
+Large,Politics,Health,"9 Manfaat Nanas untuk Kesehatan, Kurangi Risiko Kanker dan Serangan Jantung",0,1,0,False,True,Incorrect -> Correct,Correct
+Large,Politics,Health,"Iuran BPJS Kesehatan Dipastikan Tidak Naik Tahun Ini, Pemerintah dan DPR Buka Suara",0,1,0,False,True,Incorrect -> Correct,Correct
+Large,Politics,Health,"Cara agar Otak Menua dengan Sehat Menurut Ahli Neurologi, Bukan Diet",0,1,0,False,True,Incorrect -> Correct,Correct
+Large,Politics,Health,"Tanda-tanda Tubuh Kekurangan Vitamin C, Termasuk Gampang 'Cranky'",0,1,0,False,True,Incorrect -> Correct,Correct
+Large,Politics,Health,"10 Obat Ilegal di Marketplace, Termasuk Inhaler Thailand dan Patch Jepang yang Banyak Dipakai",0,1,0,False,True,Incorrect -> Correct,Correct
+Large,Politics,Sport,Semenyo Bicara soal Iman dan Sepakbola,0,1,0,False,True,Incorrect -> Correct,Correct
+Large,Politics,Sport,"Arema FC di Puncak Super League, Rahasia di Balik 3 Gol Bola Mati",1,0,1,False,True,Incorrect -> Correct,Correct
+Large,Politics,Sport,Komentar Hansi Flick Usai Skor Barcelona Vs Rayo Vallecano 5-2,1,0,1,False,True,Incorrect -> Correct,Correct
+Large,Politics,Sport,Amri/Nita Bersyukur walau Gagal Dapat Emas Asian Games 2026,0,1,0,False,True,Incorrect -> Correct,Correct
+Large,Politics,Technology,15 Cara Mempercepat WiFi di HP dengan Mudah dan Praktis,0,1,0,False,True,Incorrect -> Correct,Correct
+Large,Politics,Technology,"Ini Dia Lume, Robot Lampu yang Bisa Lipat Pakaian dan Rapikan Kasur",0,1,0,False,True,Incorrect -> Correct,Correct
+Large,Sport,Education,"Jadwal SNBP 2026 dan Syarat Daftar, Siswa Kelas 12 Wajib Tahu",0,1,0,False,True,Incorrect -> Correct,Correct
+Large,Sport,Education,Jawaban Mendikdasmen Saat Ditanya soal Anggaran Pendidikan Gratis TK-SMA Negeri,1,0,1,False,True,Incorrect -> Correct,Correct
+Large,Sport,Education,"10 Jurusan Kuliah Berprospek Gaji Tinggi, Nomor 1 Keperawatan",0,1,0,False,True,Incorrect -> Correct,Correct
+Large,Sport,Health,Siasat BPOM Biar Harga Obat Lebih Terjangkau,1,0,1,False,True,Incorrect -> Correct,Correct
+Large,Sport,Health,"Kasus Tak Biasa, Bocah Umur 10 Tahun Kena Stroke padahal Terlihat Sehat",0,1,0,False,True,Incorrect -> Correct,Correct
+Large,Sport,Health,"Tanda-tanda Tubuh Kekurangan Vitamin C, Termasuk Gampang 'Cranky'",0,1,0,False,True,Incorrect -> Correct,Correct
+Large,Sport,Health,Alasan Medis Orang yang Tampak Sehat Bisa Kena Jantung dan Stroke,1,0,1,False,True,Incorrect -> Correct,Correct
+Large,Sport,Health,"Ada Potensi Kenaikan Harga 10-20 Persen, Pengamat Sebut Obat-obat Ini Paling Terimbas",1,0,1,False,True,Incorrect -> Correct,Correct
+Large,Sport,Health,Kata Bos BPJS Kesehatan soal Pasien Jantung Dipasang Ring Padahal Belum Butuh,1,0,1,False,True,Incorrect -> Correct,Correct
+Large,Sport,Politics,"Kaesang Bidik Dapil Jateng V pada 2029, Ini 8 Anggota DPR Terpilih pada Pemilu 2024",1,0,1,False,True,Incorrect -> Correct,Correct
+Large,Technology,Education,"Jadwal SNBP 2026 dan Syarat Daftar, Siswa Kelas 12 Wajib Tahu",0,1,0,False,True,Incorrect -> Correct,Correct
+Large,Technology,Education,Hari Ini! Batas Pendaftaran Penghargaan Penggerak Literasi-Pendidikan Daerah,0,1,0,False,True,Incorrect -> Correct,Correct
+Large,Technology,Health,"Kasus Tak Biasa, Bocah Umur 10 Tahun Kena Stroke padahal Terlihat Sehat",0,1,0,False,True,Incorrect -> Correct,Correct
+Large,Technology,Health,"Iuran BPJS Kesehatan Dipastikan Tidak Naik Tahun Ini, Pemerintah dan DPR Buka Suara",0,1,0,False,True,Incorrect -> Correct,Correct
+Large,Technology,Health,"Cara agar Otak Menua dengan Sehat Menurut Ahli Neurologi, Bukan Diet",0,1,0,False,True,Incorrect -> Correct,Correct
+Large,Technology,Health,"Tanda-tanda Tubuh Kekurangan Vitamin C, Termasuk Gampang 'Cranky'",0,1,0,False,True,Incorrect -> Correct,Correct
+Large,Technology,Health,"Ada Potensi Kenaikan Harga 10-20 Persen, Pengamat Sebut Obat-obat Ini Paling Terimbas",1,0,1,False,True,Incorrect -> Correct,Correct
+Large,Technology,Politics,"Kaesang Bidik Dapil Jateng V pada 2029, Ini 8 Anggota DPR Terpilih pada Pemilu 2024",1,0,1,False,True,Incorrect -> Correct,Correct
+Large,Technology,Politics,Alasan PDI-P Surati BGN: Untuk Tegakkan Disiplin Partai,0,1,0,False,True,Incorrect -> Correct,Correct
+Large,Technology,Sport,Semenyo Bicara soal Iman dan Sepakbola,0,1,0,False,True,Incorrect -> Correct,Correct
+Large,Technology,Sport,Amri/Nita Bersyukur walau Gagal Dapat Emas Asian Games 2026,0,1,0,False,True,Incorrect -> Correct,Correct

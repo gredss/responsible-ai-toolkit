@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-02T17:11:37.202162",
+  "models_evaluated": [
+    "large"
+  ],
+  "model_summaries": {
+    "large": {
+      "avg_in_domain_f1": 0.9109083560811799,
+      "avg_cross_domain_f1": 0.8595841253541092,
+      "in_domain_f1_scores": [
+        0.9334680400177419,
+        0.8778280542986425,
+        0.942740806718412,
+        0.881827731092437,
+        0.9186771482786663
+      ],
+      "n_in_domain_test": 750,
+      "matched_f1_clean": 0.9326343794278655,
+      "matched_f1_low": 0.9299963791817797,
+      "matched_drop_low": 0.0026380002460858476,
+      "matched_f1_medium": 0.9223256055555226,
+      "matched_drop_medium": 0.010308773872342969,
+      "matched_f1_high": 0.9188757974394601,
+      "matched_drop_high": 0.013758581988405405,
+      "n_matched_headlines": 361,
+      "avg_perturbation_f1": 0.9237325940589208
+    }
+  },
+  "statistical_analysis": {
+    "status": "skipped",
+    "reason": "skip_statistics_flag"
+  }
+}
