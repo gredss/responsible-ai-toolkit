@@ -81,6 +81,40 @@ CUSTOM_CSS = """
 .st-good { color: #09ab3b; }
 .st-bad { color: #ff4b4b; }
 
+/* ── Tab navigation bar (st.tabs) ─────────────────────────────────────────── */
+div[data-testid="stTabs"] [role="tablist"] {
+    gap: 1.5rem !important;
+}
+
+div[data-testid="stTabs"] button[role="tab"] {
+    padding-bottom: 0.65rem !important;
+    background-color: transparent !important;
+}
+
+/* Tab tidak aktif: agak samar */
+div[data-testid="stTabs"] button[role="tab"][aria-selected="false"],
+div[data-testid="stTabs"] button[role="tab"][aria-selected="false"] * {
+    color: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Hover pada tab tidak aktif: putih terang (bukan merah) */
+div[data-testid="stTabs"] button[role="tab"][aria-selected="false"]:hover,
+div[data-testid="stTabs"] button[role="tab"][aria-selected="false"]:hover * {
+    color: #ffffff !important;
+}
+
+/* Tab aktif: merah cerah, sedikit bold */
+div[data-testid="stTabs"] button[role="tab"][aria-selected="true"],
+div[data-testid="stTabs"] button[role="tab"][aria-selected="true"] * {
+    color: #ff4b4b !important;
+    font-weight: 600 !important;
+}
+
+/* Garis bawah tab aktif */
+div[data-testid="stTabs"] [data-baseweb="tab-highlight"] {
+    background-color: #ff4b4b !important;
+    height: 3px !important;
+}
 
 /* Hide Streamlit st.info blue box */
 div[data-testid="stInfo"] {
