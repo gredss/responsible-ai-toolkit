@@ -81,43 +81,56 @@ CUSTOM_CSS = """
 .st-good { color: #09ab3b; }
 .st-bad { color: #ff4b4b; }
 
-/* Custom radio navigation bar: no radio circle, bigger font, noticeable underline on active tab */
+/* ── Tab navigation bar ───────────────────────────────────────────────────── */
 div[data-testid="stRadio"] > div[role="radiogroup"] {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    border-bottom: 2px solid color-mix(in srgb, currentColor 12%, transparent);
-    padding-bottom: 0;
-    margin-bottom: 1.5rem;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 0 !important;
+    border-bottom: 2px solid rgba(128,128,128,0.25) !important;
+    padding-bottom: 0 !important;
+    margin-bottom: 1.5rem !important;
+    background: transparent !important;
 }
+
+/* Every label: reset Streamlit defaults, plain tab look */
 div[data-testid="stRadio"] > div[role="radiogroup"] > label {
-    display: flex;
-    align-items: center;
-    background-color: transparent;
-    padding: 0.6rem 1.1rem;
-    border-radius: 0.25rem 0.25rem 0 0;
-    cursor: pointer;
-    font-size: 1.12rem !important;
-    font-weight: 500;
-    color: color-mix(in srgb, currentColor 60%, transparent);
-    border-bottom: 3px solid transparent;
-    margin-bottom: -2px;
-    transition: color 0.15s ease, border-bottom-color 0.15s ease;
+    display: flex !important;
+    align-items: center !important;
+    background-color: transparent !important;
+    padding: 0.55rem 1.15rem !important;
+    border-radius: 0 !important;
+    cursor: pointer !important;
+    font-size: 1.08rem !important;
+    font-weight: 500 !important;
+    color: rgba(180,180,180,0.9) !important;
+    border-bottom: 3px solid transparent !important;
+    margin-bottom: -2px !important;
+    transition: color 0.15s, border-bottom-color 0.15s !important;
+    gap: 0 !important;
 }
-/* Hide the default radio circle indicator */
-div[data-testid="stRadio"] > div[role="radiogroup"] > label > div:first-child {
+
+/* Hide every child inside the label except the text span (removes the radio circle) */
+div[data-testid="stRadio"] > div[role="radiogroup"] > label > * {
     display: none !important;
 }
-/* Active tab: contrasting colour + underline */
+div[data-testid="stRadio"] > div[role="radiogroup"] > label > div:last-child {
+    display: flex !important;
+}
+div[data-testid="stRadio"] > div[role="radiogroup"] > label > div:last-child > * {
+    display: inline !important;
+}
+
+/* Active tab: red text + red underline, bold */
 div[data-testid="stRadio"] > div[role="radiogroup"] > label:has(input:checked) {
     color: #e11d48 !important;
     font-weight: 700 !important;
     border-bottom: 3px solid #e11d48 !important;
 }
-/* Hover on inactive tab: darken to near-black */
+
+/* Hover on inactive tab → near-black */
 div[data-testid="stRadio"] > div[role="radiogroup"] > label:not(:has(input:checked)):hover {
     color: #111111 !important;
-    border-bottom-color: color-mix(in srgb, #111111 30%, transparent) !important;
+    border-bottom-color: rgba(17,17,17,0.35) !important;
 }
 
 /* Hide Streamlit st.info blue box */
