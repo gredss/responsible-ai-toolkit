@@ -121,7 +121,7 @@ div[data-testid="stHorizontalBlock"] button[kind="primary"] {
 
 /* Hover inactive tab */
 div[data-testid="stHorizontalBlock"] button[kind="secondary"]:hover {
-    color: #111111 !important;
+    color: #FFFFFF !important;
     border-bottom-color: rgba(17,17,17,0.3) !important;
 }
 
