@@ -111,29 +111,26 @@ class DataConfig:
 
 @dataclass
 class PerturbationConfig:
-    """Configuration for text perturbations."""
-    
+    """Configuration for text perturbations.
+
+    All three levels use the same mechanism: semantic synonym substitution via
+    the Indonesian thesaurus (victoriasovereigne/tesaurus) filtered by
+    IndoBERT contextual cosine similarity in [0.80, 0.95].
+    The intensity values below are the target word-replacement ratios.
+    """
+
     # Perturbation levels
     LEVELS: List[str] = field(default_factory=lambda: ['low', 'medium', 'high'])
-    
-    # Low-level perturbation (character-level typos)
-    LOW_INTENSITY_MIN: float = 0.05
-    LOW_INTENSITY_MAX: float = 0.10
-    LOW_PERTURBATION_TYPES: List[str] = field(default_factory=lambda: [
-        'substitute', 'delete', 'insert', 'swap'
-    ])
-    
-    # Medium-level perturbation (informal language)
-    MEDIUM_INTENSITY_MIN: float = 0.15
-    MEDIUM_INTENSITY_MAX: float = 0.25
-    MEDIUM_SLANG_PROBABILITY: float = 0.3
-    MEDIUM_ABBREVIATION_PROBABILITY: float = 0.5
-    
-    # High-level perturbation (synonym replacement)
-    HIGH_INTENSITY_MIN: float = 0.40
-    HIGH_INTENSITY_MAX: float = 0.60
-    HIGH_STRUCTURE_MODIFICATION_PROBABILITY: float = 0.3
-    
+
+    # Word-replacement ratios per level (matches perturbation_engine.PERTURBATION_INTENSITIES)
+    LOW_INTENSITY: float = 0.10     # 10 % of words replaced
+    MEDIUM_INTENSITY: float = 0.20  # 20 % of words replaced
+    HIGH_INTENSITY: float = 0.30    # 30 % of words replaced
+
+    # Cosine-similarity window for candidate synonyms (matches perturbation_engine.SIM_MIN/MAX)
+    SIM_MIN: float = 0.80
+    SIM_MAX: float = 0.95
+
     # Perturbation reproducibility
     APPLY_SEED: bool = True
 

@@ -81,40 +81,48 @@ CUSTOM_CSS = """
 .st-good { color: #09ab3b; }
 .st-bad { color: #ff4b4b; }
 
-/* Custom radio navigation bar: no radio circle, bigger font, noticeble underline on active tab */
+/* Custom radio navigation bar: no radio circle, bigger font, noticeable underline on active tab */
 div[data-testid="stRadio"] > div[role="radiogroup"] {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
+    gap: 0.5rem;
     border-bottom: 2px solid color-mix(in srgb, currentColor 12%, transparent);
-    padding-bottom: 0.4rem;
+    padding-bottom: 0;
     margin-bottom: 1.5rem;
 }
 div[data-testid="stRadio"] > div[role="radiogroup"] > label {
     display: flex;
     align-items: center;
     background-color: transparent;
-    padding: 0.5rem 0.9rem;
-    border-radius: 0.25rem;
+    padding: 0.6rem 1.1rem;
+    border-radius: 0.25rem 0.25rem 0 0;
     cursor: pointer;
-    font-size: 1.08rem !important;
+    font-size: 1.12rem !important;
     font-weight: 500;
-    transition: color 0.15s ease, border-bottom 0.15s ease;
-    margin: 0;
+    color: color-mix(in srgb, currentColor 60%, transparent);
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: color 0.15s ease, border-bottom-color 0.15s ease;
 }
 /* Hide the default radio circle indicator */
 div[data-testid="stRadio"] > div[role="radiogroup"] > label > div:first-child {
     display: none !important;
 }
-/* Style active vs inactive tab */
+/* Active tab: contrasting colour + underline */
 div[data-testid="stRadio"] > div[role="radiogroup"] > label:has(input:checked) {
-    color: #e11d48 !important; /* Rose / primary accent */
+    color: #e11d48 !important;
     font-weight: 700 !important;
     border-bottom: 3px solid #e11d48 !important;
-    margin-bottom: -0.4rem;
 }
-div[data-testid="stRadio"] > div[role="radiogroup"] > label:hover {
-    color: #e11d48;
+/* Hover on inactive tab: darken to near-black */
+div[data-testid="stRadio"] > div[role="radiogroup"] > label:not(:has(input:checked)):hover {
+    color: #111111 !important;
+    border-bottom-color: color-mix(in srgb, #111111 30%, transparent) !important;
+}
+
+/* Hide Streamlit st.info blue box */
+div[data-testid="stInfo"] {
+    display: none !important;
 }
 
 div[data-testid="stMetric"], div[data-testid="stExpander"] {
@@ -701,26 +709,28 @@ def render_bayesian(statistics: Optional[Dict[str, Any]]):
             formatted_c[col] = formatted_c[col].apply(lambda v: f"{v:+.4f}" if pd.notnull(v) else "—")
         formatted_c["P(>0)"] = formatted_c["P(>0)"].apply(lambda v: f"{v:.3f}" if pd.notnull(v) else "—")
         
-        headers = [f"<th style='padding: 0.6rem 0.75rem; text-align: left; background-color: color-mix(in srgb, currentColor 8%, transparent); border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent);'>{col}</th>" for col in formatted_c.columns]
+        headers = [f"<th style='padding: 0.6rem 0.75rem; text-align: left; background-color: color-mix(in srgb, currentColor 8%, transparent); border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent); white-space: nowrap;'>{col}</th>" for col in formatted_c.columns]
         rows_html = []
         for _, row in formatted_c.iterrows():
             cells = []
             for col in formatted_c.columns:
                 val = row[col]
                 if col == "nilai positif berarti":
-                    cells.append(f"<td style='padding: 0.55rem 0.75rem; vertical-align: top; white-space: normal; word-break: break-word; min-width: 280px; line-height: 1.45;'>{val}</td>")
+                    cells.append(f"<td style='padding: 0.55rem 0.75rem; vertical-align: top; white-space: normal; word-break: break-word; min-width: 220px; max-width: 380px; line-height: 1.45;'>{val}</td>")
                 elif col in ("mean", "95% CI bawah", "95% CI atas", "P(>0)"):
                     cells.append(f"<td style='padding: 0.55rem 0.75rem; vertical-align: top; font-family: monospace; white-space: nowrap;'>{val}</td>")
                 elif col == "efek jelas":
                     color_style = "color: #059669; font-weight: 600;" if val == "ya" else "opacity: 0.7;"
                     cells.append(f"<td style='padding: 0.55rem 0.75rem; vertical-align: top; white-space: nowrap; {color_style}'>{val}</td>")
+                elif col == "perbandingan":
+                    cells.append(f"<td style='padding: 0.55rem 0.75rem; vertical-align: top; font-weight: 500; white-space: normal; word-break: break-word; min-width: 160px; max-width: 260px;'>{val}</td>")
                 else:
-                    cells.append(f"<td style='padding: 0.55rem 0.75rem; vertical-align: top; font-weight: 500; min-width: 140px;'>{val}</td>")
+                    cells.append(f"<td style='padding: 0.55rem 0.75rem; vertical-align: top; font-weight: 500; min-width: 120px;'>{val}</td>")
             rows_html.append(f"<tr style='border-bottom: 1px solid color-mix(in srgb, currentColor 10%, transparent);'>{''.join(cells)}</tr>")
         
         table_html = f"""
         <div class="st-box" style="padding: 0; overflow-x: auto; margin-bottom: 1.25rem;">
-          <table style="width: 100%; border-collapse: collapse; font-size: 0.92rem;">
+          <table style="min-width: 700px; width: 100%; border-collapse: collapse; font-size: 0.92rem; table-layout: auto;">
             <thead>
               <tr>{''.join(headers)}</tr>
             </thead>
