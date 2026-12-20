@@ -81,15 +81,29 @@ CUSTOM_CSS = """
 .st-good { color: #09ab3b; }
 .st-bad { color: #ff4b4b; }
 
-/* ── Tab navigation bar ───────────────────────────────────────────────────── */
-div[data-testid="stRadio"] > div[role="radiogroup"] {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    gap: 0 !important;
-    border-bottom: 2px solid rgba(128,128,128,0.25) !important;
-    padding-bottom: 0 !important;
-    margin-bottom: 1.5rem !important;
-    background: transparent !important;
+/* ── Tab navigation bar (st.tabs) ─────────────────────────────────────────── */
+button[data-baseweb="tab"] {
+    color: rgba(200, 200, 200, 0.85) !important;
+    font-weight: 400 !important;
+    background-color: transparent !important;
+}
+
+/* Hover pada tab tidak aktif -> putih */
+button[data-baseweb="tab"]:not([aria-selected="true"]):hover,
+button[data-baseweb="tab"]:not([aria-selected="true"]):hover p {
+    color: #ffffff !important;
+}
+
+/* Tab aktif -> merah, sedikit bold */
+button[data-baseweb="tab"][aria-selected="true"],
+button[data-baseweb="tab"][aria-selected="true"] p {
+    color: #ff4b4b !important;
+    font-weight: 600 !important;
+}
+
+/* Garis bawah tab aktif -> merah */
+div[data-baseweb="tab-highlight"] {
+    background-color: #ff4b4b !important;
 }
 
 /* Every label: reset Streamlit defaults, plain tab look */
@@ -957,7 +971,7 @@ def main():
         unsafe_allow_html=True,
     )
 
-    # 6 TABS (Tab 6 digabung ke Tab 5)
+    # 6 TABS
     tab_titles = [
         "Mulai di sini",
         "1. Akurasi keseluruhan",
@@ -967,29 +981,19 @@ def main():
         "5. Coba judul sendiri",
     ]
 
-    active_idx = st.session_state.get("active_tab_index", 0)
-    # Gunakan radio baris horizontal atau st.tabs
-    # Menjaga kompatibilitas tabs dengan default selector
-    selected_tab = st.radio(
-        "Navigasi Tab:",
-        tab_titles,
-        index=active_idx if 0 <= active_idx < len(tab_titles) else 0,
-        horizontal=True,
-        key="main_tab_selector",
-        label_visibility="collapsed",
-    )
+    tab0, tab1, tab2, tab3, tab4, tab5 = st.tabs(tab_titles)
 
-    if selected_tab == tab_titles[0]:
+    with tab0:
         render_start(all_results, statistics, model)
-    elif selected_tab == tab_titles[1]:
+    with tab1:
         render_overview(all_results)
-    elif selected_tab == tab_titles[2]:
+    with tab2:
         render_domain_shift(all_results, model)
-    elif selected_tab == tab_titles[3]:
+    with tab3:
         render_perturbation(all_results, model)
-    elif selected_tab == tab_titles[4]:
+    with tab4:
         render_bayesian(statistics)
-    elif selected_tab == tab_titles[5]:
+    with tab5:
         render_live_prediction(model)
 
 
