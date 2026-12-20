@@ -82,69 +82,36 @@ CUSTOM_CSS = """
 .st-bad { color: #ff4b4b; }
 
 /* ── Tab navigation bar (st.tabs) ─────────────────────────────────────────── */
+div[data-baseweb="tab-list"] {
+    gap: 1.5rem !important;
+}
+
 button[data-baseweb="tab"] {
-    color: rgba(200, 200, 200, 0.85) !important;
-    font-weight: 400 !important;
+    padding-bottom: 0.65rem !important;
     background-color: transparent !important;
 }
 
-/* Hover pada tab tidak aktif -> putih */
-button[data-baseweb="tab"]:not([aria-selected="true"]):hover,
+button[data-baseweb="tab"] p {
+    font-size: 1.05rem !important;
+    font-weight: 400 !important;
+    color: rgba(255, 255, 255, 0.72) !important;
+}
+
+/* Hover pada tab tidak aktif -> putih terang */
 button[data-baseweb="tab"]:not([aria-selected="true"]):hover p {
     color: #ffffff !important;
 }
 
-/* Tab aktif -> merah, sedikit bold */
-button[data-baseweb="tab"][aria-selected="true"],
+/* Tab aktif -> merah cerah, sedikit bold */
 button[data-baseweb="tab"][aria-selected="true"] p {
     color: #ff4b4b !important;
     font-weight: 600 !important;
 }
 
-/* Garis bawah tab aktif -> merah */
+/* Garis bawah tab aktif -> merah cerah & lebih tebal */
 div[data-baseweb="tab-highlight"] {
     background-color: #ff4b4b !important;
-}
-
-/* Every label: reset Streamlit defaults, plain tab look */
-div[data-testid="stRadio"] > div[role="radiogroup"] > label {
-    display: flex !important;
-    align-items: center !important;
-    background-color: transparent !important;
-    padding: 0.55rem 1.15rem !important;
-    border-radius: 0 !important;
-    cursor: pointer !important;
-    font-size: 1.08rem !important;
-    font-weight: 500 !important;
-    color: rgba(180,180,180,0.9) !important;
-    border-bottom: 3px solid transparent !important;
-    margin-bottom: -2px !important;
-    transition: color 0.15s, border-bottom-color 0.15s !important;
-    gap: 0 !important;
-}
-
-/* Hide every child inside the label except the text span (removes the radio circle) */
-div[data-testid="stRadio"] > div[role="radiogroup"] > label > * {
-    display: none !important;
-}
-div[data-testid="stRadio"] > div[role="radiogroup"] > label > div:last-child {
-    display: flex !important;
-}
-div[data-testid="stRadio"] > div[role="radiogroup"] > label > div:last-child > * {
-    display: inline !important;
-}
-
-/* Active tab: red text + red underline, bold */
-div[data-testid="stRadio"] > div[role="radiogroup"] > label:has(input:checked) {
-    color: #e11d48 !important;
-    font-weight: 700 !important;
-    border-bottom: 3px solid #e11d48 !important;
-}
-
-/* Hover on inactive tab → near-black */
-div[data-testid="stRadio"] > div[role="radiogroup"] > label:not(:has(input:checked)):hover {
-    color: #111111 !important;
-    border-bottom-color: rgba(17,17,17,0.35) !important;
+    height: 3px !important;
 }
 
 /* Hide Streamlit st.info blue box */
