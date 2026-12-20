@@ -81,37 +81,39 @@ CUSTOM_CSS = """
 .st-good { color: #09ab3b; }
 .st-bad { color: #ff4b4b; }
 
-/* ── Tab navigation bar (st.tabs) ─────────────────────────────────────────── */
+/* ── Tab navigation bar (st.tabs - React Aria) ────────────────────────────── */
 div[data-testid="stTabs"] [role="tablist"] {
     gap: 1.5rem !important;
 }
 
-div[data-testid="stTabs"] button[role="tab"] {
+div[data-testid="stTab"] {
     padding-bottom: 0.65rem !important;
     background-color: transparent !important;
 }
 
-/* Tab tidak aktif: agak samar */
-div[data-testid="stTabs"] button[role="tab"][aria-selected="false"],
-div[data-testid="stTabs"] button[role="tab"][aria-selected="false"] * {
-    color: rgba(255, 255, 255, 0.5) !important;
+div[data-testid="stTab"] [data-testid="stMarkdownContainer"] p {
+    font-size: 1.05rem !important;
+    font-weight: 400 !important;
+    color: rgba(255, 255, 255, 0.5) !important; /* samar saat tidak aktif */
 }
 
-/* Hover pada tab tidak aktif: putih terang (bukan merah) */
-div[data-testid="stTabs"] button[role="tab"][aria-selected="false"]:hover,
-div[data-testid="stTabs"] button[role="tab"][aria-selected="false"]:hover * {
+/* Hover pada tab tidak aktif -> putih terang (bukan merah) */
+div[data-testid="stTab"][aria-selected="false"]:hover,
+div[data-testid="stTab"][aria-selected="false"]:hover [data-testid="stMarkdownContainer"] p,
+div[data-testid="stTab"][aria-selected="false"][data-hovered="true"],
+div[data-testid="stTab"][aria-selected="false"][data-hovered="true"] [data-testid="stMarkdownContainer"] p {
     color: #ffffff !important;
 }
 
-/* Tab aktif: merah cerah, sedikit bold */
-div[data-testid="stTabs"] button[role="tab"][aria-selected="true"],
-div[data-testid="stTabs"] button[role="tab"][aria-selected="true"] * {
+/* Tab aktif -> merah cerah & sedikit bold */
+div[data-testid="stTab"][aria-selected="true"],
+div[data-testid="stTab"][aria-selected="true"] [data-testid="stMarkdownContainer"] p {
     color: #ff4b4b !important;
     font-weight: 600 !important;
 }
 
 /* Garis bawah tab aktif */
-div[data-testid="stTabs"] [data-baseweb="tab-highlight"] {
+div[data-testid="stTab"] .react-aria-SelectionIndicator {
     background-color: #ff4b4b !important;
     height: 3px !important;
 }
