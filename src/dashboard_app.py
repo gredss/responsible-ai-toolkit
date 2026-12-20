@@ -969,36 +969,29 @@ def main():
         "5. Coba judul sendiri",
     ]
 
-    if "active_tab_index" not in st.session_state:
-        st.session_state.active_tab_index = 0
+    active_idx = st.session_state.get("active_tab_index", 0)
+    # Gunakan radio baris horizontal atau st.tabs
+    # Menjaga kompatibilitas tabs dengan default selector
+    selected_tab = st.radio(
+        "Navigasi Tab:",
+        tab_titles,
+        index=active_idx if 0 <= active_idx < len(tab_titles) else 0,
+        horizontal=True,
+        key="main_tab_selector",
+        label_visibility="collapsed",
+    )
 
-    # Render tab bar as a row of st.button — CSS strips all button styling
-    # and applies the .tab-nav look via the data-tab-btn attribute injected below.
-    cols = st.columns(len(tab_titles))
-    for i, (col, title) in enumerate(zip(cols, tab_titles)):
-        with col:
-            if st.button(
-                title,
-                key=f"tab_btn_{i}",
-                use_container_width=True,
-                type="primary" if i == st.session_state.active_tab_index else "secondary",
-            ):
-                st.session_state.active_tab_index = i
-                st.rerun()
-
-    active_tab = tab_titles[st.session_state.active_tab_index]
-
-    if active_tab == tab_titles[0]:
+    if selected_tab == tab_titles[0]:
         render_start(all_results, statistics, model)
-    elif active_tab == tab_titles[1]:
+    elif selected_tab == tab_titles[1]:
         render_overview(all_results)
-    elif active_tab == tab_titles[2]:
+    elif selected_tab == tab_titles[2]:
         render_domain_shift(all_results, model)
-    elif active_tab == tab_titles[3]:
+    elif selected_tab == tab_titles[3]:
         render_perturbation(all_results, model)
-    elif active_tab == tab_titles[4]:
+    elif selected_tab == tab_titles[4]:
         render_bayesian(statistics)
-    elif active_tab == tab_titles[5]:
+    elif selected_tab == tab_titles[5]:
         render_live_prediction(model)
 
 
