@@ -11,14 +11,12 @@ import nest_asyncio
 nest_asyncio.apply()
 
 import os
-import re
-import time
+import re 
 import random
 import asyncio
 import urllib.parse
 from datetime import date, timedelta
-import pandas as pd
-import requests
+import pandas as pd 
 import httpx
 from bs4 import BeautifulSoup
 from playwright.async_api import async_playwright
@@ -383,9 +381,12 @@ async def scrape_detik_batch(cfg, articles, seen_urls, seen_titles, state, quota
 
 
 # ==========================================
-# CNN  (original logs preserved)
+# CNN INDONESIA (ASYNC)
 # ==========================================
-def scrape_cnn_batch(cfg, articles, seen_urls, seen_titles, state, quota, bar, funnel):
+async def scrape_cnn_batch(
+    cfg, articles, seen_urls, seen_titles,
+    state, quota, bar, funnel
+):
     if state["exhausted"] or quota <= 0:
         return 0
 
@@ -397,108 +398,154 @@ def scrape_cnn_batch(cfg, articles, seen_urls, seen_titles, state, quota, bar, f
     added = 0
     current = state["last_date"]
 
-    print(f"\n[CNN] Starting (date+page method)...", flush=True)
+    print(f"\n[CNN] Starting (async date+page method)...", flush=True)
 
-    while current >= MIN_DATE and added < quota and len(articles) < TARGET:
-        date_slash = current.strftime("%Y/%m/%d")
-        date_iso = current.strftime("%Y-%m-%d")
-        page = 1
-        empty_streak = 0
+    async with httpx.AsyncClient(
+        timeout=12.0,
+        follow_redirects=True
+    ) as client:
+        while current >= MIN_DATE and added < quota and len(articles) < TARGET:
+            date_slash = current.strftime("%Y/%m/%d")
+            date_iso = current.strftime("%Y-%m-%d")
+            page = 1
+            empty_streak = 0
 
-        while added < quota and len(articles) < TARGET and empty_streak < 2:
-            url = f"{base}?date={date_slash}&page={page}"
-            log_fetch(portal_name, url)
-            headers = {"User-Agent": random.choice(USER_AGENTS), "Accept-Language": "id,en;q=0.9"}
-            try:
-                time.sleep(random.uniform(1.0, 2.0))
-                res = requests.get(url, headers=headers, timeout=12)
-                if res.status_code != 200 or "gokuProps" in (res.text or "")[:1500]:
-                    print(f"[INDEX] {portal_name} | Date={date_iso} Page={page} | blocked/empty (HTTP {res.status_code})", flush=True)
-                    empty_streak += 1
-                    page += 1
-                    continue
+            while (
+                added < quota
+                and len(articles) < TARGET
+                and empty_streak < 2
+            ):
+                url = f"{base}?date={date_slash}&page={page}"
+                log_fetch(portal_name, url)
+                headers = {
+                    "User-Agent": random.choice(USER_AGENTS),
+                    "Accept-Language": "id,en;q=0.9",
+                    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+                }
 
-                soup = BeautifulSoup(res.content, "html.parser")
-                # broader selectors – CNN index is inconsistent
-                article_nodes = (
-                    soup.select("article")
-                    or soup.select(".list-content article")
-                    or soup.select(".media__text")
-                    or soup.select("div[class*='list'] a[href]")
-                )
-                seen_in_page = set()
-                candidate_anchors = []
-                if article_nodes and hasattr(article_nodes[0], "find_all"):
-                    for node in article_nodes:
-                        for a in node.find_all("a", href=True):
+                try:
+                    await asyncio.sleep(random.uniform(1.0, 2.0))
+                    res = await client.get(url, headers=headers)
+                    if (
+                        res.status_code != 200
+                        or "gokuProps" in (res.text or "")[:1500]
+                    ):
+                        print(
+                            f"[INDEX] {portal_name} | Date={date_iso} "
+                            f"Page={page} | blocked/empty "
+                            f"(HTTP {res.status_code})",
+                            flush=True
+                        )
+                        empty_streak += 1
+                        page += 1
+                        continue
+
+                    soup = BeautifulSoup(res.content, "html.parser")
+                    article_nodes = (
+                        soup.select("article")
+                        or soup.select(".list-content article")
+                        or soup.select(".media__text")
+                        or soup.select("div[class*='list'] a[href]")
+                    )
+                    seen_in_page = set()
+                    candidate_anchors = []
+
+                    if article_nodes and hasattr(article_nodes[0], "find_all"):
+                        for node in article_nodes:
+                            for a in node.find_all("a", href=True):
+                                h = a["href"].split("?")[0]
+                                if h not in seen_in_page:
+                                    seen_in_page.add(h)
+                                    candidate_anchors.append(a)
+                    else:
+                        for a in soup.select(f'a[href*="{section}"]'):
                             h = a["href"].split("?")[0]
-                            if h not in seen_in_page:
+                            if (
+                                h not in seen_in_page
+                                and re.search(r"/\d{4}/\d{2}/", h)
+                            ):
                                 seen_in_page.add(h)
                                 candidate_anchors.append(a)
-                else:
-                    # fallback: any link that looks like article
-                    for a in soup.select(f'a[href*="{section}"]'):
-                        h = a["href"].split("?")[0]
-                        if h not in seen_in_page and re.search(r"/\d{4}/\d{2}/", h):
-                            seen_in_page.add(h)
-                            candidate_anchors.append(a)
-
-                if not candidate_anchors:
-                    log_result(portal_name, "", date_iso, page, 0, 0, len(articles))
-                    empty_streak += 1
-                    page += 1
-                    continue
-
-                new = 0
-                raw_links = 0
-                for a in candidate_anchors:
-                    if added >= quota or len(articles) >= TARGET:
+                    if not candidate_anchors:
+                        log_result(
+                            portal_name, "", date_iso,
+                            page, 0, 0, len(articles)
+                        )
+                        empty_streak += 1
+                        page += 1
+                        continue
+                    new = 0
+                    raw_links = 0
+                    for a in candidate_anchors:
+                        if added >= quota or len(articles) >= TARGET:
+                            break
+                        href = a["href"].split("?")[0]
+                        if section not in href:
+                            continue
+                        href = urllib.parse.urljoin(
+                            "https://www.cnnindonesia.com/", href
+                        )
+                        raw_links += 1
+                        f["candidates"] += 1
+                        # Prefer h2/h3 inside article
+                        parent = (
+                            a.find_parent("article")
+                            or a.find_parent(
+                                class_=re.compile(r"flex|media|list")
+                            )
+                        )
+                        title_el = None
+                        if parent:
+                            title_el = parent.find("h2") or parent.find("h3")
+                        if title_el:
+                            title_text = clean_title(
+                                title_el.get_text(strip=True)
+                            )
+                        else:
+                            title_text = clean_title(
+                                re.sub(r"\s+", " ", a.get_text()).strip()
+                            )
+                        if not title_text:
+                            continue
+                        if (
+                            href in seen_urls
+                            or title_text.lower() in seen_titles
+                        ):
+                            f["duplicate"] += 1
+                            continue
+                        m = re.search(r"/(\d{4})/(\d{2})/(\d{2})", href)
+                        dstr = (
+                            f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
+                            if m else date_iso
+                        )
+                        if not within_window(dstr):
+                            f["date_rejected"] += 1
+                            continue
+                        if not title_has_keyword(title_text, keywords):
+                            f["keyword_rejected"] += 1
+                            continue
+                        record_article(
+                            articles, seen_urls, seen_titles,
+                            f, bar, "CNN Indonesia",
+                            href, title_text, dstr
+                        )
+                        added += 1
+                        new += 1
+                    log_result(
+                        portal_name, "", date_iso,
+                        page, raw_links, new, len(articles)
+                    )
+                    if raw_links == 0:
                         break
-                    href = a["href"].split("?")[0]
-                    if section not in href:
-                        continue
-                    raw_links += 1
-                    f["candidates"] += 1
-
-                    # prefer <h2> inside article (clean title), fallback to link text
-                    title_el = None
-                    parent = a.find_parent("article") or a.find_parent(class_=re.compile(r"flex|media|list"))
-                    if parent:
-                        title_el = parent.find("h2") or parent.find("h3")
-                    if title_el:
-                        title_text = clean_title(title_el.get_text(strip=True))
-                    else:
-                        title_text = clean_title(re.sub(r"\s+", " ", a.get_text()).strip())
-                    if not title_text:
-                        continue
-                    if href in seen_urls or title_text.lower() in seen_titles:
-                        f["duplicate"] += 1
-                        continue
-                    m = re.search(r"/(\d{4})/(\d{2})/(\d{2})", href)
-                    dstr = f"{m.group(1)}-{m.group(2)}-{m.group(3)}" if m else date_iso
-                    if not within_window(dstr):
-                        f["date_rejected"] += 1
-                        continue
-                    if not title_has_keyword(title_text, keywords):
-                        f["keyword_rejected"] += 1
-                        continue
-                    record_article(articles, seen_urls, seen_titles, f, bar,
-                                   "CNN Indonesia", href, title_text, dstr)
-                    added += 1
-                    new += 1
-
-                log_result(portal_name, "", date_iso, page, raw_links, new, len(articles))
-                if raw_links == 0:
+                    page += 1
+                except Exception as e:
+                    print(
+                        f"[CNN] error: {e}",
+                        flush=True
+                    )
                     break
-                page += 1
-
-            except Exception as e:
-                print(f"[CNN] error: {e}", flush=True)
-                break
-
-        state["last_date"] = current
-        current -= timedelta(days=1)
-
+            state["last_date"] = current
+            current -= timedelta(days=1)
     if current < MIN_DATE:
         state["exhausted"] = True
     state["collected"] += added
@@ -854,10 +901,11 @@ async def run_domain(domain_key):
     states = {name: new_portal_state() for name in PORTAL_ORDER}
     print(f"\n========== Starting {cfg['label']} scraper (Target: {TARGET}) ==========", flush=True)
     bar = tqdm(total=TARGET, desc=f"Harvesting {cfg['label']}", unit="rows")
-    # Async scrapers only. CNN is synchronous, so it is called directly below.
+
     scrapers = {
         "Detik": scrape_detik_batch,
         "Kompas": scrape_kompas_batch,
+        "CNN Indonesia": scrape_cnn_batch,
         "Tribun News": scrape_tribun_batch,
     }
     max_rounds = 20          # safety; 4×250=1000 → usually 1-3 rounds enough
@@ -882,14 +930,18 @@ async def run_domain(domain_key):
                 f"(portal total {st['collected']}/{PORTAL_CAP}, global {len(articles)}/{TARGET})",
                 flush=True,
             )
-            if portal == "CNN Indonesia":
-                added = scrape_cnn_batch(
-                    cfg, articles, seen_urls, seen_titles, st, quota, bar, funnels[portal]
-                )
-            else:
-                added = await scrapers[portal](
-                    cfg, articles, seen_urls, seen_titles, st, quota, bar, funnels[portal]
-                )
+            
+            added = await scrapers[portal](
+                cfg,
+                articles,
+                seen_urls,
+                seen_titles,
+                st,
+                quota,
+                bar,
+                funnels[portal]
+            )
+
             if added > 0:
                 made_progress = True
         if not made_progress:
@@ -927,9 +979,6 @@ async def run_all():
 # await run_domain("technology")
 # await run_domain("health")
 # await run_domain("education")
-await run_domain("politics")
+# await run_domain("politics")
 # await run_domain("sport")
-# await run_all()
-
-# if __name__ == "__main__":
-#     asyncio.run(run_domain("technology"))
+await run_all() 
