@@ -81,57 +81,59 @@ CUSTOM_CSS = """
 .st-good { color: #09ab3b; }
 .st-bad { color: #ff4b4b; }
 
-/* ── Tab navigation bar ───────────────────────────────────────────────────── */
-div[data-testid="stRadio"] > div[role="radiogroup"] {
-    display: flex !important;
-    flex-wrap: wrap !important;
+/* ── Tab navigation bar (via st.button columns) ──────────────────────────── */
+
+/* Strip the column gap so buttons sit flush */
+div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
     gap: 0 !important;
-    border-bottom: 2px solid rgba(128,128,128,0.25) !important;
-    padding-bottom: 0 !important;
-    margin-bottom: 1.5rem !important;
-    background: transparent !important;
 }
 
-/* Every label: reset Streamlit defaults, plain tab look */
-div[data-testid="stRadio"] > div[role="radiogroup"] > label {
-    display: flex !important;
-    align-items: center !important;
-    background-color: transparent !important;
-    padding: 0.55rem 1.15rem !important;
+/* Reset ALL button styling inside the tab row */
+div[data-testid="stHorizontalBlock"] button[kind="secondary"],
+div[data-testid="stHorizontalBlock"] button[kind="primary"] {
+    all: unset !important;
+    display: block !important;
+    width: 100% !important;
+    padding: 0.55rem 0.75rem !important;
+    font-size: 1.05rem !important;
+    font-weight: 500 !important;
+    color: rgba(160,160,160,0.95) !important;
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 3px solid transparent !important;
     border-radius: 0 !important;
     cursor: pointer !important;
-    font-size: 1.08rem !important;
-    font-weight: 500 !important;
-    color: rgba(180,180,180,0.9) !important;
-    border-bottom: 3px solid transparent !important;
-    margin-bottom: -2px !important;
+    text-align: center !important;
+    white-space: nowrap !important;
     transition: color 0.15s, border-bottom-color 0.15s !important;
-    gap: 0 !important;
+    box-shadow: none !important;
+    margin-bottom: -2px !important;
 }
 
-/* Hide every child inside the label except the text span (removes the radio circle) */
-div[data-testid="stRadio"] > div[role="radiogroup"] > label > * {
-    display: none !important;
-}
-div[data-testid="stRadio"] > div[role="radiogroup"] > label > div:last-child {
-    display: flex !important;
-}
-div[data-testid="stRadio"] > div[role="radiogroup"] > label > div:last-child > * {
-    display: inline !important;
-}
-
-/* Active tab: red text + red underline, bold */
-div[data-testid="stRadio"] > div[role="radiogroup"] > label:has(input:checked) {
+/* Active tab (primary) */
+div[data-testid="stHorizontalBlock"] button[kind="primary"] {
     color: #e11d48 !important;
     font-weight: 700 !important;
     border-bottom: 3px solid #e11d48 !important;
 }
 
-/* Hover on inactive tab → near-black */
-div[data-testid="stRadio"] > div[role="radiogroup"] > label:not(:has(input:checked)):hover {
+/* Hover inactive tab */
+div[data-testid="stHorizontalBlock"] button[kind="secondary"]:hover {
     color: #111111 !important;
-    border-bottom-color: rgba(17,17,17,0.35) !important;
+    border-bottom-color: rgba(17,17,17,0.3) !important;
 }
+
+/* Bottom border line spanning the full width */
+div[data-testid="stHorizontalBlock"] {
+    border-bottom: 2px solid rgba(128,128,128,0.25) !important;
+    margin-bottom: 1.5rem !important;
+    gap: 0 !important;
+}
+
+/* Hide the hidden st.radio completely */
+div[data-testid="stRadio"] { display: none !important; }
 
 /* Hide Streamlit st.info blue box */
 div[data-testid="stInfo"] {
@@ -967,29 +969,36 @@ def main():
         "5. Coba judul sendiri",
     ]
 
-    active_idx = st.session_state.get("active_tab_index", 0)
-    # Gunakan radio baris horizontal atau st.tabs
-    # Menjaga kompatibilitas tabs dengan default selector
-    selected_tab = st.radio(
-        "Navigasi Tab:",
-        tab_titles,
-        index=active_idx if 0 <= active_idx < len(tab_titles) else 0,
-        horizontal=True,
-        key="main_tab_selector",
-        label_visibility="collapsed",
-    )
+    if "active_tab_index" not in st.session_state:
+        st.session_state.active_tab_index = 0
 
-    if selected_tab == tab_titles[0]:
+    # Render tab bar as a row of st.button — CSS strips all button styling
+    # and applies the .tab-nav look via the data-tab-btn attribute injected below.
+    cols = st.columns(len(tab_titles))
+    for i, (col, title) in enumerate(zip(cols, tab_titles)):
+        with col:
+            if st.button(
+                title,
+                key=f"tab_btn_{i}",
+                use_container_width=True,
+                type="primary" if i == st.session_state.active_tab_index else "secondary",
+            ):
+                st.session_state.active_tab_index = i
+                st.rerun()
+
+    active_tab = tab_titles[st.session_state.active_tab_index]
+
+    if active_tab == tab_titles[0]:
         render_start(all_results, statistics, model)
-    elif selected_tab == tab_titles[1]:
+    elif active_tab == tab_titles[1]:
         render_overview(all_results)
-    elif selected_tab == tab_titles[2]:
+    elif active_tab == tab_titles[2]:
         render_domain_shift(all_results, model)
-    elif selected_tab == tab_titles[3]:
+    elif active_tab == tab_titles[3]:
         render_perturbation(all_results, model)
-    elif selected_tab == tab_titles[4]:
+    elif active_tab == tab_titles[4]:
         render_bayesian(statistics)
-    elif selected_tab == tab_titles[5]:
+    elif active_tab == tab_titles[5]:
         render_live_prediction(model)
 
 
