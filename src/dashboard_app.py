@@ -81,8 +81,6 @@ CUSTOM_CSS = """
 .st-good { color: #09ab3b; }
 .st-bad { color: #ff4b4b; }
 
-}
-
 
 /* Hide Streamlit st.info blue box */
 div[data-testid="stInfo"] {
