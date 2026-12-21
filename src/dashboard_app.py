@@ -196,15 +196,27 @@ def _local_analyze(model: str, ckpt: str, thesaurus: str, text: str, level: Opti
     result: Dict[str, Any] = {"original": classify(text)}
     if level and level != "clean":
         meta = _load_perturbation_engine(thesaurus).apply_perturbation_with_metadata(text, level)
+
+        success = bool(meta["perturbation_success"])
+        returned_text = meta["perturbed_text"] if success else text
+
         result["perturbed"] = {
-            **classify(meta["perturbed_text"]),
-            "perturbation_success": bool(meta["perturbation_success"]),
+            **classify(returned_text),
+            "perturbation_success": success,
             "feasibility_reason": str(meta.get("feasibility_reason", "")),
             "words_changed": int(meta["words_changed"]),
             "total_words": int(meta["total_words"]),
-            "replacements": [{"original": r["original"], "replacement": r["replacement"],
-                              "word_cosine_similarity": float(r["word_cosine_similarity"])}
-                             for r in meta.get("replacements", [])],
+            "requested_target": int(meta["target_words"]),
+            "eligible_words": int(meta["eligible_words"]),
+            "actual_target_words": int(meta["actual_target_words"]),
+            "replacements": [
+                {
+                    "original": r["original"],
+                    "replacement": r["replacement"],
+                    "word_cosine_similarity": float(r["word_cosine_similarity"]),
+                }
+                for r in meta.get("replacements", [])
+            ],
         }
     return result
 
@@ -818,19 +830,41 @@ def render_live_prediction(model: str):
 
                 # Alasan jelas bila 0 kata terganti pada level perturbasi
                 words_changed = pert.get("words_changed", 0) if pert else 0
+                perturbation_success = (
+                    bool(pert.get("perturbation_success", False))
+                    if pert else False
+                )
+
+                requested_target = pert.get("requested_target", 0) if pert else 0
+                eligible_words = pert.get("eligible_words", 0) if pert else 0
+                reason = pert.get("feasibility_reason", "") if pert else ""
+
                 if level == "clean":
                     swap_info = "Tidak ada kata yang diganti (mode Clean)."
-                    zero_reason_note = None
-                elif words_changed > 0:
-                    swap_info = f"{words_changed} kata diganti sinonim."
-                    zero_reason_note = None
+                    warning_message = None
+
+                elif perturbation_success:
+                    swap_info = f"{words_changed} kata berhasil diganti sinonim."
+                    warning_message = None
+
                 else:
-                    swap_info = "0 kata diganti sinonim."
-                    words_count = len(text.strip().split())
-                    if words_count < 4:
-                        zero_reason_note = "Teks terlalu pendek untuk memenuhi target rasio penggantian kata."
+                    swap_info = (
+                        f"Perturbasi gagal: {words_changed}/{requested_target} "
+                        "kata berhasil diganti."
+                    )
+
+                    if reason == "INSUFFICIENT_ELIGIBLE_WORDS":
+                        warning_message = (
+                            f"Target penggantian adalah {requested_target} kata, "
+                            f"tetapi hanya {eligible_words} kata yang memenuhi syarat "
+                            "untuk diganti. Hasil perturbasi tidak memenuhi target."
+                        )
                     else:
-                        zero_reason_note = "Tidak ada kata yang memenuhi syarat padanan tesaurus dalam rentang kemiripan semantik [0.80, 0.95]."
+                        warning_message = (
+                            f"Perturbasi gagal memenuhi target. "
+                            f"Berhasil mengganti {words_changed} dari "
+                            f"{requested_target} kata. Alasan: {reason or 'Tidak diketahui'}."
+                        )
 
                 c_res1, c_res2 = st.columns(2)
                 with c_res1:
@@ -864,8 +898,12 @@ def render_live_prediction(model: str):
                         unsafe_allow_html=True,
                     )
 
-                if zero_reason_note:
-                    st.info(f"ℹ️ **Keterangan Perturbasi:** {zero_reason_note}")
+                if warning_message:
+                    st.warning(f"**Perturbasi tidak berhasil:** {warning_message}")
+                elif level != "clean" and perturbation_success:
+                    st.success(
+                        f"Perturbasi berhasil. {words_changed} kata diganti sesuai target."
+                    )
 
 
 # ─────────────────────────────────────────────────────────────────────────────
