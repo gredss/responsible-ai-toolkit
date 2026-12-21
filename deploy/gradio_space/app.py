@@ -166,6 +166,19 @@ def analyze(size: str, domain: str, text: str, level: str = ""):
             ],
         }
     out["seconds"] = round(time.time() - t0, 2)
+    
+    print({
+        "level": level,
+        "total_words": meta["total_words"],
+        "target_words": meta["target_words"],
+        "eligible_words": meta["eligible_words"],
+        "actual_target_words": meta["actual_target_words"],
+        "words_changed": meta["words_changed"],
+        "perturbation_success": meta["perturbation_success"],
+        "feasibility_reason": meta["feasibility_reason"],
+        "original_text": text,
+        "engine_text": meta["perturbed_text"],
+    }, flush=True)
     return out
 
 
