@@ -131,7 +131,10 @@ def analyze(size: str, domain: str, text: str, level: str = ""):
         meta = None
         if level:
             meta = _state["engine"].apply_perturbation_with_metadata(text, level)
-            texts.append(meta["perturbed_text"])
+            perturbation_success = bool(meta["perturbation_success"])
+            texts.append(
+                meta["perturbed_text"] if perturbation_success else text
+            )
 
         results = None
         if USE_GPU:
