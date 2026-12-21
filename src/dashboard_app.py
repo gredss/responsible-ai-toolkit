@@ -801,7 +801,8 @@ def render_live_prediction(model: str):
         run_clicked = st.button("Jalankan model", type="primary", use_container_width=True)
 
     if run_clicked:
-        if len(text.strip().split()) < 3:
+        text = " ".join(text.split())  # normalize whitespace: spasi ganda, enter, tab jadi satu spasi
+        if len(text.split()) < 3:
             st.warning("Tulis minimal 3 kata dulu ya supaya konteksnya terbaca.")
         else:
             ckpt = os.path.join(ck_root, model, domain, "best_model.pt") if not space else ""
