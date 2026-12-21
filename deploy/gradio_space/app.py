@@ -144,10 +144,12 @@ def analyze(size: str, domain: str, text: str, level: str = ""):
 
     out["original"] = {"text": text, **results[0]}
     if meta is not None:
+        perturbation_success = bool(meta["perturbation_success"])
+
         out["perturbed"] = {
-            "text": meta["perturbed_text"],
+            "text": meta["perturbed_text"] if perturbation_success else text,
             **results[1],
-            "perturbation_success": bool(meta["perturbation_success"]),
+            "perturbation_success": perturbation_success,
             "feasibility_reason": str(meta.get("feasibility_reason", "")),
             "words_changed": int(meta["words_changed"]),
             "total_words": int(meta["total_words"]),
