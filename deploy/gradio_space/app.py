@@ -131,6 +131,17 @@ def analyze(size: str, domain: str, text: str, level: str = ""):
         meta = None
         if level:
             meta = _state["engine"].apply_perturbation_with_metadata(text, level)
+            
+            print({
+                "level": level,
+                "target_words": meta.get("target_words"),
+                "eligible_words": meta.get("eligible_words"),
+                "actual_target_words": meta.get("actual_target_words"),
+                "words_changed": meta.get("words_changed"),
+                "perturbation_success": meta.get("perturbation_success"),
+                "engine_text": meta.get("perturbed_text"),
+            }, flush=True)
+
             perturbation_success = bool(meta["perturbation_success"])
             texts.append(
                 meta["perturbed_text"] if perturbation_success else text
@@ -144,6 +155,19 @@ def analyze(size: str, domain: str, text: str, level: str = ""):
                 print(f"GPU inference failed ({type(exc).__name__}); using CPU", flush=True)
         if results is None:
             results = [_classify(trainer, t) for t in texts]
+
+    print({
+        "API_LEVEL": level,
+        "API_SUCCESS": meta["perturbation_success"] if meta else None,
+        "API_PERTURBED_TEXT": (
+            meta["perturbed_text"] if meta else None
+        ),
+        "API_RETURN_TEXT": (
+            meta["perturbed_text"]
+            if meta and meta["perturbation_success"]
+            else text
+        ),
+    }, flush=True)
 
     out["original"] = {"text": text, **results[0]}
     if meta is not None:
@@ -166,19 +190,6 @@ def analyze(size: str, domain: str, text: str, level: str = ""):
             ],
         }
     out["seconds"] = round(time.time() - t0, 2)
-    
-    print({
-        "level": level,
-        "total_words": meta["total_words"],
-        "target_words": meta["target_words"],
-        "eligible_words": meta["eligible_words"],
-        "actual_target_words": meta["actual_target_words"],
-        "words_changed": meta["words_changed"],
-        "perturbation_success": meta["perturbation_success"],
-        "feasibility_reason": meta["feasibility_reason"],
-        "original_text": text,
-        "engine_text": meta["perturbed_text"],
-    }, flush=True)
     return out
 
 
