@@ -340,6 +340,9 @@ def _get_image_base64(filename: str) -> Optional[str]:
     grandparent = os.path.dirname(parent)
 
     candidates = [
+        os.path.join(parent, "media", filename),
+        os.path.join(here, "media", filename),
+        os.path.join(os.getcwd(), "media", filename),
         os.path.join(grandparent, filename),
         os.path.join(parent, filename),
         os.path.join(here, filename),
