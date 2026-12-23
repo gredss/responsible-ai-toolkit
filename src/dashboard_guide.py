@@ -212,13 +212,13 @@ LIVE_HELP = """
 
 **Yang terjadi saat tombol Analisis ditekan**
 1. Spesialis domain yang Anda pilih membaca judul Anda dan memprediksi *clickbait* atau *non-clickbait* beserta **tingkat keyakinan** (probabilitas model untuk prediksi itu).
-2. Bila Anda mencentang *Ganti juga kata-katanya*, penggantian sinonim yang sama seperti pada eksperimen diterapkan pada level yang dipilih, lalu model memprediksi lagi pada judul hasil penggantian.
+2. Bila Anda mencentang *Ganti juga kata-katanya*, penggantian sinonim yang sama seperti pada projek diterapkan pada level yang dipilih, lalu model memprediksi lagi pada judul hasil penggantian.
 
 **Cara membaca hasilnya**
 - **Tingkat keyakinan** adalah probabilitas dari model itu sendiri. Angka ini bukan jaminan bahwa prediksinya benar.
 - **"berubah"** pada prediksi judul yang sudah diganti berarti model sensitif terhadap penggantian tersebut. **"tetap"** berarti tidak.
 - Tabel penggantian memuat kata mana yang diganti dan seberapa dekat maknanya (cosine antara 0.80 dan 0.95).
-- Peringatan bahwa penggantian tidak memenuhi semua kriteria berarti judul itu akan dikeluarkan dari eksperimen.
+- Peringatan bahwa penggantian tidak memenuhi semua kriteria berarti judul itu akan dikeluarkan dari projek.
 """
 
 SUMMARY_HELP = """
