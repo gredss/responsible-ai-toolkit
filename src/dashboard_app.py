@@ -556,7 +556,7 @@ def render_interactive_and_dashboard_tab(all_results: Dict[str, Dict[str, Any]],
         key="demo_text_v2",
         placeholder="Ketik judul berita di sini...",
     )
-    st.caption("Contoh judul: hp terbaru: ada hp samsung dan oppo")
+    st.caption("Contoh judul: hp terbaru, ada hp samsung dan oppo")
 
     col_btn1, col_btn2 = st.columns([1, 4])
     with col_btn1:
