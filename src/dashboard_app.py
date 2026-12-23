@@ -612,7 +612,32 @@ def render_interactive_and_dashboard_tab(all_results: Dict[str, Dict[str, Any]],
                     swap_info = f"Penggantian kata tidak tuntas ({words_changed}/{requested_target} kata berhasil diganti)."
                     
                     target_ratio_pct = {"low": "10%", "medium": "20%", "high": "30%"}.get(level, "")
-                    if reason == "INSUFFICIENT_ELIGIBLE_WORDS" or word_count < 4:
+
+                    # Terjemahkan kode alasan internal ke bahasa Indonesia yang ramah pengguna awam
+                    if reason == "TARGET_COUNT_ROUNDED_TO_ZERO" or (requested_target == 0 and word_count < 5):
+                        reason_friendly = "Jumlah kata terlalu sedikit untuk persentase penggantian yang dipilih (target pembulatan menghasilkan 0 kata)"
+                    elif reason == "INSUFFICIENT_ELIGIBLE_WORDS":
+                        reason_friendly = "Kosakata dalam judul tidak memiliki cukup padanan sinonim yang cocok dalam tesaurus"
+                    elif reason == "INSUFFICIENT_VALID_REPLACEMENTS":
+                        reason_friendly = "Kandidat kata pengganti tidak memenuhi batas kemiripan makna [0.80 - 0.95]"
+                    elif not reason:
+                        reason_friendly = "Kosakata dalam judul belum memenuhi kriteria padanan sinonim yang ditentukan"
+                    else:
+                        reason_friendly = "Tidak ditemukan kata pengganti yang memenuhi kriteria kemiripan konteks"
+
+                    if reason == "TARGET_COUNT_ROUNDED_TO_ZERO" or requested_target == 0:
+                        warning_msg = (
+                            f"**Penyebab:** Pada tingkat {level_label} ({target_ratio_pct}), judul dengan {word_count} kata menghasilkan target penggantian 0 kata. "
+                            "Untuk menguji variasi kata pada tingkat ini, disarankan menggunakan judul berita yang memiliki minimal 5-10 kata."
+                        )
+                        calc_explanation = (
+                            f"**Rincian Perhitungan Sistem:**\n"
+                            f"- Total kata dalam judul: **{word_count} kata**\n"
+                            f"- Persentase target ({target_ratio_pct}): **{word_count} × {target_ratio_pct} = {requested_target} kata**\n"
+                            f"- Kata yang memenuhi syarat: **{eligible_words} kata**\n"
+                            f"*Karena target perhitungan menghasilkan 0 kata, model tetap menguji judul dalam bentuk aslinya.*"
+                        )
+                    elif reason == "INSUFFICIENT_ELIGIBLE_WORDS" or word_count < 4:
                         warning_msg = (
                             f"**Penyebab:** Kalimat terlalu pendek ({word_count} kata) atau kosakata dalam judul tidak memiliki cukup padanan sinonim yang sesuai di tesaurus pada rentang kemiripan [0.80, 0.95]."
                         )
@@ -626,10 +651,11 @@ def render_interactive_and_dashboard_tab(all_results: Dict[str, Dict[str, Any]],
                         )
                     else:
                         warning_msg = (
-                            f"Penggantian sinonim gagal mencapai target rasio. Berhasil mengganti {words_changed} dari target {requested_target} kata (Alasan: {reason or 'Kandidat sinonim di luar batas kemiripan'})."
+                            f"Penggantian kata belum memenuhi target rasio ({words_changed} dari {requested_target} kata berhasil diganti). "
+                            f"Keterangan: {reason_friendly}."
                         )
                         calc_explanation = (
-                            f"- Total kata: {word_count} | Target: {requested_target} kata | Kata memenuhi syarat: {eligible_words} kata."
+                            f"- Total kata: {word_count} | Target penggantian: {requested_target} kata | Kata memenuhi syarat: {eligible_words} kata."
                         )
 
                 c_res1, c_res2 = st.columns(2)
