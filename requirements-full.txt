@@ -1,33 +1,28 @@
 # Core ML/DL Libraries
-torch>=1.10.0
-transformers>=4.20.0
+torch==2.14.1+cu130
+transformers==5.24.1
 
 # Data Processing
-pandas>=1.3.0
-numpy>=1.21.0
-scikit-learn>=1.0.0
+pandas==2.2.3
+numpy==2.4.6
+scikit-learn==1.6.1
 
 # Statistical Analysis
-scipy>=1.7.0
+scipy==1.16.3
 
 # Bayesian Inference (required by statistical_analyzer.py)
 # PyMC 5 uses pytensor as its backend (replaces Theano/Aesara from PyMC 4).
-# ArviZ is used for trace diagnostics, summary statistics, and PPC plots.
-# Install both together to guarantee version compatibility:
-#   pip install "pymc>=5.0,<6.0" "arviz>=0.17"
-pymc>=5.0,<6.0
-arviz>=0.17
+# ArviZ is used for trace diagnostics, summary statistics, and PPC plots. 
+pymc==5.28.5
+arviz==0.22.0
 
 # Visualization & Dashboard
-streamlit>=1.15.0
-plotly>=5.0.0
-wordcloud>=1.9.3
+streamlit==1.69.0
+plotly==5.24.1
+wordcloud==1.9.6
 
 # Utilities
-tqdm>=4.62.0
+tqdm==4.67.3
 
 # Indonesian NLP
-PySastrawi>=0.0.2
-
-# Optional
-# accelerate>=0.20.0  #for faster training with mixed precision
+PySastrawi==1.2.1
