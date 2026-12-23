@@ -550,8 +550,13 @@ def render_interactive_and_dashboard_tab(all_results: Dict[str, Dict[str, Any]],
         }
         level = level_map[level_label]
 
-    default_text = "hp terbaru: ada hp samsung dan oppo"
-    text = st.text_input("Ketikkan Judul Berita yang Ingin Diuji", value=default_text, key="demo_text_v2", placeholder="Contoh: Pemerintah umumkan tarif listrik terbaru bulan ini...")
+    text = st.text_input(
+        "Ketikkan Judul Berita yang Ingin Diuji (Minimal 3 Kata)",
+        value="",
+        key="demo_text_v2",
+        placeholder="Ketik judul berita di sini...",
+    )
+    st.caption("Contoh judul: hp terbaru: ada hp samsung dan oppo")
 
     col_btn1, col_btn2 = st.columns([1, 4])
     with col_btn1:
@@ -658,11 +663,11 @@ def render_interactive_and_dashboard_tab(all_results: Dict[str, Dict[str, Any]],
                             f"- Total kata: {word_count} | Target penggantian: {requested_target} kata | Kata memenuhi syarat: {eligible_words} kata."
                         )
 
-                c_res1, c_res2 = st.columns(2)
-                with c_res1:
-                    st.markdown(
-                        f"""
-                        <div class="st-box">
+                st.markdown(
+                    f"""
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; align-items: stretch; margin-top: 0.5rem; margin-bottom: 0.5rem;">
+                      <div class="st-box" style="display: flex; flex-direction: column; justify-content: space-between; height: 100%; margin-bottom: 0;">
+                        <div>
                           <div class="st-muted">Hasil Klasifikasi Judul Asli</div>
                           <div style="font-size: 1.4rem; font-weight: 800; color: {label_color}; margin-top: 0.25rem;">
                             {label_str}
@@ -670,28 +675,26 @@ def render_interactive_and_dashboard_tab(all_results: Dict[str, Dict[str, Any]],
                           <div style="font-size: 0.9rem; margin-top: 0.2rem; opacity: 0.85;">
                             {label_desc}
                           </div>
-                          <div class="st-muted" style="margin-top: 0.6rem; font-size: 0.9rem;">
-                            Tingkat Keyakinan Model: <strong>{conf:.1%}</strong>
-                          </div>
                         </div>
-                        """,
-                        unsafe_allow_html=True,
-                    )
-                with c_res2:
-                    st.markdown(
-                        f"""
-                        <div class="st-box">
+                        <div class="st-muted" style="margin-top: 0.75rem; padding-top: 0.4rem; border-top: 1px solid color-mix(in srgb, currentColor 10%, transparent); font-size: 0.9rem;">
+                          Tingkat Keyakinan Model: <strong>{conf:.1%}</strong>
+                        </div>
+                      </div>
+                      <div class="st-box" style="display: flex; flex-direction: column; justify-content: space-between; height: 100%; margin-bottom: 0;">
+                        <div>
                           <div class="st-muted">Hasil Uji Variasi ({level_label})</div>
-                          <div style="font-weight: 600; font-size: 1.05rem; margin-top: 0.25rem;">
+                          <div style="font-weight: 600; font-size: 1.05rem; margin-top: 0.25rem; line-height: 1.45;">
                             {pert_text}
                           </div>
-                          <div class="st-muted" style="margin-top: 0.5rem; font-size: 0.88rem;">
-                            {swap_info}
-                          </div>
                         </div>
-                        """,
-                        unsafe_allow_html=True,
-                    )
+                        <div class="st-muted" style="margin-top: 0.75rem; padding-top: 0.4rem; border-top: 1px solid color-mix(in srgb, currentColor 10%, transparent); font-size: 0.88rem;">
+                          {swap_info}
+                        </div>
+                      </div>
+                    </div>
+                    """,
+                    unsafe_allow_html=True,
+                )
 
                 if warning_msg:
                     st.warning(f"**Informasi Penggantian Kata (Perturbasi):**\n\n{warning_msg}\n\n{calc_explanation}")
