@@ -125,14 +125,14 @@ div[data-testid="stTab"] {
 div[data-testid="stTab"] [data-testid="stMarkdownContainer"] p {
     font-size: 1.05rem !important;
     font-weight: 400 !important;
-    color: rgba(255, 255, 255, 0.5) !important;
+    color: color-mix(in srgb, currentColor 60%, transparent) !important;
 }
 
 div[data-testid="stTab"][aria-selected="false"]:hover,
 div[data-testid="stTab"][aria-selected="false"]:hover [data-testid="stMarkdownContainer"] p,
 div[data-testid="stTab"][aria-selected="false"][data-hovered="true"],
 div[data-testid="stTab"][aria-selected="false"][data-hovered="true"] [data-testid="stMarkdownContainer"] p {
-    color: #ffffff !important;
+    color: currentColor !important;
 }
 
 div[data-testid="stTab"][aria-selected="true"],
