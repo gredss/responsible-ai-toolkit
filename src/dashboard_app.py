@@ -165,8 +165,9 @@ div[data-testid="stMetric"] { padding: 0.9rem 1rem; }
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    min-height: 280px;
+    justify-content: space-between;
+    height: 100%;
+    box-sizing: border-box;
 }
 
 .profile-card a,
@@ -416,8 +417,6 @@ def render_introduction_tab():
     st.markdown("### Tim Peneliti & Pengembang Projek")
     st.caption("Projek ini dikerjakan oleh tim peneliti Program Studi Data Science (Tahun Akademik 2026/2027).")
 
-    p1, p2, p3 = st.columns(3)
-
     grace_b64 = _get_image_base64("Grace_Esther_Photo.jpg")
     angela_b64 = _get_image_base64("angela.jpeg")
     khansa_b64 = _get_image_base64("khansa.jpeg")
@@ -427,50 +426,50 @@ def render_introduction_tab():
             return f'<img src="data:image/jpeg;base64,{b64_str}" class="avatar-circle" alt="Foto Profil" />'
         return f'<div class="avatar-placeholder">{initial}</div>'
 
-    with p1:
-        avatar_html = _render_avatar_html(grace_b64, "G")
-        st.markdown(
-            f"""
-            <div class="profile-card">
-              {avatar_html}
+    grace_avatar = _render_avatar_html(grace_b64, "G")
+    angela_avatar = _render_avatar_html(angela_b64, "A")
+    khansa_avatar = _render_avatar_html(khansa_b64, "K")
+
+    st.markdown(
+        f"""
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; align-items: stretch; margin-top: 0.75rem; margin-bottom: 1.5rem;">
+          <div class="profile-card">
+            <div style="display: flex; flex-direction: column; align-items: center; width: 100%;">
+              {grace_avatar}
               <div class="profile-name">GRACE ESTHER DAMERIA SIMANJUNTAK</div>
               <div class="st-muted" style="margin-bottom: 0.35rem; font-size: 0.88rem;">NIM: <em>2702305576</em></div>
+            </div>
+            <div style="width: 100%; border-top: 1px solid color-mix(in srgb, currentColor 10%, transparent); padding-top: 0.5rem; margin-top: 0.5rem;">
               <div style="font-size: 0.9rem; font-weight: 500; color: #1c83e1;">Peneliti & Pengembang Projek</div>
               <div class="st-muted" style="font-size: 0.82rem; margin-top: 0.25rem;">Tahun Pelaksanaan 2026/2027</div>
             </div>
-            """,
-            unsafe_allow_html=True,
-        )
-
-    with p2:
-        avatar_html = _render_avatar_html(angela_b64, "A")
-        st.markdown(
-            f"""
-            <div class="profile-card">
-              {avatar_html}
+          </div>
+          <div class="profile-card">
+            <div style="display: flex; flex-direction: column; align-items: center; width: 100%;">
+              {angela_avatar}
               <div class="profile-name">ANGELA VALERIE CHRISTY</div>
               <div class="st-muted" style="margin-bottom: 0.35rem; font-size: 0.88rem;">NIM: <em>2702244624</em></div>
+            </div>
+            <div style="width: 100%; border-top: 1px solid color-mix(in srgb, currentColor 10%, transparent); padding-top: 0.5rem; margin-top: 0.5rem;">
               <div style="font-size: 0.9rem; font-weight: 500; color: #1c83e1;">Peneliti & Pengembang Projek</div>
               <div class="st-muted" style="font-size: 0.82rem; margin-top: 0.25rem;">Tahun Pelaksanaan 2026/2027</div>
             </div>
-            """,
-            unsafe_allow_html=True,
-        )
-
-    with p3:
-        avatar_html = _render_avatar_html(khansa_b64, "K")
-        st.markdown(
-            f"""
-            <div class="profile-card">
-              {avatar_html}
+          </div>
+          <div class="profile-card">
+            <div style="display: flex; flex-direction: column; align-items: center; width: 100%;">
+              {khansa_avatar}
               <div class="profile-name">KHANSA NABILAH AWALI</div>
               <div class="st-muted" style="margin-bottom: 0.35rem; font-size: 0.88rem;">NIM: <em>2702349836</em></div>
+            </div>
+            <div style="width: 100%; border-top: 1px solid color-mix(in srgb, currentColor 10%, transparent); padding-top: 0.5rem; margin-top: 0.5rem;">
               <div style="font-size: 0.9rem; font-weight: 500; color: #1c83e1;">Peneliti & Pengembang Projek</div>
               <div class="st-muted" style="font-size: 0.82rem; margin-top: 0.25rem;">Tahun Pelaksanaan 2026/2027</div>
             </div>
-            """,
-            unsafe_allow_html=True,
-        )
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
 
 # ─────────────────────────────────────────────────────────────────────────────
