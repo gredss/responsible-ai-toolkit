@@ -733,8 +733,7 @@ def render_interactive_and_dashboard_tab(all_results: Dict[str, Dict[str, Any]],
                             f"{word_count} × {target_ratio_pct} = {raw_target:.1f} ≈ {requested_target} kata  \n"
                             f"Kata yang dapat dipertimbangkan untuk diganti: {eligible_words} kata.  \n"
                             f"Sinonim yang sesuai dengan kriteria sistem: {words_changed} kata.\n\n"
-                            f"Karena tidak ditemukan sinonim yang memenuhi kriteria, sistem tetap "
-                            f"menguji judul dalam bentuk aslinya."
+                            f"Sistem tetap menguji judul dalam bentuk aslinya." 
                         )
 
                     elif reason == "INSUFFICIENT_ELIGIBLE_WORDS":
