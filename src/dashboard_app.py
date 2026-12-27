@@ -712,8 +712,7 @@ def render_interactive_and_dashboard_tab(all_results: Dict[str, Dict[str, Any]],
                             f"Target jumlah kata yang ingin diganti: "
                             f"{word_count} × {target_ratio_pct} = {raw_target:.1f} "
                             f"→ dibulatkan ke bilangan bulat terdekat = {requested_target} kata\n\n"
-                            f"Karena tidak ditemukan sinonim yang memenuhi kriteria, sistem tetap "
-                            f"menguji judul dalam bentuk aslinya."
+                            f"Sistem tetap menguji judul dalam bentuk aslinya." 
                         )
 
                     elif reason == "INSUFFICIENT_VALID_REPLACEMENTS":
