@@ -577,11 +577,11 @@ def render_interactive_and_dashboard_tab(all_results: Dict[str, Dict[str, Any]],
         domain = st.selectbox(
             "Pilih Topik Berita",
             found if found else list(DOMAINS),
-            key="demo_domain_v2"
-        )
-        st.caption(
-            "Lihat bagaimana hasil prediksi model pada judul yang sama "
-            "ketika dicoba di berbagai kategori berita."
+            key="demo_domain_v2",
+            help=(
+                "Lihat bagaimana hasil prediksi model pada judul yang sama "
+                "ketika dicoba di berbagai kategori berita."
+            ),
         )
 
     with c_lvl:
