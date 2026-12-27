@@ -210,6 +210,33 @@ div[data-testid="stMetric"] { padding: 0.9rem 1rem; }
     font-weight: 700;
     color: #1c83e1;
 }
+
+/* Posisikan ikon help tepat setelah teks label selectbox */
+label[data-testid="stWidgetLabel"] {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    width: fit-content !important;
+    gap: 0.35rem !important;
+}
+
+/* Atur lebar container teks */
+label[data-testid="stWidgetLabel"] > div {
+    flex: 0 0 auto !important;
+    width: auto !important;
+}
+
+/* Rapikan paragraf label */
+label[data-testid="stWidgetLabel"] p {
+    margin: 0 !important;
+}
+
+/* Pertahankan ikon help di samping teks */
+label[data-testid="stWidgetLabel"] [data-testid="stTooltipIcon"] {
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+}
 </style>
 """
 
@@ -476,7 +503,7 @@ def render_introduction_tab():
 # TAB 2: DETEKSI & EKSPLORASI PROJEK
 # ─────────────────────────────────────────────────────────────────────────────
 
-def render_interactive_and_dashboard_tab(all_results: Dict[str, Dict[str, Any]], statistics: Optional[Dict[str, Any]], model: str):
+def render_interactive_and_dashboard_tab(all_results: Dict[str, Dict[str, Any]], statistics: Optional[Dict[str, Any]]):
     st.markdown("### Uji Coba Deteksi Judul Berita")
     st.markdown(
         "<p>Pilih topik berita dan ketikkan judul berita yang ingin Anda uji untuk melihat apakah sistem mengenalinya sebagai <strong>Clickbait</strong> atau <strong>Non-clickbait</strong>.</p>",
@@ -513,6 +540,25 @@ def render_interactive_and_dashboard_tab(all_results: Dict[str, Dict[str, Any]],
     token = _setting("HF_TOKEN")
     repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
+    # ── Pemilihan model (dipindahkan dari sidebar) ────────────────────────────
+    model_options = list(all_results.keys()) if all_results else ["base", "large", "lite"]
+    c_model, c_dom, c_lvl = st.columns(3)
+
+    with c_model:
+        model = st.selectbox(
+            "Pilih Varian Model IndoBERT",
+            model_options,
+            index=0,
+            format_func=lambda m: f"IndoBERT {m.upper()}",
+            key="demo_model_v2",
+            help=(
+                "Varian model IndoBERT yang akan digunakan "
+                "untuk mengklasifikasikan judul berita. "
+                "Setiap varian memiliki kemampuan yang berbeda."
+            ),
+        )
+        st.caption(gd.MODEL_BLURBS.get(model, f"IndoBERT {model.upper()}"))
+
     if space:
         ck_root = thesaurus = ""
         found = list(DOMAINS)
@@ -527,21 +573,36 @@ def render_interactive_and_dashboard_tab(all_results: Dict[str, Dict[str, Any]],
                 "Untuk uji coba interaktif daring, sambungkan DASHBOARD_SPACE ke server Hugging Face Space."
             )
 
-    c_dom, c_lvl = st.columns(2)
     with c_dom:
-        domain = st.selectbox("Pilih Topik Berita", found if found else list(DOMAINS), key="demo_domain_v2")
+        domain = st.selectbox(
+            "Pilih Topik Berita",
+            found if found else list(DOMAINS),
+            key="demo_domain_v2"
+        )
+
     with c_lvl:
         level_label = st.selectbox(
-            "Uji Variasi Kata Serupa (Sinonim)",
-            ["Tidak Mengganti Kata (Asli)", "Ganti Sedikit Kata (10%)", "Ganti Sebagian Kata (20%)", "Ganti Cukup Banyak Kata (30%)"],
+            "Uji Pengaruh Perubahan Kata",
+            [
+                "Tanpa Perubahan (Judul Asli)",
+                "Ganti 10% Kata dalam Judul",
+                "Ganti 20% Kata dalam Judul",
+                "Ganti 30% Kata dalam Judul"
+            ],
             key="demo_level_v2",
+            help=(
+                "Pilih persentase target jumlah kata yang akan diganti "
+                "dengan sinonim untuk menguji ketahanan model terhadap perubahan kata."
+            )
         )
+
         level_map = {
-            "Tidak Mengganti Kata (Asli)": "clean",
-            "Ganti Sedikit Kata (10%)": "low",
-            "Ganti Sebagian Kata (20%)": "medium",
-            "Ganti Cukup Banyak Kata (30%)": "high",
+            "Tanpa Perubahan (Judul Asli)": "clean",
+            "Ganti 10% Kata dalam Judul": "low",
+            "Ganti 20% Kata dalam Judul": "medium",
+            "Ganti 30% Kata dalam Judul": "high",
         }
+
         level = level_map[level_label]
 
     text = st.text_input(
@@ -557,8 +618,9 @@ def render_interactive_and_dashboard_tab(all_results: Dict[str, Dict[str, Any]],
         run_clicked = st.button("Uji Judul Berita", type="primary", use_container_width=True)
 
     if run_clicked:
+        text = " ".join(text.split())   # normalize whitespace
         words_list = text.split()
-        normalized_text = " ".join(words_list)
+        normalized_text = text
         word_count = len(words_list)
 
         if word_count < 3:
@@ -598,62 +660,108 @@ def render_interactive_and_dashboard_tab(all_results: Dict[str, Dict[str, Any]],
                 requested_target = pert.get("requested_target", 0) if pert else 0
                 eligible_words = pert.get("eligible_words", 0) if pert else 0
                 reason = pert.get("feasibility_reason", "") if pert else ""
+                # # DEBUG
+                # st.write("DEBUG feasibility_reason:", repr(reason))
+                # st.write("DEBUG eligible_words:", eligible_words)
+                # st.write("DEBUG requested_target:", requested_target)
 
                 if level == "clean":
-                    swap_info = "Judul diuji dalam bentuk aslinya tanpa modifikasi kata."
-                    warning_msg = None
+                    swap_info      = "Judul diuji dalam bentuk aslinya tanpa modifikasi kata."
+                    warning_msg    = None
                     calc_explanation = None
                 elif perturbation_success:
-                    swap_info = f"Berhasil mengganti {words_changed} kata dengan padanan kata serupa."
-                    warning_msg = None
+                    swap_info      = f"Berhasil mengganti {words_changed} kata dengan padanan kata serupa."
+                    warning_msg    = None
                     calc_explanation = None
                 else:
-                    swap_info = f"Penggantian kata tidak tuntas ({words_changed}/{requested_target} kata berhasil diganti)."
-                    
-                    target_ratio_pct = {"low": "10%", "medium": "20%", "high": "30%"}.get(level, "")
+                    target_ratio_pct  = {"low": "10%", "medium": "20%", "high": "30%"}.get(level, "")
+                    intensity_val     = {"low": 0.1, "medium": 0.2, "high": 0.3}.get(level, 0.1)
+                    raw_target        = word_count * intensity_val
+                    import math
+                    computed_target   = math.floor(raw_target + 0.5)  # round half up, sama dengan perturbation_engine
+                    swap_info         = "Penggantian Kata: Gagal"
 
-                    if reason == "TARGET_COUNT_ROUNDED_TO_ZERO" or (requested_target == 0 and word_count < 5):
-                        reason_friendly = "Jumlah kata terlalu sedikit untuk persentase penggantian yang dipilih"
-                    elif reason == "INSUFFICIENT_ELIGIBLE_WORDS":
-                        reason_friendly = "Kosakata dalam judul tidak memiliki cukup padanan kata yang cocok"
-                    elif reason == "INSUFFICIENT_VALID_REPLACEMENTS":
-                        reason_friendly = "Kandidat kata pengganti tidak memenuhi batas kemiripan makna"
+                    if computed_target == 0:
+                        reason = "TARGET_COUNT_ROUNDED_TO_ZERO"
+                    elif reason == "NO_VALID_SEMANTIC_CANDIDATE":
+                        reason = "INSUFFICIENT_VALID_REPLACEMENTS"
                     elif not reason:
-                        reason_friendly = "Kosakata dalam judul belum memenuhi kriteria padanan kata yang ditentukan"
-                    else:
-                        reason_friendly = "Tidak ditemukan kata pengganti yang memenuhi kriteria kemiripan konteks"
+                        if eligible_words < computed_target:
+                            reason = "INSUFFICIENT_ELIGIBLE_WORDS"
+                        else:
+                            reason = "INSUFFICIENT_VALID_REPLACEMENTS"
 
-                    if reason == "TARGET_COUNT_ROUNDED_TO_ZERO" or requested_target == 0:
+                    requested_target = computed_target
+
+                    if reason == "TARGET_COUNT_ROUNDED_TO_ZERO":
                         warning_msg = (
-                            f"**Penyebab:** Pada pilihan {level_label} ({target_ratio_pct}), judul dengan {word_count} kata menghasilkan target penggantian 0 kata. "
-                            "Untuk menguji variasi kata pada pilihan ini, disarankan menggunakan judul berita yang memiliki minimal 5-10 kata."
+                            f"**⚠️ Penggantian Kata: Gagal**\n\n"
+                            f"**Penyebab:** Pada pilihan {level_label}, "
+                            f"judul dengan {word_count} kata menghasilkan target penggantian "
+                            f"{requested_target} kata. "
+                            f"Untuk menguji variasi kata pada pilihan ini, disarankan menggunakan "
+                            f"judul berita yang memiliki minimal 5-10 kata."
                         )
                         calc_explanation = (
-                            f"**Rincian Perhitungan Sistem:**\n"
-                            f"- Total kata dalam judul: **{word_count} kata**\n"
-                            f"- Persentase target: **{word_count} × {target_ratio_pct} = {requested_target} kata**\n"
-                            f"- Kata yang memenuhi syarat: **{eligible_words} kata**\n"
-                            f"*Karena target perhitungan menghasilkan 0 kata, sistem tetap menguji judul dalam bentuk aslinya.*"
+                            f"**Rincian Perhitungan Sistem:**  \n"
+                            f"Total kata dalam judul: {word_count} kata  \n"
+                            f"Target jumlah kata yang ingin diganti: "
+                            f"{word_count} × {target_ratio_pct} = {raw_target:.1f} "
+                            f"→ dibulatkan ke bilangan bulat terdekat = {requested_target} kata\n\n"
+                            f"Karena tidak ditemukan sinonim yang memenuhi kriteria, sistem tetap "
+                            f"menguji judul dalam bentuk aslinya."
                         )
-                    elif reason == "INSUFFICIENT_ELIGIBLE_WORDS" or word_count < 4:
+
+                    elif reason == "INSUFFICIENT_VALID_REPLACEMENTS":
                         warning_msg = (
-                            f"**Penyebab:** Kalimat terlalu pendek ({word_count} kata) atau kosakata dalam judul tidak memiliki cukup padanan kata serupa yang sesuai."
+                            f"**⚠️ Penggantian Kata: Gagal**\n\n"
+                            f"**Penyebab:** Sistem menemukan kata yang dapat dipertimbangkan untuk "
+                            f"diganti, tetapi tidak menemukan sinonim yang cukup sesuai dengan makna "
+                            f"kata aslinya. Karena itu, penggantian kata tidak dapat dilakukan pada "
+                            f"judul ini.\n\n"
+                            f"**Apa yang dapat dilakukan?** Coba gunakan judul berita lain yang "
+                            f"memiliki lebih banyak pilihan kata atau gunakan tingkat penggantian "
+                            f"yang lebih rendah."
                         )
                         calc_explanation = (
-                            f"**Rincian Perhitungan Sistem:**\n"
-                            f"- Total kata dalam judul: **{word_count} kata**\n"
-                            f"- Target penggantian: **{requested_target} kata**\n"
-                            f"- Kata yang memenuhi syarat: **{eligible_words} kata**\n"
-                            f"- Kata yang berhasil diganti: **{words_changed} kata**\n"
-                            f"*Karena kata yang memenuhi syarat ({eligible_words}) lebih sedikit dari target ({requested_target}), sistem mengembalikan teks asli agar evaluasi tetap valid.*"
+                            f"**Rincian:**  \n"
+                            f"Total kata dalam judul: {word_count} kata  \n"
+                            f"Target jumlah kata yang ingin diganti: "
+                            f"{word_count} × {target_ratio_pct} = {raw_target:.1f} ≈ {requested_target} kata  \n"
+                            f"Kata yang dapat dipertimbangkan untuk diganti: {eligible_words} kata.  \n"
+                            f"Sinonim yang sesuai dengan kriteria sistem: {words_changed} kata.\n\n"
+                            f"Karena tidak ditemukan sinonim yang memenuhi kriteria, sistem tetap "
+                            f"menguji judul dalam bentuk aslinya."
                         )
+
+                    elif reason == "INSUFFICIENT_ELIGIBLE_WORDS":
+                        warning_msg = (
+                            f"**⚠️ Penggantian Kata: Gagal**\n\n"
+                            f"**Penyebab:** Tidak cukup banyak kata dalam judul yang bisa diganti "
+                            f"dengan sinonim. Akibatnya, sistem tidak dapat melakukan penggantian "
+                            f"kata sesuai yang ditargetkan.\n\n"
+                            f"**Apa yang dapat dilakukan?** Coba gunakan judul berita yang lebih "
+                            f"panjang atau pilih tingkat penggantian kata yang lebih rendah."
+                        )
+                        calc_explanation = (
+                            f"**Rincian Proses Sistem:**  \n"
+                            f"Total kata dalam judul: {word_count} kata  \n"
+                            f"Target jumlah kata yang ingin diganti: "
+                            f"{word_count} × {target_ratio_pct} = {raw_target:.1f} ≈ {requested_target} kata  \n"
+                            f"Kata dari judul yang dapat diganti: {eligible_words} kata\n\n"
+                            f"Karena jumlah kata yang memenuhi syarat belum mencukupi target, "
+                            f"sistem tetap menguji judul dalam bentuk aslinya."
+                        )
+
                     else:
                         warning_msg = (
-                            f"Penggantian kata belum memenuhi target ({words_changed} dari {requested_target} kata berhasil diganti). "
-                            f"Keterangan: {reason_friendly}."
+                            f"**⚠️ Penggantian Kata: Gagal**\n\n"
+                            f"Penggantian kata belum memenuhi target: {words_changed} dari "
+                            f"{requested_target} kata berhasil diganti."
                         )
                         calc_explanation = (
-                            f"- Total kata: {word_count} | Target penggantian: {requested_target} kata | Kata memenuhi syarat: {eligible_words} kata."
+                            f"Total kata: {word_count} | Target: {requested_target} | "
+                            f"Eligible: {eligible_words} | Berhasil: {words_changed}."
                         )
 
                 st.markdown(
@@ -690,7 +798,7 @@ def render_interactive_and_dashboard_tab(all_results: Dict[str, Dict[str, Any]],
                 )
 
                 if warning_msg:
-                    st.warning(f"**Informasi Penggantian Kata:**\n\n{warning_msg}\n\n{calc_explanation}")
+                    st.warning(f"{warning_msg}\n\n{calc_explanation}")
                 elif level != "clean" and perturbation_success:
                     st.success(f"**Penggantian Kata Berhasil:** {words_changed} kata berhasil diganti dengan padanan kata serupa yang maknanya sepadan.")
 
@@ -733,42 +841,14 @@ def main():
     st.set_page_config(
         page_title="Deteksi Clickbait Berita Indonesia - Projek Evaluasi AI",
         layout="wide",
-        initial_sidebar_state="expanded",
+        initial_sidebar_state="collapsed",
     )
 
     st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
 
-    # Sidebar Navigasi Sederhana
-    with st.sidebar:
-        st.markdown("### Pengaturan Model")
-        
-        default_root = dd.find_results_root(dd.candidate_results_roots(__file__))
-        all_results = _load_results(default_root) if default_root else {}
-        statistics = _load_statistics(default_root) if default_root else None
-
-        st.markdown("<label class='st-muted'>Pilih Varian Model IndoBERT</label>", unsafe_allow_html=True)
-        model_options = list(all_results.keys()) if all_results else ["base", "large", "lite"]
-        model = st.selectbox(
-            "Pilih Varian Model IndoBERT",
-            model_options,
-            index=0,
-            label_visibility="collapsed",
-            format_func=lambda m: f"IndoBERT {m.upper()}",
-        )
-        
-        st.caption(gd.MODEL_BLURBS.get(model, f"IndoBERT {model.upper()}"))
-
-        st.divider()
-        st.markdown(
-            """
-            <div class="st-muted" style="line-height: 1.5;">
-              <strong>Projek Deteksi Clickbait</strong><br>
-              Berita Berbahasa Indonesia<br>
-              Tahun Pelaksanaan 2026/2027
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
+    default_root = dd.find_results_root(dd.candidate_results_roots(__file__))
+    all_results  = _load_results(default_root)    if default_root else {}
+    statistics   = _load_statistics(default_root) if default_root else None
 
     if not all_results:
         st.error(
@@ -803,7 +883,7 @@ def main():
         render_introduction_tab()
 
     with tab_interactive:
-        render_interactive_and_dashboard_tab(all_results, statistics, model)
+        render_interactive_and_dashboard_tab(all_results, statistics)
 
 
 if __name__ == "__main__":
