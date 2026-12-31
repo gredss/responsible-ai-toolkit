@@ -4,6 +4,7 @@ Configuration Module for IndoBERT Clickbait Detection System
 This module centralizes all configuration settings including model hyperparameters,
 training configuration, evaluation settings, perturbation parameters, and file paths.
 """
+NUM_WORKERS=0
 
 import os
 from typing import Dict, List, Any
@@ -41,8 +42,8 @@ class TrainingConfig:
     
     # Hyperparameters
     LEARNING_RATE: float = 2e-5
-    BATCH_SIZE: int = 32
-    NUM_EPOCHS: int = 4
+    BATCH_SIZE: int = 16
+    NUM_EPOCHS: int = 5
     WEIGHT_DECAY: float = 0.01
     WARMUP_RATIO: float = 0.1
     
@@ -60,12 +61,17 @@ class TrainingConfig:
     # Learning rate scheduler
     SCHEDULER_TYPE: str = "linear"
     
-    # Grid search parameters
+    # Hyperparameter search space (sampled by random search)
     GRID_SEARCH_PARAMS: Dict[str, List[Any]] = field(default_factory=lambda: {
         'learning_rate': [1e-5, 2e-5, 3e-5],
         'batch_size': [16, 32],
         'dropout_rate': [0.1, 0.2]
     })
+    # Random search: number of configurations to sample from the space above.
+    # The full space has len(learning_rate) * len(batch_size) * len(dropout_rate)
+    # combinations; if N_RANDOM_SEARCH_ITER >= that count, every combination is
+    # tried (equivalent to an exhaustive search, just in a random order).
+    N_RANDOM_SEARCH_ITER: int = 6
 
 
 @dataclass
@@ -140,9 +146,9 @@ class EvaluationConfig:
     """Configuration for model evaluation."""
     
     # Metrics
-    PRIMARY_METRIC: str = "f1"
+    PRIMARY_METRIC: str = "macro_f1"
     METRICS: List[str] = field(default_factory=lambda: [
-        'accuracy', 'precision', 'recall', 'f1'
+        'accuracy', 'precision', 'recall', 'macro_f1'
     ])
     
     # Evaluation types
@@ -425,14 +431,11 @@ class Config:
         if not (0.99 <= total_split <= 1.01):
             return False
         
-        # Validate perturbation intensities
-        if not (0 < self.perturbation.LOW_INTENSITY_MIN < self.perturbation.LOW_INTENSITY_MAX < 1):
-            return False
-        
-        if not (0 < self.perturbation.MEDIUM_INTENSITY_MIN < self.perturbation.MEDIUM_INTENSITY_MAX < 1):
-            return False
-        
-        if not (0 < self.perturbation.HIGH_INTENSITY_MIN < self.perturbation.HIGH_INTENSITY_MAX < 1):
+        # Validate perturbation intensities (word-replacement ratios), each in
+        # (0, 1) and strictly increasing from low to medium to high.
+        if not (0 < self.perturbation.LOW_INTENSITY
+                < self.perturbation.MEDIUM_INTENSITY
+                < self.perturbation.HIGH_INTENSITY < 1):
             return False
         
         # Validate thresholds
@@ -499,9 +502,9 @@ class Config:
             "",
             "PERTURBATION CONFIGURATION:",
             f"  Levels: {', '.join(self.perturbation.LEVELS)}",
-            f"  Low Intensity: {self.perturbation.LOW_INTENSITY_MIN}-{self.perturbation.LOW_INTENSITY_MAX}",
-            f"  Medium Intensity: {self.perturbation.MEDIUM_INTENSITY_MIN}-{self.perturbation.MEDIUM_INTENSITY_MAX}",
-            f"  High Intensity: {self.perturbation.HIGH_INTENSITY_MIN}-{self.perturbation.HIGH_INTENSITY_MAX}",
+            f"  Low Intensity: {self.perturbation.LOW_INTENSITY}",
+            f"  Medium Intensity: {self.perturbation.MEDIUM_INTENSITY}",
+            f"  High Intensity: {self.perturbation.HIGH_INTENSITY}",
             "",
             "EVALUATION CONFIGURATION:",
             f"  Primary Metric: {self.evaluation.PRIMARY_METRIC}",
