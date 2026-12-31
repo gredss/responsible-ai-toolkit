@@ -13,6 +13,7 @@ import pickle
 import shutil
 import time
 import contextlib
+import random
 from itertools import product
 
 import torch
@@ -185,6 +186,7 @@ class ModelTrainer:
         self.optimizer        = None
         self.scheduler        = None
         self.training_history = []
+        self.class_weights    = None
 
         logger.info(f"ModelTrainer: {model_name}  device={self.device}")
         dbg_trainer_init(model_name=model_name, device=str(self.device),
@@ -283,7 +285,7 @@ class ModelTrainer:
 
     def train_epoch(self, train_loader, epoch: int) -> Dict[str, float]:
         self.model.train()
-        loss_fn  = nn.CrossEntropyLoss()
+        loss_fn  = nn.CrossEntropyLoss(weight=self.class_weights)
         # Accumulate on-device: .item() every step forces a GPU->CPU sync that
         # stalls the pipeline. Read the totals once at the end of the epoch.
         total_loss = torch.zeros((), device=self.device)
@@ -302,17 +304,34 @@ class ModelTrainer:
             logits = logits.float()               # loss / argmax always in fp32
             loss   = loss_fn(logits, labels)
 
-            if self.scaler is not None:           # fp16 only; bf16 needs no scaling
+            if self.scaler is not None:  # FP16
                 self.scaler.scale(loss).backward()
                 self.scaler.unscale_(self.optimizer)
-                torch.nn.utils.clip_grad_norm_(self.model.parameters(), max_norm=1.0)
+
+                torch.nn.utils.clip_grad_norm_(
+                    self.model.parameters(), max_norm=1.0
+                )
+
+                old_scale = self.scaler.get_scale()
+
                 self.scaler.step(self.optimizer)
                 self.scaler.update()
-            else:
+
+                new_scale = self.scaler.get_scale()
+
+                # Skip scheduler jika optimizer step dilewati karena overflow
+                if new_scale >= old_scale:
+                    self.scheduler.step()
+
+            else:  # BF16 / FP32
                 loss.backward()
-                torch.nn.utils.clip_grad_norm_(self.model.parameters(), max_norm=1.0)
+
+                torch.nn.utils.clip_grad_norm_(
+                    self.model.parameters(), max_norm=1.0
+                )
+
                 self.optimizer.step()
-            self.scheduler.step()
+                self.scheduler.step()
 
             correct    += (torch.argmax(logits, dim=1) == labels).sum()
             total      += labels.size(0)
@@ -384,6 +403,11 @@ class ModelTrainer:
 
         self.initialize_model(dropout_rate=dropout_rate)
         train_loader, val_loader = self.prepare_data_loaders(train_df, val_df, batch_size)
+        
+        counts = np.bincount(train_df['label'].astype(int), minlength=2)
+        self.class_weights = torch.tensor(
+            len(train_df) / (2 * counts), dtype=torch.float32, device=self.device)
+        logger.info(f"class_weights={self.class_weights.tolist()}") 
 
         num_training_steps = len(train_loader) * num_epochs
         self.configure_optimizer(learning_rate=learning_rate, weight_decay=weight_decay,
@@ -568,10 +592,12 @@ def run_hyperparameter_search(
     max_length:  int = 128,
     device:      Optional[str] = None,
     random_seed: int = 42,
+    n_iter:      Optional[int] = None,
 ) -> Dict[str, Any]:
     """
-    Grid search over param_grid.  Trains a fresh ModelTrainer for every
-    combination and returns the best params, best Macro-F1, and all results.
+    Random search over param_grid.  Samples n_iter distinct combinations at
+    random from the space and trains a fresh ModelTrainer for each one.
+    Returns the best params, best Macro-F1, and all results.
 
     Parameters
     ----------
@@ -582,15 +608,34 @@ def run_hyperparameter_search(
     num_epochs  : epochs per configuration
     max_length  : token sequence length
     device      : 'cuda', 'cpu', or None (auto)
-    random_seed : reproducibility seed
+    random_seed : reproducibility seed (also seeds the sampler)
+    n_iter      : number of random combinations to try. None ->
+                  config.training.N_RANDOM_SEARCH_ITER. If it meets or exceeds
+                  the number of possible combinations, every combination is
+                  tried (in a random order).
 
     Returns
     -------
     dict with keys: best_params, best_f1, all_results
     """
-    keys         = list(param_grid.keys())
-    combinations = list(product(*param_grid.values()))
-    logger.info(f"Grid search: {len(combinations)} configurations")
+    if n_iter is None:
+        n_iter = config.training.N_RANDOM_SEARCH_ITER
+
+    keys             = list(param_grid.keys())
+    all_combinations = list(product(*param_grid.values()))
+
+    # Sample without replacement so no configuration is trained twice. A fixed
+    # seed makes the chosen set reproducible across runs.
+    sampler  = random.Random(random_seed)
+    n_sample = min(n_iter, len(all_combinations))
+    combinations = sampler.sample(all_combinations, n_sample)
+    logger.info(
+        f"Random search: sampling {n_sample} of {len(all_combinations)} "
+        f"configurations (seed={random_seed})"
+    )
+    logger.info("Sampled configurations:")
+    for i, combo in enumerate(combinations, 1):
+        logger.info(f"  [{i}/{n_sample}] {dict(zip(keys, combo))}")
 
     all_results  = []
     best_macro_f1 = 0.0
@@ -605,7 +650,7 @@ def run_hyperparameter_search(
         history = trainer.train(train_df=train_df, val_df=val_df,
                                 num_epochs=num_epochs, **params)
         run_best_f1 = max(history['val_macro_f1'])
-        trainer.release_memory()   # 12 configs x 110M params would otherwise pile up in VRAM
+        trainer.release_memory()   # each config holds a ~110M param model; free VRAM between runs
 
         all_results.append({'params': params, 'best_macro_f1': run_best_f1, 'history': history})
 
@@ -614,7 +659,7 @@ def run_hyperparameter_search(
             best_params   = params
             logger.info(f"New best Macro-F1: {best_macro_f1:.4f}")
 
-    logger.info(f"Grid search complete. Best Macro-F1={best_macro_f1:.4f}  params={best_params}")
+    logger.info(f"Random search complete. Best Macro-F1={best_macro_f1:.4f}  params={best_params}")
     return {'best_params': best_params, 'best_f1': best_macro_f1, 'all_results': all_results}
 
 
@@ -628,12 +673,14 @@ class HyperparameterSearch:
     does not need to change.
     """
 
-    def __init__(self, model_name, param_grid, max_length=128, device=None, random_seed=42):
+    def __init__(self, model_name, param_grid, max_length=128, device=None, random_seed=42,
+                 n_iter=None):
         self.model_name  = model_name
         self.param_grid  = param_grid
         self.max_length  = max_length
         self.device      = device
         self.random_seed = random_seed
+        self.n_iter      = n_iter
         self.results     = []
 
     def search(self, train_df, val_df, num_epochs=4) -> Dict[str, Any]:
@@ -646,6 +693,7 @@ class HyperparameterSearch:
             max_length=self.max_length,
             device=self.device,
             random_seed=self.random_seed,
+            n_iter=self.n_iter,
         )
         self.results = result['all_results']
         return result
